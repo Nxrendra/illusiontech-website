@@ -30,15 +30,14 @@ const EnhancedNavbar = () => {
   const [showThemePrompt, setShowThemePrompt] = useState(false);
 
   const isScrolled = scrollPosition > 10;
-  const transparentPages = ['/contact', '/about'];
+  const darkHeroPages = ['/contact', '/about'];
   const isServicesPage = pathname?.startsWith('/services'); // For header transparency
   const showServicesSubNav = isServicesPage && pathname !== '/services'; // For sub-nav visibility
-  // Check for pages that should have a transparent navbar at the top
-  const isTransparentPage = transparentPages.includes(pathname ?? '') || isServicesPage;
-
-  // This single variable now controls the navbar's appearance.
-  // It's true if we need dark text and a light background.
-  const useSolidAppearance = !isTransparentPage || isScrolled || isOpen;
+  const isHomePage = pathname === '/';
+  const isDarkHeroTop = (darkHeroPages.includes(pathname ?? '') || isServicesPage) && !isScrolled && !isOpen;
+  const useFloatingGlass = isScrolled && !isOpen;
+  // Use foreground text on light/dark-aware homepage, solid pages, or when scrolled/open
+  const useForegroundText = !isDarkHeroTop;
 
   // Effect to lock body scroll when mobile menu is open
   useEffect(() => {
@@ -120,14 +119,14 @@ const EnhancedNavbar = () => {
       setInteraction(null, null);
     };
 
-    const desktopClasses = `relative font-sans text-sm font-semibold tracking-wide transition-colors duration-300 group ${
-      useSolidAppearance
+    const desktopClasses = `relative font-sans text-sm font-medium px-3.5 py-1.5 rounded-full transition-all duration-200 ${
+      useForegroundText
         ? isActive
-          ? 'text-foreground'
-          : 'text-muted-foreground hover:text-foreground'
+          ? 'text-foreground bg-muted/80 font-semibold'
+          : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
         : isActive
-        ? 'text-white'
-        : 'text-gray-300 hover:text-white'
+        ? 'text-white bg-white/15 font-semibold'
+        : 'text-white/80 hover:text-white hover:bg-white/10'
     }`;
     const mobileClasses = `font-sans text-3xl font-semibold transition-colors duration-300 ${
       isActive ? 'text-accent' : 'text-foreground hover:text-accent'
@@ -142,13 +141,6 @@ const EnhancedNavbar = () => {
         className={isMobile ? mobileClasses : desktopClasses}
       >
         {name}
-        {!isMobile && (
-          <span
-            className={`absolute bottom-[-4px] left-0 h-0.5 bg-accent rounded-full transition-all duration-300 ${
-              isActive ? 'w-full' : 'w-0 group-hover:w-full'
-            }`}
-          />
-        )}
       </Link>
     );
   };
@@ -157,18 +149,30 @@ const EnhancedNavbar = () => {
     <>
       <header
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-          useSolidAppearance
-            ? 'bg-background/80 backdrop-blur-sm shadow-md'
-            : 'bg-transparent'
+          useFloatingGlass
+            ? 'px-4 pt-3'
+            : isOpen
+            ? 'bg-background border-b border-border'
+            : isHomePage
+            ? 'bg-transparent'
+            : isDarkHeroTop
+            ? 'bg-transparent'
+            : 'bg-background/80 backdrop-blur-md border-b border-border/60'
         }`}
       >
-        <div className="container flex h-20 items-center justify-between">
+        <div
+          className={`mx-auto flex items-center justify-between transition-all duration-300 ${
+            useFloatingGlass
+              ? 'max-w-5xl h-14 px-5 sm:px-6 rounded-full border border-border/70 bg-background/75 backdrop-blur-xl shadow-lg shadow-black/5'
+              : 'container h-20'
+          }`}
+        >
           <Link
             onMouseEnter={(e) => setInteraction("Let's head back to the homepage.", e.currentTarget)}
             onMouseLeave={() => setInteraction(null, null)}
             href="/"
-            className={`font-sans flex items-center text-2xl font-bold transition-colors duration-300 ${
-              useSolidAppearance ? 'text-foreground' : 'text-white'
+            className={`font-sans flex items-center text-xl sm:text-2xl font-bold tracking-tight transition-colors duration-300 ${
+              useForegroundText ? 'text-foreground' : 'text-white'
             }`}
           >
             <span>
@@ -177,16 +181,18 @@ const EnhancedNavbar = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => (
               <NavigationLink key={link.href} {...link} />
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-3">
             <Button
               asChild
-              variant={useSolidAppearance ? 'secondary' : 'outline-light'}
+              size={useFloatingGlass ? 'sm' : 'default'}
+              variant={useForegroundText ? 'primary' : 'outline-light'}
+              className="rounded-full px-5"
             >
               <Link
                 href="/contact"
@@ -204,7 +210,7 @@ const EnhancedNavbar = () => {
             <button
               onClick={() => setIsOpen(!isOpen)}
               className={`transition-colors duration-300 focus:outline-none ${
-                useSolidAppearance ? 'text-foreground' : 'text-white'
+                useForegroundText ? 'text-foreground' : 'text-white'
               }`}
               aria-label="Toggle menu"
               aria-expanded={isOpen}
