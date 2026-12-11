@@ -40,31 +40,28 @@ export function ServicesPreviewSection({ services, content }: ServicesPreviewSec
             <motion.div
               key={service._id}
               variants={createItemVariants(isMobile)}
-              whileHover={{ y: -8, scale: 1.02 }}
-              transition={{ type: 'spring', stiffness: 300 }}
-              className={`relative bg-gradient-to-br ${service.theme?.gradient || 'from-gray-700 to-gray-900'} p-8 rounded-2xl shadow-2xl border border-white/10 flex flex-col overflow-hidden`}
+              whileHover={{ y: -6 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+              className="group relative bg-slate-950/90 backdrop-blur-md p-8 rounded-2xl border border-white/10 hover:border-accent/40 shadow-xl hover:shadow-accent/10 flex flex-col overflow-hidden transition-all duration-300"
             >
-              <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
-                <div className="absolute top-0 left-[-100%] w-[200%] h-full bg-gradient-to-r from-transparent via-white/10 to-transparent transform -skew-x-25 animate-light-shimmer"></div>
-              </div>
-              <div className="mb-4">
+              <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white/5 border border-white/10 group-hover:border-accent/40 transition-colors">
                 {React.cloneElement(service.icon, {
-                  className: `w-8 h-8 ${service.theme?.accentClass || 'text-accent'}`,
+                  className: `w-6 h-6 ${service.theme?.accentClass || 'text-accent'}`,
                 })}
               </div>
-              <h3 className="text-2xl font-bold text-white mb-2">{service.name}</h3>
-              <p className={`font-semibold mb-4 ${service.theme?.accentClass || 'text-accent'}`}>{service.price}</p>
-              <ul className="space-y-3 text-gray-300 flex-grow mb-8">
+              <h3 className="text-2xl font-bold text-white mb-1.5">{service.name}</h3>
+              <p className={`text-sm font-semibold mb-5 ${service.theme?.accentClass || 'text-accent'}`}>{service.price}</p>
+              <ul className="space-y-3 text-slate-300 text-sm flex-grow mb-8">
                 {(service.features || []).map((feature) => (
                   <li key={feature} className="flex items-center gap-3">
-                    <CheckCircle2 className={`w-5 h-5 ${service.theme?.accentClass || 'text-accent'} flex-shrink-0`} />
+                    <CheckCircle2 className={`w-4 h-4 ${service.theme?.accentClass || 'text-accent'} flex-shrink-0`} />
                     <span>{feature}</span>
                   </li>
                 ))}
               </ul>
-              <Button asChild className={`mt-auto ${service.theme?.buttonClass || 'bg-white/20 hover:bg-white/30'} text-white`}>
+              <Button asChild className={`mt-auto w-full ${service.theme?.buttonClass || 'bg-white/15 hover:bg-white/25'} text-white`}>
                 <Link href={service.link || '#'}>
-                  Learn More <ArrowRight className="ml-2 h-4 w-4" />
+                  Learn More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </Button>
             </motion.div>

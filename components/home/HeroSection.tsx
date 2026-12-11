@@ -42,30 +42,46 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
   return (
     <motion.section
       ref={heroRef}
-      className="relative h-screen flex items-center justify-center text-center overflow-hidden text-white bg-gray-900 dark:bg-black"
+      className="relative min-h-screen flex items-center justify-center text-center overflow-hidden text-white bg-slate-950"
       variants={containerVariants}
       initial="hidden"
       animate={isHeroInView ? 'visible' : 'hidden'}
     >
+      <div className="absolute inset-0 bg-grid-modern pointer-events-none" aria-hidden="true" />
+      <div className="absolute inset-0 hero-ambient-glow pointer-events-none" aria-hidden="true" />
       <ParticlesComponent />
-      <div className="relative z-10 p-4 flex flex-col items-center">
-        <motion.h1 variants={itemVariants} className="text-4xl md:text-6xl font-bold tracking-tight">
+      <div className="relative z-10 px-4 py-24 flex flex-col items-center max-w-4xl mx-auto">
+        <motion.div
+          variants={itemVariants}
+          className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs sm:text-sm font-medium text-slate-200 backdrop-blur-md"
+        >
+          <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
+          <span>Trinidad &amp; Tobago • Now Booking Founding Clients</span>
+        </motion.div>
+
+        <motion.h1
+          variants={itemVariants}
+          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight bg-gradient-to-b from-white via-white to-slate-300 bg-clip-text text-transparent leading-[1.1]"
+        >
           {content.homeHeroHeading ?? 'Crafting Digital Illusions'}
         </motion.h1>
-        <motion.p variants={itemVariants} className="mt-4 max-w-2xl text-lg text-muted-foreground md:text-xl">
+        <motion.p
+          variants={itemVariants}
+          className="mt-6 max-w-2xl text-base sm:text-lg md:text-xl text-slate-300 leading-relaxed"
+        >
           {content.homeHeroSubheading ??
             'We transform complex ideas into elegant web solutions that captivate and convert.'}
         </motion.p>
-        <motion.div variants={itemVariants} className="mt-8 flex flex-wrap justify-center gap-4">
-          <Button asChild size="large" variant="secondary">
-            <Link href="/services">
-              {content.homeHeroCtaButtonText ?? 'Explore Services'}
+        <motion.div variants={itemVariants} className="mt-9 flex flex-wrap justify-center gap-4">
+          <Button asChild size="large" variant="secondary" className="shadow-lg shadow-accent/20">
+            <Link href="/contact">
+              Get a Free Quote
               <ArrowRight className="ml-2 h-5 w-5" />
             </Link>
           </Button>
-          <Button asChild size="large" variant="outline-light">
-            <Link href="/about">
-              {content.homeHeroSecondaryButtonText ?? 'Learn More'}
+          <Button asChild size="large" variant="outline-light" className="backdrop-blur-sm">
+            <Link href="/services">
+              {content.homeHeroCtaButtonText ?? 'Explore Services'}
             </Link>
           </Button>
         </motion.div>
