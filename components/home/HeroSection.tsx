@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import Image from 'next/image';
+import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
 import { ArrowRight, Check, Sparkles } from 'lucide-react';
@@ -26,6 +27,21 @@ const ADDONS = [
 export const HeroSection = ({ content }: HeroSectionProps) => {
   const [selectedPkg, setSelectedPkg] = useState<(typeof PACKAGES)[number]['id']>('starter');
   const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
+  const [parallax, setParallax] = useState({ x: 0, y: 0 });
+  const heroRef = useRef<HTMLElement>(null);
+
+  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (!heroRef.current) return;
+    const rect = heroRef.current.getBoundingClientRect();
+    const relX = e.clientX - rect.left;
+    const relY = e.clientY - rect.top;
+    heroRef.current.style.setProperty('--hero-x', `${relX}px`);
+    heroRef.current.style.setProperty('--hero-y', `${relY}px`);
+
+    const normX = (relX / rect.width - 0.5) * -20;
+    const normY = (relY / rect.height - 0.5) * -14;
+    setParallax({ x: normX, y: normY });
+  };
 
   const activePkg = PACKAGES.find((p) => p.id === selectedPkg) ?? PACKAGES[1];
   const activeAddonLabels = ADDONS.filter((a) => selectedAddons.includes(a.id)).map((a) => a.label);
@@ -54,9 +70,48 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
   };
 
   return (
-    <section className="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden bg-background border-b border-border/60">
+    <section
+      ref={heroRef}
+      onMouseMove={handleHeroMouseMove}
+      onMouseLeave={() => setParallax({ x: 0, y: 0 })}
+      className="group/hero relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden bg-background border-b border-border/60"
+    >
       <div className="absolute inset-0 bg-grid-modern pointer-events-none" aria-hidden="true" />
       <div className="absolute inset-0 hero-ambient-glow pointer-events-none" aria-hidden="true" />
+
+      {/* Feathered, Cursor-Reactive Atmospheric Sculpture */}
+      <div
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        style={{
+          maskImage: 'radial-gradient(ellipse 72% 80% at 65% 48%, black 22%, transparent 78%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 72% 80% at 65% 48%, black 22%, transparent 78%)',
+        }}
+        aria-hidden="true"
+      >
+        <div
+          className="absolute -inset-6 transition-transform duration-300 ease-out will-change-transform"
+          style={{ transform: `translate3d(${parallax.x}px, ${parallax.y}px, 0) scale(1.04)` }}
+        >
+          <Image
+            src="/images/hero-sculpture.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center opacity-55 mix-blend-multiply dark:opacity-35 dark:mix-blend-screen dark:saturate-150"
+          />
+        </div>
+      </div>
+
+      {/* Interactive Chromatic Light Lens following cursor */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-0 group-hover/hero:opacity-100 transition-opacity duration-500"
+        style={{
+          background:
+            'radial-gradient(520px circle at var(--hero-x, 60%) var(--hero-y, 45%), color-mix(in oklab, hsl(var(--accent)) 14%, transparent), transparent 65%)',
+        }}
+        aria-hidden="true"
+      />
 
       <div className="container relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
