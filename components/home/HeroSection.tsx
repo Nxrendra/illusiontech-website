@@ -127,13 +127,13 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
       ref={heroRef}
       onMouseMove={handleHeroMouseMove}
       onMouseLeave={() => setParallax({ x: 0, y: 0 })}
-      className="group/hero relative pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-32 md:pb-24 overflow-hidden bg-background border-b border-border/60"
+      className="group/hero relative pt-20 pb-12 sm:pt-28 sm:pb-20 md:pt-32 md:pb-24 overflow-hidden bg-background border-b border-border/60"
     >
       <div className="absolute inset-0 bg-grid-modern pointer-events-none" aria-hidden="true" />
 
       {/* Harmonized Brand Aura (Violet + Coral) */}
       <div
-        className="pointer-events-none absolute -top-24 right-[8%] w-[520px] h-[520px] rounded-full blur-[130px] opacity-25 dark:opacity-20"
+        className="pointer-events-none absolute -top-24 right-[8%] w-[460px] h-[460px] rounded-full blur-[120px] opacity-25 dark:opacity-20"
         style={{
           background:
             'radial-gradient(circle at 40% 40%, rgba(139,92,246,0.55), rgba(244,63,94,0.35) 55%, transparent 75%)',
@@ -141,27 +141,71 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
         aria-hidden="true"
       />
 
-      {/* Feathered, Cursor-Reactive Atmospheric Sculpture */}
+      {/* Razor-Sharp Vector Iridescent Ribbon Sculpture (Retina Crisp at Any Resolution) */}
       <div
         className="pointer-events-none absolute inset-0 overflow-hidden"
         style={{
-          maskImage: 'radial-gradient(ellipse 72% 80% at 68% 46%, black 22%, transparent 78%)',
-          WebkitMaskImage: 'radial-gradient(ellipse 72% 80% at 68% 46%, black 22%, transparent 78%)',
+          maskImage: 'radial-gradient(ellipse 76% 82% at 68% 48%, black 30%, transparent 80%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 76% 82% at 68% 48%, black 30%, transparent 80%)',
         }}
         aria-hidden="true"
       >
         <div
-          className="absolute -inset-6 transition-transform duration-300 ease-out will-change-transform"
-          style={{ transform: `translate3d(${parallax.x}px, ${parallax.y}px, 0) scale(1.04)` }}
+          className="absolute inset-0 transition-transform duration-300 ease-out will-change-transform"
+          style={{ transform: `translate3d(${parallax.x}px, ${parallax.y}px, 0)` }}
         >
-          <Image
-            src="/images/hero-sculpture.jpg"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center opacity-55 mix-blend-multiply dark:opacity-35 dark:mix-blend-screen dark:saturate-150"
-          />
+          <svg
+            viewBox="0 0 1440 800"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="w-full h-full object-cover opacity-80 dark:opacity-70"
+            preserveAspectRatio="xMidYMid slice"
+          >
+            <defs>
+              <linearGradient id="ribbonA" x1="200" y1="100" x2="1300" y2="700" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.05" />
+                <stop offset="35%" stopColor="#8b5cf6" stopOpacity="0.38" />
+                <stop offset="70%" stopColor="#f43f5e" stopOpacity="0.32" />
+                <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.05" />
+              </linearGradient>
+              <linearGradient id="ribbonB" x1="350" y1="680" x2="1380" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.05" />
+                <stop offset="45%" stopColor="#6366f1" stopOpacity="0.32" />
+                <stop offset="80%" stopColor="#f43f5e" stopOpacity="0.25" />
+                <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.05" />
+              </linearGradient>
+              <linearGradient id="prismFacet" x1="780" y1="120" x2="1260" y2="620" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.45" />
+                <stop offset="50%" stopColor="#8b5cf6" stopOpacity="0.22" />
+                <stop offset="100%" stopColor="#f43f5e" stopOpacity="0.2" />
+              </linearGradient>
+            </defs>
+
+            <path
+              d="M420 660C620 520 710 210 980 180C1210 155 1320 380 1460 280"
+              stroke="url(#ribbonA)"
+              strokeWidth="96"
+              strokeLinecap="round"
+            />
+            <path
+              d="M480 150C720 190 830 560 1120 540C1290 528 1380 390 1480 460"
+              stroke="url(#ribbonB)"
+              strokeWidth="72"
+              strokeLinecap="round"
+            />
+            <path
+              d="M640 720C820 560 920 310 1160 260C1320 226 1410 310 1480 260"
+              stroke="url(#prismFacet)"
+              strokeWidth="2"
+            />
+            <path
+              d="M540 200C760 250 880 510 1180 490C1320 480 1400 390 1480 430"
+              stroke="url(#prismFacet)"
+              strokeWidth="1.5"
+            />
+            <circle cx="1060" cy="340" r="190" stroke="url(#prismFacet)" strokeWidth="1" strokeDasharray="6 8" />
+            <circle cx="1060" cy="340" r="120" stroke="url(#ribbonA)" strokeWidth="1.5" />
+          </svg>
         </div>
       </div>
 
@@ -176,7 +220,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
       />
 
       <div className="container relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 items-center">
           {/* Left Column: Editorial Copy */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -184,24 +228,24 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
             transition={{ duration: 0.5, ease: 'easeOut' }}
             className="lg:col-span-6 xl:col-span-7"
           >
-            <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-border/80 bg-background/65 px-3.5 py-1.5 text-xs font-mono text-muted-foreground backdrop-blur-md shadow-sm">
+            <div className="mb-3.5 sm:mb-5 inline-flex items-center gap-2 rounded-full border border-border/80 bg-background/65 px-3 py-1 text-[11px] sm:text-xs font-mono text-muted-foreground backdrop-blur-md shadow-sm">
               <span className="relative h-4 w-4 rounded-sm overflow-hidden flex-shrink-0 bg-[#0d0f13]">
                 <Image src="/images/itd-logo.jpg" alt="" fill sizes="16px" className="object-cover" />
               </span>
               <span>Trinidad &amp; Tobago • Founding Client Rates</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl xl:text-[60px] font-extrabold tracking-tight text-foreground leading-[1.07]">
+            <h1 className="text-3xl sm:text-5xl xl:text-[60px] font-extrabold tracking-tight text-foreground leading-[1.08]">
               {content.homeHeroHeading ?? 'Modern Web Engineering, Built to Convert.'}
             </h1>
 
-            <p className="mt-5 max-w-xl text-base sm:text-lg text-muted-foreground leading-relaxed">
+            <p className="mt-3.5 sm:mt-5 max-w-xl text-sm sm:text-lg text-muted-foreground leading-relaxed">
               {content.homeHeroSubheading ??
                 'Fast, custom-coded websites and web apps without agency bloat. Transparent TTD pricing, mobile-first craft, and direct WhatsApp support.'}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <Button asChild size="large" className="rounded-full px-7 shadow-sm">
+            <div className="mt-5 sm:mt-8 flex flex-wrap items-center gap-3">
+              <Button asChild size="default" className="rounded-full px-6 sm:px-7 sm:h-11 shadow-sm">
                 <Link href="/contact">
                   Start Your Project
                   <ArrowRight className="ml-2 h-4 w-4" />
@@ -209,9 +253,9 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
               </Button>
               <Button
                 asChild
-                size="large"
+                size="default"
                 variant="outline"
-                className="rounded-full px-7 bg-background/55 backdrop-blur-md"
+                className="rounded-full px-6 sm:px-7 sm:h-11 bg-background/55 backdrop-blur-md"
               >
                 <Link href="#services">{content.homeHeroCtaButtonText ?? 'View Packages'}</Link>
               </Button>
@@ -232,9 +276,9 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
                 aria-hidden="true"
               />
 
-              <div className="p-5 sm:p-6">
+              <div className="p-4 sm:p-6">
                 {/* 4-Tier Sliding Pill Switcher */}
-                <div className="grid grid-cols-4 gap-1 rounded-xl bg-muted/60 p-1 border border-border/60 mb-5">
+                <div className="grid grid-cols-4 gap-1 rounded-xl bg-muted/60 p-1 border border-border/60 mb-4 sm:mb-5">
                   {PACKAGES.map((pkg) => {
                     const isSelected = pkg.id === selectedPkg;
                     return (
@@ -280,7 +324,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
                       </span>
                     </div>
 
-                    <ul className="space-y-2 rounded-2xl bg-background/50 border border-border/60 p-3.5">
+                    <ul className="space-y-1.5 sm:space-y-2 rounded-2xl bg-background/50 border border-border/60 p-3 sm:p-3.5">
                       {activePkg.includes.map((item) => (
                         <li key={item} className="flex items-start gap-2.5 text-xs sm:text-[13px] text-foreground/90">
                           <Check className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5" />

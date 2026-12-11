@@ -36,9 +36,9 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
     <>
       <HeroSection content={content} />
 
-      <StudioMarquee />
-
       <BentoCapabilities />
+
+      <StudioMarquee />
 
       <VisualCraftGallery />
 
