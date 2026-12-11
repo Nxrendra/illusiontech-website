@@ -16,6 +16,7 @@ export type SerializedClient = Omit<IClientData, 'joinedDate'> & {
 type ClientInput = Omit<IClientData, 'joinedDate'>;
 
 export async function getClientsForManager(): Promise<SerializedClient[]> {
+  await verifyAdminSession();
   try {
     await connectToDB();
     const clients = await Client.find({}).sort({ joinedDate: -1 }).lean();

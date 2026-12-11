@@ -24,7 +24,8 @@ export type SerializedAnalyticsData = {
 
 export async function getAnalyticsData(): Promise<SerializedAnalyticsData> {
   const JWT_SECRET = process.env.JWT_SECRET;
-  const token = cookies().get('auth_token')?.value;
+  const cookieStore = await cookies();
+  const token = cookieStore.get('auth_token')?.value;
   if (!token || !JWT_SECRET) {
     return { error: 'Authentication required.', totalSubscribers: 0 } as SerializedAnalyticsData;
   }

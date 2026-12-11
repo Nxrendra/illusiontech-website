@@ -44,7 +44,7 @@ const servicesItemListSchema: {
 
 export type ServiceWithIcon = Omit<IServiceData, 'icon'> & {
   _id: string;
-  icon: React.ReactElement;
+  icon: React.ReactElement<{ className?: string; strokeWidth?: number }>;
 };
 
 async function getAllServices(): Promise<ServiceWithIcon[]> {
@@ -75,7 +75,7 @@ async function getAllServices(): Promise<ServiceWithIcon[]> {
 
     return serializedServices.map(service => ({
       ...service,
-      icon: getIcon(service.icon) as React.ReactElement,
+      icon: getIcon(service.icon) as React.ReactElement<{ className?: string; strokeWidth?: number }>,
     }));
   } catch (error) {
     console.error("Failed to fetch services for services page:", error);

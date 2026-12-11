@@ -12,7 +12,8 @@ export interface ChatSessionSummary {
 
 async function verifyAuth() {
     const JWT_SECRET = process.env.JWT_SECRET;
-    const token = cookies().get('auth_token')?.value;
+    const cookieStore = await cookies();
+    const token = cookieStore.get('auth_token')?.value;
 
     if (!token || !JWT_SECRET) {
         return false;

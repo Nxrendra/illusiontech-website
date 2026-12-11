@@ -27,7 +27,7 @@ interface AnimatedSectionProps {
 
 export const AnimatedSection = ({ children, className, id, viewport }: AnimatedSectionProps) => {
   const ref = useRef(null);
-  const isInView = useInView(ref, viewport || { once: true, amount: 'some' });
+  const isInView = useInView(ref, viewport || { once: true, amount: 0.2 });
 
   return (
     <motion.section 
@@ -35,7 +35,7 @@ export const AnimatedSection = ({ children, className, id, viewport }: AnimatedS
       ref={ref} 
       className={className} 
       variants={containerVariants} 
-      initial={false}  // Changed from "hidden" to prevent flash on page load
+      initial="hidden"
       animate={isInView ? 'visible' : 'hidden'}
     >
       {children}

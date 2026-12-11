@@ -13,7 +13,7 @@ const MOBILE_ASPECT_RATIO = 380 / 280; // Use a less tall aspect ratio for mobil
 const MOBILE_BREAKPOINT = 768;
 
 interface ServiceCarouselProps {
-  services: (Omit<IServiceData, 'icon'> & { _id: string; icon: React.ReactElement })[];
+  services: (Omit<IServiceData, 'icon'> & { _id: string; icon: React.ReactElement<{ className?: string }> })[];
 }
 
 export const ServiceCarousel: React.FC<ServiceCarouselProps> = ({ services }) => {

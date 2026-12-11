@@ -51,7 +51,7 @@ export async function middleware(request: NextRequest) {
     media-src 'self' blob: https://*.public.blob.vercel-storage.com;
     font-src 'self' https://fonts.gstatic.com;
     worker-src 'self' blob:;
-    object-src 'none';
+    object-src 'self' data:;
     base-uri 'self';
     form-action 'self';
     frame-src https://www.google.com;

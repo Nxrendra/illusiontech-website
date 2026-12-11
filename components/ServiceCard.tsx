@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 import Link from 'next/link';
 
 export interface ServiceCardProps {
-  service: Omit<IServiceData, 'icon'> & { _id: string; icon: React.ReactElement };
+  service: Omit<IServiceData, 'icon'> & { _id: string; icon: React.ReactElement<{ className?: string }> };
   /** When true, the card will strictly fill its parent (carousel controls size). */
   isCarouselCard?: boolean;
   /** When true, the card is fully visible and interactive. Controlled by carousel. */

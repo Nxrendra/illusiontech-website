@@ -1,16 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectToDB } from '@/lib/mongoose'; // Corrected from dbConnect for consistency
 import NewsletterSubscriber from '@/lib/models/NewsletterSubscriber';
+import { verifyAdminSession } from '@/lib/auth-utils';
 import mongoose from 'mongoose';
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    await verifyAdminSession();
     await connectToDB();
 
-    const { id } = params;
+    const { id } = await params;
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return NextResponse.json({ error: 'Invalid subscriber ID.' }, { status: 400 });

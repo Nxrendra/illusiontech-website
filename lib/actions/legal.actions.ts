@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { connectToDB } from '@/lib/mongoose';
 import LegalDocument, { ILegalDocumentData } from '@/lib/models/LegalDocument';
+import { verifyAdminSession } from '../auth-utils';
 
 const generateSlug = (title: string) => {
   if (!title) return '';
@@ -30,6 +31,7 @@ export async function getLegalDocumentBySlug(slug: string): Promise<(ILegalDocum
 }
 
 export async function createOrUpdateLegalDocument(id: string | undefined | null, data: LegalDocumentInput) {
+  await verifyAdminSession();
   try {
     await connectToDB();
 
@@ -66,6 +68,7 @@ export async function createOrUpdateLegalDocument(id: string | undefined | null,
 }
 
 export async function deleteLegalDocument(id: string) {
+  await verifyAdminSession();
   try {
     await connectToDB();
     const doc = await LegalDocument.findByIdAndDelete(id);

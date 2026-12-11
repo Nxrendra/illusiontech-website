@@ -56,7 +56,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export type ServiceWithIcon = Omit<IServiceData, 'icon'> & {
   _id: string;
-  icon: React.ReactElement;
+  icon: React.ReactElement<{ className?: string; strokeWidth?: number }>;
 };
 
 async function getServices(): Promise<ServiceWithIcon[]> {
@@ -71,7 +71,7 @@ async function getServices(): Promise<ServiceWithIcon[]> {
     // Map the icon string from the DB to the actual icon component.
     const servicesWithIcons = serializedServices.map(service => ({
       ...service,
-      icon: getIcon(service.icon) as React.ReactElement,
+      icon: getIcon(service.icon) as React.ReactElement<{ className?: string; strokeWidth?: number }>,
     }));
 
     return servicesWithIcons;

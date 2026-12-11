@@ -7,9 +7,8 @@ const nextConfig = {
   output: 'standalone',
   // Security headers are now handled in middleware.ts
   transpilePackages: ['@react-three/postprocessing', 'postprocessing'],
-  experimental: {
-    serverComponentsExternalPackages: ['@vercel/blob', 'undici'],
-  },
+  serverExternalPackages: ['@vercel/blob', 'undici'],
+  turbopack: {},
   webpack: (config, { isServer, webpack }) => {
     // Fixes npm packages that depend on the `buffer` module.
     if (!isServer) {

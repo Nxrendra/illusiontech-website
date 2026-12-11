@@ -5,6 +5,7 @@ import bcrypt from 'bcrypt';
 import { connectToDB } from '@/lib/mongoose';
 import User from '@/lib/models/User';
 import { verifyRecaptcha } from '@/lib/server-utils';
+import { checkChatRateLimit } from '@/lib/rate-limiter';
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
@@ -16,6 +17,13 @@ const key = new TextEncoder().encode(JWT_SECRET);
 
 export async function POST(request: Request) {
   try {
+    if (!(await checkChatRateLimit(request))) {
+      return NextResponse.json(
+        { message: 'Too many login attempts. Please wait a minute and try again.' },
+        { status: 429 }
+      );
+    }
+
     const { email, password, token: recaptchaToken } = await request.json();
 
     if (!email || !password || !recaptchaToken) {
@@ -50,9 +58,11 @@ export async function POST(request: Request) {
       .sign(key);
 
     // Set the token in an HTTP-Only cookie for security
-    cookies().set('auth_token', token, {
+    const cookieStore = await cookies();
+    cookieStore.set('auth_token', token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
       maxAge: 60 * 60, // 1 hour in seconds
       path: '/',
     });

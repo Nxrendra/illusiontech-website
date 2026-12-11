@@ -15,7 +15,8 @@ interface AdminJWTPayload extends JWTPayload {
  * @throws {Error} If authentication fails.
  */
 export async function verifyAdminSession(): Promise<{ user: AdminJWTPayload }> {
-  const token = cookies().get('auth_token')?.value;
+  const cookieStore = await cookies();
+  const token = cookieStore.get('auth_token')?.value;
 
   if (!token || !JWT_SECRET) {
     throw new Error('Authentication required. No token or secret found.');

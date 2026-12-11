@@ -51,7 +51,7 @@ export const metadata: Metadata = {
 
 export type ServiceWithIcon = Omit<IServiceData, 'icon'> & {
   _id: string;
-  icon: React.ReactElement;
+  icon: React.ReactElement<{ className?: string; strokeWidth?: number }>;
 };
 
 async function getSupportPageData(): Promise<{ mainService: (IServiceData & { _id: string }) | null; plans: ServiceWithIcon[] }> {
@@ -67,7 +67,7 @@ async function getSupportPageData(): Promise<{ mainService: (IServiceData & { _i
     const serializedPlans: (IServiceData & { _id: string })[] = JSON.parse(JSON.stringify(plansFromDB));
     const plansWithIcons = serializedPlans.map(service => ({
       ...service,
-      icon: getIcon(service.icon) as React.ReactElement,
+      icon: getIcon(service.icon) as React.ReactElement<{ className?: string; strokeWidth?: number }>,
     }));
 
     return { mainService, plans: plansWithIcons };

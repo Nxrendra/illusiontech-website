@@ -32,12 +32,6 @@ export async function POST(request: Request) {
 
     // 2. Connect to DB and check for existing subscriber
     await connectToDB();
-    console.log('Database connection established.');
-
-    // Ensure the unique index on the email field is enforced before querying.
-    // This is a robust way to prevent duplicates in serverless environments.
-    await NewsletterSubscriber.syncIndexes();
-    console.log('Indexes are synced.');
 
     const existingSubscriber = await NewsletterSubscriber.findOne({ email: lowercasedEmail }).lean();
     if (existingSubscriber) {

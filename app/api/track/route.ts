@@ -74,6 +74,9 @@ export async function POST(req: NextRequest) {
         referrer,
         userAgent
       });
+      if (visitor.visits.length > 100) {
+        visitor.visits = visitor.visits.slice(-100);
+      }
       
       // Update metadata if it changed (e.g. user switched devices but kept cookie?) 
       // Usually cookie is device specific, but good to keep fresh.

@@ -1258,7 +1258,7 @@ interface BlankRoomProps {
    activeHotspot?: 'lounge' | 'info' | null;
 }
 
-export default function BlankRoom({ onHotspotSelect, activeHotspot }: BlankRoomProps) {
+export default function BlankRoom({ onHotspotSelect, activeHotspot, updateKey }: BlankRoomProps) {
   const [hovered, setHover] = useState<string | null>(null);
   const { size } = useThree();
   const isMobile = size.width < 768;

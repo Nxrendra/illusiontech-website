@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectToDB } from '@/lib/mongoose'; // Corrected from dbConnect for consistency
 import NewsletterSubscriber from '@/lib/models/NewsletterSubscriber';
+import { verifyAdminSession } from '@/lib/auth-utils';
 import { z } from 'zod';
 
 const addSubscriberSchema = z.object({
@@ -9,6 +10,7 @@ const addSubscriberSchema = z.object({
 
 export async function POST(request: NextRequest) {
   try {
+    await verifyAdminSession();
     await connectToDB();
 
     const body = await request.json();

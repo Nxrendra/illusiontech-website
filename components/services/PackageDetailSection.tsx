@@ -7,7 +7,7 @@ import { ArrowRight, Award, Check, Clock, Users } from 'lucide-react';
 
 export type Package = {
   id: string;
-  icon: React.ReactElement;
+  icon: React.ReactElement<{ className?: string; strokeWidth?: number }>;
   name: string;
   price: string;
   audience: string;

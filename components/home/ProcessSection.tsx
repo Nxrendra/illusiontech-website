@@ -41,7 +41,7 @@ export function ProcessSection({ content }: { content: IPageContentData }) {
   const processSteps = content.processSteps?.length ? content.processSteps : staticProcessSteps;
 
   return (
-    <AnimatedSection id="process" className="py-20 md:py-28 bg-background" viewport={{ once: false, amount: 0.2 }}>
+    <AnimatedSection id="process" className="py-20 md:py-28 bg-background" viewport={{ once: true, amount: 0.2 }}>
       <div className="container">
         <SectionHeader
           title={content.homeProcessHeading ?? 'Our Streamlined Process'}

@@ -16,3 +16,19 @@ export const applyRateLimit = async (req: NextApiRequest, res: NextApiResponse) 
     return false;
   }
 };
+
+const chatRateLimiter = new RateLimiterMemory({
+  points: 20, // 20 chat requests
+  duration: 60, // per 1 minute by IP
+});
+
+export const checkChatRateLimit = async (request: Request): Promise<boolean> => {
+  try {
+    const forwardedFor = request.headers.get('x-forwarded-for');
+    const ip = forwardedFor ? forwardedFor.split(',')[0].trim() : request.headers.get('x-real-ip') || '127.0.0.1';
+    await chatRateLimiter.consume(ip);
+    return true;
+  } catch {
+    return false;
+  }
+};

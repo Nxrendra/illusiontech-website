@@ -4,17 +4,17 @@ import { verifyAdminSession } from '@/lib/auth-utils';
 import ServiceModel from '@/lib/models/Service';
 
 interface RouteParams {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 export async function PUT(request: Request, { params }: RouteParams) {
+  const { id } = await params;
   try {
     await verifyAdminSession();
     await connectToDB();
 
-    const { id } = params;
     const body = await request.json();
 
     // The slug should be immutable. Prevent it from being updated.
@@ -41,7 +41,7 @@ export async function PUT(request: Request, { params }: RouteParams) {
 
     return NextResponse.json(updatedService);
   } catch (error: unknown) {
-    console.error(`[API_SERVICES_PUT] (ID: ${params.id})`, error);
+    console.error(`[API_SERVICES_PUT] (ID: ${id})`, error);
     const errorMessage = error instanceof Error ? error.message : 'An unexpected error occurred.';
 
     if (errorMessage.includes('Authentication') || errorMessage.includes('session')) {
@@ -53,11 +53,10 @@ export async function PUT(request: Request, { params }: RouteParams) {
 }
 
 export async function DELETE(request: Request, { params }: RouteParams) {
+  const { id } = await params;
   try {
     await verifyAdminSession();
     await connectToDB();
-
-    const { id } = params;
 
     const deletedService = await ServiceModel.findByIdAndDelete(id);
 
@@ -67,7 +66,7 @@ export async function DELETE(request: Request, { params }: RouteParams) {
 
     return NextResponse.json({ message: 'Service deleted successfully.' });
   } catch (error: unknown) {
-    console.error(`[API_SERVICES_DELETE] (ID: ${params.id})`, error);
+    console.error(`[API_SERVICES_DELETE] (ID: ${id})`, error);
     const errorMessage = error instanceof Error ? error.message : 'An unexpected error occurred.';
 
     if (errorMessage.includes('Authentication') || errorMessage.includes('session')) {

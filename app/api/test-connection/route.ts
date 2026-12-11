@@ -1,15 +1,13 @@
 import { NextResponse } from 'next/server';
 import { connectToDB } from '@/lib/mongoose';
+import { verifyAdminSession } from '@/lib/auth-utils';
 
 // Force this route to be dynamic to prevent static analysis issues during build.
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
-    console.log('Testing database connection...');
-    console.log('MONGODB_URI exists:', !!process.env.MONGODB_URI);
-    console.log('GOOGLE_API_KEY exists:', !!process.env.GOOGLE_API_KEY);
-    
+    await verifyAdminSession();
     await connectToDB();
     
     return NextResponse.json({ 

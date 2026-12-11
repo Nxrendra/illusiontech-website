@@ -10,7 +10,8 @@ import { AdminHeader } from '@/components/admin/AdminHeader';
 const JWT_SECRET = process.env.JWT_SECRET;
 
 async function getSubmissions() {
-  const token = cookies().get('auth_token')?.value;
+  const cookieStore = await cookies();
+  const token = cookieStore.get('auth_token')?.value;
 
   if (!token || !JWT_SECRET) {
     // This check is a safeguard. The middleware should prevent this page from being rendered without a token.

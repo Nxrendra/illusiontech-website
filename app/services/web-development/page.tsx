@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 
 export type ServiceWithIcon = Omit<IServiceData, 'icon'> & {
   _id: string;
-  icon: React.ReactElement;
+  icon: React.ReactElement<{ className?: string; strokeWidth?: number }>;
 };
 
 async function getWebDevServices(): Promise<ServiceWithIcon[]> {
@@ -46,7 +46,7 @@ async function getWebDevServices(): Promise<ServiceWithIcon[]> {
     const serializedServices: (IServiceData & { _id: string })[] = JSON.parse(JSON.stringify(servicesFromDB));
     return serializedServices.map(service => ({
       ...service,
-      icon: getIcon(service.icon) as React.ReactElement,
+      icon: getIcon(service.icon) as React.ReactElement<{ className?: string; strokeWidth?: number }>,
     }));
   } catch (error) {
     console.error("Failed to fetch web development services:", error);
