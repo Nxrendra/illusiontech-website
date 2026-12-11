@@ -6,10 +6,12 @@ import { Button } from '@/components/ui/Button';
 import { ArrowRight } from 'lucide-react';
 import { HeroSection } from '@/components/home/HeroSection';
 import BentoCapabilities from '@/components/home/BentoCapabilities';
+import ComparisonSection from '@/components/home/ComparisonSection';
 import { ServicesPreviewSection } from '@/components/home/ServicesPreviewSection';
 import FeaturedWork from '@/components/home/FeaturedWork';
 import TestimonialsSection from '@/components/home/TestimonialsSection';
 import { ProcessSection } from '@/components/home/ProcessSection';
+import FaqSection from '@/components/home/FaqSection';
 import NewsletterSection from '@/components/home/NewsletterSection';
 import { ServiceWithIcon } from './page';
 import { IPageContentData } from '@/lib/models/PageContent';
@@ -33,6 +35,8 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
 
       <BentoCapabilities />
 
+      <ComparisonSection />
+
       <ServicesPreviewSection services={services} content={content} />
 
       <FeaturedWork
@@ -55,6 +59,8 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
       />
 
       <ProcessSection content={content} />
+
+      <FaqSection />
 
       <NewsletterSection content={content} />
 

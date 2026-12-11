@@ -34,7 +34,7 @@ export default function TestimonialsSection({
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4 tracking-tight"
+            className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 tracking-tight"
           >
             {heading || 'Client Feedback'}
           </motion.h2>
@@ -43,7 +43,7 @@ export default function TestimonialsSection({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-gray-400 text-lg sm:text-xl leading-relaxed"
+            className="text-muted-foreground text-lg sm:text-xl leading-relaxed"
           >
             {subheading || 'What our clients say about working with IllusionTech.'}
           </motion.p>
@@ -59,7 +59,7 @@ export default function TestimonialsSection({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="relative rounded-2xl border border-white/10 bg-gray-900/60 backdrop-blur-sm p-6 flex flex-col justify-between shadow-xl"
+                className="relative rounded-2xl border border-border bg-card p-6 flex flex-col justify-between shadow-sm"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
@@ -73,15 +73,15 @@ export default function TestimonialsSection({
                     </div>
                     <Quote className="w-5 h-5 text-accent/50" />
                   </div>
-                  <p className="text-gray-200 text-sm sm:text-base leading-relaxed mb-6">
+                  <p className="text-card-foreground text-sm sm:text-base leading-relaxed mb-6">
                     &ldquo;{item.quote}&rdquo;
                   </p>
                 </div>
 
-                <div className="border-t border-white/10 pt-4 flex items-center justify-between gap-2">
+                <div className="border-t border-border pt-4 flex items-center justify-between gap-2">
                   <div>
-                    <p className="font-semibold text-white text-sm">{item.name}</p>
-                    <p className="text-xs text-gray-400">
+                    <p className="font-semibold text-card-foreground text-sm">{item.name}</p>
+                    <p className="text-xs text-muted-foreground">
                       {item.role}
                       {item.company ? `, ${item.company}` : ''}
                     </p>

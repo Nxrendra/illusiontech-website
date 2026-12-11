@@ -49,7 +49,7 @@ export default function FeaturedWork({ heading, subheading, projects }: Featured
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-gray-400 text-lg sm:text-xl leading-relaxed"
+            className="text-muted-foreground text-lg sm:text-xl leading-relaxed"
           >
             {subheading || "A glimpse into the digital experiences we create."}
           </motion.p>
@@ -74,14 +74,14 @@ export default function FeaturedWork({ heading, subheading, projects }: Featured
                 className="group relative"
               >
                 {/* Browser Mockup Frame */}
-                <div className="relative rounded-xl overflow-hidden border border-white/10 bg-gray-900/50 backdrop-blur-sm shadow-2xl transition-all duration-500 group-hover:border-white/20 group-hover:shadow-[0_0_30px_rgba(0,0,0,0.5)]">
+                <div className="relative rounded-xl overflow-hidden border border-border bg-card shadow-lg transition-all duration-300 group-hover:border-accent/40 group-hover:shadow-xl">
 
                   {/* Browser Header */}
-                  <div className="h-8 bg-gray-800/50 border-b border-white/5 flex items-center px-4 gap-2">
-                    <div className="w-2.5 h-2.5 rounded-full bg-red-500/50" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/50" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-green-500/50" />
-                    <div className="ml-4 flex-1 h-4 bg-white/5 rounded-full max-w-[200px]" />
+                  <div className="h-8 bg-muted/80 border-b border-border flex items-center px-4 gap-2">
+                    <div className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/70" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-green-500/70" />
+                    <div className="ml-4 flex-1 h-4 bg-background/80 rounded-full max-w-[200px]" />
                   </div>
 
                   {/* Project Image/Content Area */}

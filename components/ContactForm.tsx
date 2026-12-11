@@ -217,6 +217,24 @@ function Form({ content, services }: { content: IPageContentData, services: Serv
   }, [currentStep]);
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const pkg = params.get('package');
+    const estimate = params.get('estimate');
+    const addons = params.get('addons');
+    if (pkg || estimate || addons) {
+      setFormData((prev) => ({
+        ...prev,
+        serviceType: pkg ? 'new-project' : prev.serviceType,
+        newProjectPackage: pkg || prev.newProjectPackage,
+        message:
+          prev.message ||
+          `Estimated quote from homepage calculator: $${estimate || '—'} TTD${addons ? ` (Add-ons: ${addons})` : ''}.`,
+      }));
+    }
+  }, []);
+
+  useEffect(() => {
     // This is a workaround to move the Google reCAPTCHA badge into the form.
     // This should only run once on mount.
     // The badge is rendered in a separate container by the Google script,

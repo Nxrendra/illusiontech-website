@@ -28,11 +28,24 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
   const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
 
   const activePkg = PACKAGES.find((p) => p.id === selectedPkg) ?? PACKAGES[1];
+  const activeAddonLabels = ADDONS.filter((a) => selectedAddons.includes(a.id)).map((a) => a.label);
   const addonsTotal = ADDONS.reduce(
     (sum, addon) => (selectedAddons.includes(addon.id) ? sum + addon.price : sum),
     0
   );
   const estimatedTotal = activePkg.basePrice + addonsTotal;
+
+  const quoteQuery = new URLSearchParams({
+    package: activePkg.id === 'launchpad' ? 'solo-showcase' : activePkg.id === 'ecommerce' ? 'business' : 'starter',
+    estimate: `${estimatedTotal}`,
+    ...(activeAddonLabels.length > 0 ? { addons: activeAddonLabels.join(', ') } : {}),
+  }).toString();
+
+  const whatsappEstimateText = encodeURIComponent(
+    `Hi IllusionTech! I used your quote estimator:\n• Package: ${activePkg.name} ($${activePkg.basePrice.toLocaleString()} TTD)\n${
+      activeAddonLabels.length > 0 ? `• Add-ons: ${activeAddonLabels.join(', ')}\n` : ''
+    }• Estimated Total: $${estimatedTotal.toLocaleString()} TTD`
+  );
 
   const toggleAddon = (id: string) => {
     setSelectedAddons((prev) =>
@@ -166,7 +179,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
               </div>
 
               {/* Live Total & CTA */}
-              <div className="rounded-xl bg-muted/70 border border-border p-4 flex items-center justify-between gap-4">
+              <div className="rounded-xl bg-muted/70 border border-border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <p className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
                     Estimated Total
@@ -176,12 +189,23 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
                     <span className="text-xs font-normal text-muted-foreground">TTD</span>
                   </p>
                 </div>
-                <Button asChild size="sm" className="rounded-full px-4">
-                  <Link href="/contact">
-                    Request Quote
-                    <ArrowRight className="ml-1.5 w-3.5 h-3.5" />
-                  </Link>
-                </Button>
+                <div className="flex items-center gap-2">
+                  <Button asChild size="sm" variant="outline" className="rounded-full px-3.5">
+                    <a
+                      href={`https://wa.me/18684671453?text=${whatsappEstimateText}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      WhatsApp
+                    </a>
+                  </Button>
+                  <Button asChild size="sm" className="rounded-full px-4">
+                    <Link href={`/contact?${quoteQuery}`}>
+                      Request Quote
+                      <ArrowRight className="ml-1.5 w-3.5 h-3.5" />
+                    </Link>
+                  </Button>
+                </div>
               </div>
             </div>
           </motion.div>
