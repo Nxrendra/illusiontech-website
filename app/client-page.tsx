@@ -6,6 +6,7 @@ import React, { useEffect } from 'react';
 import { Button } from '@/components/ui/Button';
 import { ArrowRight } from 'lucide-react';
 import { HeroSection } from '@/components/home/HeroSection';
+import StudioMarquee from '@/components/home/StudioMarquee';
 import BentoCapabilities from '@/components/home/BentoCapabilities';
 import VisualCraftGallery from '@/components/home/VisualCraftGallery';
 import ComparisonSection from '@/components/home/ComparisonSection';
@@ -34,6 +35,8 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
   return (
     <>
       <HeroSection content={content} />
+
+      <StudioMarquee />
 
       <BentoCapabilities />
 

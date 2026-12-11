@@ -1,6 +1,8 @@
 'use client';
 
-import { ChevronDown } from 'lucide-react';
+import Link from 'next/link';
+import { Plus, ArrowRight } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
 
 const FAQS = [
   {
@@ -27,35 +29,56 @@ const FAQS = [
 
 export default function FaqSection() {
   return (
-    <section className="py-20 md:py-24 bg-muted/40 border-t border-border/60">
-      <div className="container max-w-3xl">
-        <div className="text-center mb-12">
-          <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-2">
-            FAQ
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-            Common Questions
-          </h2>
-        </div>
+    <section className="py-20 md:py-28 bg-background border-t border-border/60">
+      <div className="container">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Sticky Editorial Column */}
+          <div className="lg:col-span-5 lg:sticky lg:top-28">
+            <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-2">
+              Questions &amp; Clarity
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-4">
+              Everything you need to know before starting.
+            </h2>
+            <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-6">
+              Still unsure which package fits? Message us directly on WhatsApp or request a free 15-minute consultation.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Button asChild size="sm" className="rounded-full px-5">
+                <Link href="/contact">
+                  Ask a Question <ArrowRight className="ml-1.5 w-3.5 h-3.5" />
+                </Link>
+              </Button>
+              <Button asChild size="sm" variant="outline" className="rounded-full px-5">
+                <a
+                  href="https://wa.me/18684671453?text=Hi%20IllusionTech!%20I%20have%20a%20question%20about%20a%20project."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Chat on WhatsApp
+                </a>
+              </Button>
+            </div>
+          </div>
 
-        <div className="space-y-3">
-          {FAQS.map((item) => (
-            <details
-              key={item.q}
-              className="group rounded-2xl border border-border bg-card px-6 py-4 shadow-sm transition-colors open:border-accent/40"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-card-foreground text-sm sm:text-base">
-                <span>{item.q}</span>
-                <ChevronDown className="h-4 w-4 flex-shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180" />
-              </summary>
-              <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                {item.a}
-              </p>
-            </details>
-          ))}
+          {/* Right Minimal Editorial Accordion */}
+          <div className="lg:col-span-7 divide-y divide-border border-y border-border">
+            {FAQS.map((item) => (
+              <details key={item.q} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-foreground text-base sm:text-lg">
+                  <span>{item.q}</span>
+                  <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-border bg-muted/50 text-muted-foreground transition-transform duration-200 group-open:rotate-45 group-open:border-accent group-open:text-accent">
+                    <Plus className="h-4 w-4" />
+                  </span>
+                </summary>
+                <p className="mt-3 pr-8 text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  {item.a}
+                </p>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
     </section>
   );
 }
-
