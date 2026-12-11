@@ -41,3 +41,4 @@ export function SpotlightCard({ children, className, onMouseMove, ...props }: Sp
     </div>
   );
 }
+

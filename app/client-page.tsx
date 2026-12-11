@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { ArrowRight } from 'lucide-react';
 import { HeroSection } from '@/components/home/HeroSection';
 import BentoCapabilities from '@/components/home/BentoCapabilities';
+import InteractivePlayground from '@/components/home/InteractivePlayground';
 import ComparisonSection from '@/components/home/ComparisonSection';
 import { ServicesPreviewSection } from '@/components/home/ServicesPreviewSection';
 import FeaturedWork from '@/components/home/FeaturedWork';
@@ -34,6 +35,8 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
       <HeroSection content={content} />
 
       <BentoCapabilities />
+
+      <InteractivePlayground />
 
       <ComparisonSection />
 
