@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X, Star } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -171,10 +172,19 @@ const EnhancedNavbar = () => {
             onMouseEnter={(e) => setInteraction("Let's head back to the homepage.", e.currentTarget)}
             onMouseLeave={() => setInteraction(null, null)}
             href="/"
-            className={`font-sans flex items-center text-xl sm:text-2xl font-bold tracking-tight transition-colors duration-300 ${
+            className={`font-sans flex items-center gap-2.5 text-xl sm:text-2xl font-bold tracking-tight transition-colors duration-300 ${
               useForegroundText ? 'text-foreground' : 'text-white'
             }`}
           >
+            <span className="relative h-8 w-8 sm:h-9 sm:w-9 rounded-xl overflow-hidden ring-1 ring-white/20 shadow-sm flex-shrink-0 bg-[#0d0f13]">
+              <Image
+                src="/images/itd-logo.jpg"
+                alt="IllusionTech Development logo"
+                fill
+                sizes="36px"
+                className="object-cover"
+              />
+            </span>
             <span>
               Illusion<span className="text-accent">Tech</span>
             </span>
