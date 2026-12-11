@@ -5,69 +5,81 @@ import Image from 'next/image';
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
-import {
-  ArrowRight,
-  ShoppingBag,
-  Sparkles,
-  MessageCircle,
-  Globe,
-  Monitor,
-  Smartphone,
-  Plus,
-  TrendingUp,
-  Users,
-  CheckCircle2,
-  ShieldCheck,
-} from 'lucide-react';
+import { ArrowRight, Check, Plus, Clock, ShieldCheck } from 'lucide-react';
 import { IPageContentData } from '@/lib/models/PageContent';
 
 interface HeroSectionProps {
   content: IPageContentData;
 }
 
-const PREVIEW_TIERS = [
+const PACKAGES = [
   {
     id: 'launchpad',
-    tab: '1-Page',
-    name: 'Launchpad',
+    tab: 'Launchpad',
+    name: 'Launchpad (1-Page)',
     slug: 'solo-showcase',
-    price: 1200,
+    basePrice: 1200,
     timeline: '5–7 days',
-    url: 'studio.tt',
+    idealFor: 'Freelancers, creators & local services',
+    includes: [
+      'Custom mobile-first single-page layout',
+      'Direct WhatsApp & contact lead form',
+      'Fast Next.js hosting & basic SEO setup',
+    ],
   },
   {
     id: 'starter',
     tab: 'Business',
     name: 'Business Starter',
     slug: 'starter',
-    price: 2500,
+    basePrice: 2500,
     timeline: '2–3 weeks',
-    url: 'apex-tt.com',
+    idealFor: 'Growing companies needing 3–5 pages',
+    includes: [
+      'Up to 5 custom-designed pages',
+      'Easy CMS editing + WhatsApp/lead capture',
+      'Local Trinidad & Tobago SEO foundations',
+    ],
   },
   {
     id: 'ecommerce',
     tab: 'Store',
-    name: 'E-Commerce',
+    name: 'E-Commerce Store',
     slug: 'business',
-    price: 4500,
+    basePrice: 4500,
     timeline: '3–5 weeks',
-    url: 'islandgoods.tt',
+    idealFor: 'Brands ready to sell products 24/7',
+    includes: [
+      'Full storefront, cart & order dashboard',
+      'WiPay, Stripe & bank transfer checkout',
+      'Product SEO & analytics tracking',
+    ],
   },
   {
     id: 'custom',
-    tab: 'Custom App',
+    tab: 'Custom',
     name: 'Omega Suite',
     slug: 'pro',
-    price: 7500,
+    basePrice: 7500,
     timeline: '4–8+ weeks',
-    url: 'app.portal.tt',
+    idealFor: 'Portals, booking engines & custom apps',
+    includes: [
+      'Bespoke platform & user role permissions',
+      'Custom admin operations dashboard',
+      'Third-party API & automation integrations',
+    ],
   },
 ] as const;
 
+const ADDONS = [
+  { id: 'copywriting', label: 'Copywriting', price: 300 },
+  { id: 'booking', label: 'Booking', price: 350 },
+  { id: 'rush', label: 'Rush', price: 350 },
+] as const;
+
 export const HeroSection = ({ content }: HeroSectionProps) => {
-  const [selectedTier, setSelectedTier] = useState<(typeof PREVIEW_TIERS)[number]['id']>('starter');
-  const [viewportMode, setViewportMode] = useState<'desktop' | 'mobile'>('desktop');
-  const [cartCount, setCartCount] = useState(2);
+  const [selectedPkg, setSelectedPkg] = useState<(typeof PACKAGES)[number]['id']>('starter');
+  const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const heroRef = useRef<HTMLElement>(null);
 
@@ -84,13 +96,31 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
     setParallax({ x: normX, y: normY });
   };
 
-  const activeTier = PREVIEW_TIERS.find((t) => t.id === selectedTier) ?? PREVIEW_TIERS[1];
+  const activePkg = PACKAGES.find((p) => p.id === selectedPkg) ?? PACKAGES[1];
+  const activeAddonLabels = ADDONS.filter((a) => selectedAddons.includes(a.id)).map((a) => a.label);
+  const addonsTotal = ADDONS.reduce(
+    (sum, addon) => (selectedAddons.includes(addon.id) ? sum + addon.price : sum),
+    0
+  );
+  const estimatedTotal = activePkg.basePrice + addonsTotal;
+
   const quoteQuery = new URLSearchParams({
-    package: activeTier.slug,
-    estimate: `${activeTier.price}`,
+    package: activePkg.slug,
+    estimate: `${estimatedTotal}`,
+    ...(activeAddonLabels.length > 0 ? { addons: activeAddonLabels.join(', ') } : {}),
   }).toString();
 
-  const isMobilePreview = viewportMode === 'mobile';
+  const whatsappEstimateText = encodeURIComponent(
+    `Hi IllusionTech! I used your instant estimator:\n• Package: ${activePkg.name} ($${activePkg.basePrice.toLocaleString()} TTD)\n${
+      activeAddonLabels.length > 0 ? `• Add-ons: ${activeAddonLabels.join(', ')}\n` : ''
+    }• Estimated Total: $${estimatedTotal.toLocaleString()} TTD`
+  );
+
+  const toggleAddon = (id: string) => {
+    setSelectedAddons((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
 
   return (
     <section
@@ -146,13 +176,13 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
       />
 
       <div className="container relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
           {/* Left Column: Editorial Copy */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
-            className="lg:col-span-6"
+            className="lg:col-span-6 xl:col-span-7"
           >
             <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-border/80 bg-background/65 px-3.5 py-1.5 text-xs font-mono text-muted-foreground backdrop-blur-md shadow-sm">
               <span className="relative h-4 w-4 rounded-sm overflow-hidden flex-shrink-0 bg-[#0d0f13]">
@@ -161,7 +191,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
               <span>Trinidad &amp; Tobago • Founding Client Rates</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl xl:text-[58px] font-extrabold tracking-tight text-foreground leading-[1.07]">
+            <h1 className="text-4xl sm:text-5xl xl:text-[60px] font-extrabold tracking-tight text-foreground leading-[1.07]">
               {content.homeHeroHeading ?? 'Modern Web Engineering, Built to Convert.'}
             </h1>
 
@@ -188,350 +218,138 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
             </div>
           </motion.div>
 
-          {/* Right Column: Rich Interactive Studio Preview (Desktop & Mobile responsive) */}
+          {/* Right Column: Seamless Frosted Scope & Estimate Card */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1, ease: 'easeOut' }}
-            className="lg:col-span-6"
+            className="lg:col-span-6 xl:col-span-5"
           >
-            <div className="w-full max-w-xl mx-auto lg:ml-auto rounded-2xl border border-white/30 dark:border-white/10 bg-background/75 dark:bg-zinc-950/75 backdrop-blur-2xl shadow-[0_24px_80px_-20px_rgba(139,92,246,0.3)] overflow-hidden">
-              {/* Top Controls Bar: Tier Switcher + Desktop/Mobile Toggle */}
-              <div className="px-3.5 py-3 border-b border-border/70 flex flex-wrap items-center justify-between gap-2 bg-muted/40">
-                <div className="flex flex-wrap items-center gap-1 rounded-xl bg-background/80 p-1 border border-border/70">
-                  {PREVIEW_TIERS.map((tier) => {
-                    const active = tier.id === selectedTier;
+            <div className="relative max-w-md mx-auto lg:ml-auto rounded-3xl border border-white/30 dark:border-white/10 bg-background/60 dark:bg-zinc-950/60 backdrop-blur-2xl shadow-[0_24px_80px_-20px_rgba(139,92,246,0.28)] overflow-hidden">
+              {/* Subtle ITD-inspired top gradient hairline */}
+              <div
+                className="h-0.5 w-full bg-gradient-to-r from-rose-500/80 via-violet-500/80 to-blue-500/80"
+                aria-hidden="true"
+              />
+
+              <div className="p-5 sm:p-6">
+                {/* 4-Tier Sliding Pill Switcher */}
+                <div className="grid grid-cols-4 gap-1 rounded-xl bg-muted/60 p-1 border border-border/60 mb-5">
+                  {PACKAGES.map((pkg) => {
+                    const isSelected = pkg.id === selectedPkg;
                     return (
                       <button
-                        key={tier.id}
+                        key={pkg.id}
                         type="button"
-                        onClick={() => setSelectedTier(tier.id)}
-                        className={`relative px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors ${
-                          active ? 'text-foreground font-semibold' : 'text-muted-foreground hover:text-foreground'
+                        onClick={() => setSelectedPkg(pkg.id)}
+                        className={`relative rounded-lg py-1.5 text-[11px] sm:text-xs font-medium transition-colors text-center ${
+                          isSelected ? 'text-foreground font-semibold' : 'text-muted-foreground hover:text-foreground'
                         }`}
                       >
-                        {active && (
+                        {isSelected && (
                           <motion.span
-                            layoutId="heroPreviewTab"
+                            layoutId="heroScopePill"
                             transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                            className="absolute inset-0 rounded-lg bg-muted border border-border/80 shadow-sm"
+                            className="absolute inset-0 rounded-lg bg-background shadow-sm border border-border/80"
                           />
                         )}
-                        <span className="relative z-10">{tier.tab}</span>
+                        <span className="relative z-10">{pkg.tab}</span>
                       </button>
                     );
                   })}
                 </div>
 
-                {/* Desktop / Mobile Viewport Toggle */}
-                <div className="hidden sm:inline-flex items-center gap-1 rounded-lg bg-background/80 p-1 border border-border/70">
-                  <button
-                    type="button"
-                    onClick={() => setViewportMode('desktop')}
-                    aria-label="Desktop preview"
-                    className={`p-1.5 rounded-md transition-colors ${
-                      !isMobilePreview ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground'
-                    }`}
+                {/* Informative Package Breakdown */}
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activePkg.id}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.18 }}
+                    className="space-y-4"
                   >
-                    <Monitor className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setViewportMode('mobile')}
-                    aria-label="Mobile preview"
-                    className={`p-1.5 rounded-md transition-colors ${
-                      isMobilePreview ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground'
-                    }`}
-                  >
-                    <Smartphone className="w-3.5 h-3.5" />
-                  </button>
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <h2 className="text-lg font-bold text-foreground">{activePkg.name}</h2>
+                        <p className="text-xs text-muted-foreground mt-0.5">{activePkg.idealFor}</p>
+                      </div>
+                      <span className="inline-flex items-center gap-1 text-[11px] font-mono px-2.5 py-1 rounded-full bg-muted/70 border border-border/70 text-muted-foreground whitespace-nowrap">
+                        <Clock className="w-3 h-3 text-accent" />
+                        {activePkg.timeline}
+                      </span>
+                    </div>
+
+                    <ul className="space-y-2 rounded-2xl bg-background/50 border border-border/60 p-3.5">
+                      {activePkg.includes.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5 text-xs sm:text-[13px] text-foreground/90">
+                          <Check className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Optional Add-On Pills */}
+                <div className="mt-4 pt-4 border-t border-border/50">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                      Optional Add-ons
+                    </span>
+                    <span className="text-[10px] font-mono text-muted-foreground flex items-center gap-1">
+                      <ShieldCheck className="w-3 h-3 text-emerald-500" /> 50/50 split
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {ADDONS.map((addon) => {
+                      const active = selectedAddons.includes(addon.id);
+                      return (
+                        <button
+                          key={addon.id}
+                          type="button"
+                          onClick={() => toggleAddon(addon.id)}
+                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] transition-all ${
+                            active
+                              ? 'border-violet-500/60 bg-violet-500/15 text-foreground font-semibold'
+                              : 'border-border/70 bg-background/40 text-muted-foreground hover:text-foreground hover:border-foreground/30'
+                          }`}
+                        >
+                          {active ? (
+                            <Check className="w-3 h-3 text-violet-500" />
+                          ) : (
+                            <Plus className="w-3 h-3 opacity-60" />
+                          )}
+                          <span>{addon.label}</span>
+                          <span className="font-mono opacity-75">+${addon.price}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
 
-              {/* Interactive Preview Stage */}
-              <div className="p-3 sm:p-4 bg-gradient-to-br from-background/60 via-background/40 to-violet-500/5">
-                <motion.div
-                  layout
-                  transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                  className={`mx-auto border border-border/80 bg-card/95 shadow-inner overflow-hidden ${
-                    isMobilePreview
-                      ? 'max-w-[270px] rounded-[26px] border-2 border-foreground/20'
-                      : 'w-full rounded-xl'
-                  }`}
-                >
-                  {/* Simulated Browser / Phone Status Header */}
-                  <div className="px-3.5 py-2 border-b border-border/60 bg-muted/40 flex items-center justify-between text-[10px] font-mono text-muted-foreground">
-                    {isMobilePreview ? (
-                      <>
-                        <span>9:41</span>
-                        <span className="h-1.5 w-10 rounded-full bg-foreground/20" />
-                        <span>5G</span>
-                      </>
-                    ) : (
-                      <>
-                        <div className="flex items-center gap-1.5">
-                          <span className="w-2 h-2 rounded-full bg-rose-500/75" />
-                          <span className="w-2 h-2 rounded-full bg-amber-400/75" />
-                          <span className="w-2 h-2 rounded-full bg-emerald-500/75" />
-                        </div>
-                        <span className="inline-flex items-center gap-1 text-foreground/80">
-                          <Globe className="w-3 h-3 text-accent" />
-                          {activeTier.url}
-                        </span>
-                        <span className="text-emerald-600 dark:text-emerald-400">● Live</span>
-                      </>
-                    )}
-                  </div>
-
-                  {/* Rich Interactive Canvas */}
-                  <div className="p-4 sm:p-5 min-h-[275px] sm:min-h-[300px] flex flex-col justify-between">
-                    <AnimatePresence mode="wait">
-                      {selectedTier === 'launchpad' && (
-                        <motion.div
-                          key="launchpad"
-                          initial={{ opacity: 0, y: 8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -8 }}
-                          transition={{ duration: 0.2 }}
-                          className="h-full flex flex-col justify-between gap-4"
-                        >
-                          <div className="flex items-center justify-between">
-                            <span className="text-xs font-bold text-foreground">Nadia&apos;s Creative Studio</span>
-                            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
-                              Available Now
-                            </span>
-                          </div>
-
-                          <div className="rounded-xl bg-gradient-to-br from-violet-500/15 via-rose-500/10 to-transparent border border-border/70 p-4 text-center">
-                            <div className="mx-auto mb-2.5 h-10 w-10 rounded-full bg-gradient-to-tr from-violet-500 to-rose-500 flex items-center justify-center text-white shadow-md">
-                              <Sparkles className="w-5 h-5" />
-                            </div>
-                            <h3 className="text-base sm:text-lg font-extrabold text-card-foreground">
-                              Brand Identity &amp; Digital Design
-                            </h3>
-                            <p className="text-xs text-muted-foreground mt-1 max-w-xs mx-auto">
-                              Sleek 1-page showcase with portfolio highlights, services, and instant WhatsApp booking.
-                            </p>
-                            <div className="mt-3.5 flex justify-center gap-2">
-                              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 text-white px-3 py-1.5 text-[11px] font-semibold">
-                                <MessageCircle className="w-3 h-3" /> WhatsApp Me
-                              </span>
-                              <span className="inline-flex items-center rounded-full border border-border bg-background px-3 py-1.5 text-[11px] font-medium text-foreground">
-                                View Work
-                              </span>
-                            </div>
-                          </div>
-
-                          <div className={`grid gap-2 ${isMobilePreview ? 'grid-cols-2' : 'grid-cols-3'}`}>
-                            {[
-                              { k: 'Load Time', v: '0.4s' },
-                              { k: 'Mobile Score', v: '99/100' },
-                              ...(!isMobilePreview ? [{ k: 'Delivery', v: '5–7 Days' }] : []),
-                            ].map((stat) => (
-                              <div key={stat.k} className="rounded-lg bg-muted/50 border border-border/60 p-2 text-center">
-                                <p className="text-xs font-extrabold font-mono text-foreground">{stat.v}</p>
-                                <p className="text-[10px] text-muted-foreground">{stat.k}</p>
-                              </div>
-                            ))}
-                          </div>
-                        </motion.div>
-                      )}
-
-                      {selectedTier === 'starter' && (
-                        <motion.div
-                          key="starter"
-                          initial={{ opacity: 0, y: 8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -8 }}
-                          transition={{ duration: 0.2 }}
-                          className="h-full flex flex-col justify-between gap-3.5"
-                        >
-                          <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
-                            <span className="text-xs font-bold text-foreground">Apex Engineering TT</span>
-                            {!isMobilePreview && (
-                              <div className="flex gap-3 text-[10px] font-mono text-muted-foreground">
-                                <span>Home</span>
-                                <span>Services</span>
-                                <span>Projects</span>
-                                <span className="text-accent font-semibold">Quote</span>
-                              </div>
-                            )}
-                          </div>
-
-                          <div className="rounded-xl bg-muted/40 border border-border/70 p-3.5 flex items-center justify-between gap-3">
-                            <div>
-                              <p className="text-[10px] font-mono text-accent font-semibold uppercase">
-                                5-Page Business Site
-                              </p>
-                              <p className="text-sm sm:text-base font-bold text-foreground mt-0.5">
-                                Built to rank on Google &amp; convert leads.
-                              </p>
-                            </div>
-                            <span className="flex-shrink-0 rounded-full bg-accent text-accent-foreground px-3 py-1.5 text-[10px] font-semibold">
-                              Get Quote
-                            </span>
-                          </div>
-
-                          <div className={`grid gap-2.5 ${isMobilePreview ? 'grid-cols-1' : 'grid-cols-3'}`}>
-                            {[
-                              { title: 'CMS Control', desc: 'Edit text anytime' },
-                              { title: 'Local SEO', desc: 'Schema & fast load' },
-                              ...(!isMobilePreview ? [{ title: 'Lead Capture', desc: 'Email + WhatsApp' }] : []),
-                            ].map((card) => (
-                              <div
-                                key={card.title}
-                                className="rounded-lg border border-border bg-background/80 p-2.5 text-left"
-                              >
-                                <div className="flex items-center gap-1.5 mb-1">
-                                  <CheckCircle2 className="w-3.5 h-3.5 text-accent" />
-                                  <p className="text-[11px] font-semibold text-foreground">{card.title}</p>
-                                </div>
-                                <p className="text-[10px] text-muted-foreground">{card.desc}</p>
-                              </div>
-                            ))}
-                          </div>
-
-                          <div className="flex items-center justify-between text-[10px] font-mono text-muted-foreground pt-1">
-                            <span>SSL + Mobile Responsive</span>
-                            <span className="text-emerald-600 dark:text-emerald-400">Ready in 2–3 Weeks</span>
-                          </div>
-                        </motion.div>
-                      )}
-
-                      {selectedTier === 'ecommerce' && (
-                        <motion.div
-                          key="ecommerce"
-                          initial={{ opacity: 0, y: 8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -8 }}
-                          transition={{ duration: 0.2 }}
-                          className="h-full flex flex-col justify-between gap-3.5"
-                        >
-                          <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
-                            <span className="text-xs font-bold text-foreground">Island Goods Store</span>
-                            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono bg-accent/15 text-accent px-2.5 py-1 rounded-full font-semibold">
-                              <ShoppingBag className="w-3 h-3" /> Cart ({cartCount})
-                            </span>
-                          </div>
-
-                          <div className={`grid gap-2.5 ${isMobilePreview ? 'grid-cols-1' : 'grid-cols-2'}`}>
-                            {[
-                              { name: 'Signature Care Kit', price: '$280 TTD', tone: 'from-violet-500/25 to-rose-500/15' },
-                              ...(!isMobilePreview
-                                ? [{ name: 'Island Gift Bundle', price: '$450 TTD', tone: 'from-blue-500/25 to-emerald-500/15' }]
-                                : []),
-                            ].map((prod) => (
-                              <div
-                                key={prod.name}
-                                className="rounded-xl border border-border bg-background/80 p-2.5 flex flex-col justify-between"
-                              >
-                                <div className={`h-16 rounded-lg bg-gradient-to-br ${prod.tone} mb-2 flex items-end p-2`}>
-                                  <span className="text-[9px] font-mono bg-background/80 backdrop-blur-sm px-1.5 py-0.5 rounded text-foreground">
-                                    In Stock
-                                  </span>
-                                </div>
-                                <div className="flex items-center justify-between gap-2">
-                                  <div>
-                                    <p className="text-[11px] font-semibold text-foreground">{prod.name}</p>
-                                    <p className="text-[11px] font-mono text-accent font-bold">{prod.price}</p>
-                                  </div>
-                                  <button
-                                    type="button"
-                                    onClick={() => setCartCount((c) => c + 1)}
-                                    className="h-7 w-7 rounded-full bg-foreground text-background flex items-center justify-center hover:opacity-85 transition-opacity"
-                                    title="Add to cart"
-                                  >
-                                    <Plus className="w-3.5 h-3.5" />
-                                  </button>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-
-                          <div className="rounded-lg bg-emerald-500/10 border border-emerald-500/25 px-3 py-2 flex items-center justify-between text-[10px]">
-                            <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700 dark:text-emerald-300">
-                              <ShieldCheck className="w-3.5 h-3.5" />
-                              WiPay, Stripe &amp; Bank Transfer
-                            </span>
-                            <span className="font-mono text-muted-foreground">Tap + to test</span>
-                          </div>
-                        </motion.div>
-                      )}
-
-                      {selectedTier === 'custom' && (
-                        <motion.div
-                          key="custom"
-                          initial={{ opacity: 0, y: 8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -8 }}
-                          transition={{ duration: 0.2 }}
-                          className="h-full flex flex-col justify-between gap-3.5"
-                        >
-                          <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
-                            <span className="text-xs font-bold text-foreground">Omega Operations Portal</span>
-                            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-400">
-                              Admin + Roles
-                            </span>
-                          </div>
-
-                          <div className="grid grid-cols-2 gap-2.5">
-                            <div className="rounded-xl border border-border bg-muted/40 p-3">
-                              <p className="text-[10px] font-mono text-muted-foreground flex items-center gap-1">
-                                <TrendingUp className="w-3 h-3 text-emerald-500" /> Monthly Revenue
-                              </p>
-                              <p className="text-base sm:text-lg font-extrabold font-mono text-foreground mt-1">
-                                $24,800 <span className="text-[10px] font-normal text-muted-foreground">TTD</span>
-                              </p>
-                            </div>
-                            <div className="rounded-xl border border-border bg-muted/40 p-3">
-                              <p className="text-[10px] font-mono text-muted-foreground flex items-center gap-1">
-                                <Users className="w-3 h-3 text-accent" /> Active Clients
-                              </p>
-                              <p className="text-base sm:text-lg font-extrabold font-mono text-foreground mt-1">
-                                142 <span className="text-[10px] font-normal text-emerald-500">+18%</span>
-                              </p>
-                            </div>
-                          </div>
-
-                          {/* Mini Bar Chart Visual */}
-                          <div className="rounded-xl border border-border bg-background/80 p-3">
-                            <div className="flex items-center justify-between text-[10px] font-mono text-muted-foreground mb-2">
-                              <span>API &amp; Booking Activity</span>
-                              <span className="text-emerald-500">99.9% Uptime</span>
-                            </div>
-                            <div className="flex items-end gap-1.5 h-14">
-                              {[42, 65, 54, 82, 74, 96, 88].map((height, idx) => (
-                                <div
-                                  key={idx}
-                                  className="flex-1 rounded-t-md bg-gradient-to-t from-accent/40 to-violet-500/80"
-                                  style={{ height: `${height}%` }}
-                                />
-                              ))}
-                            </div>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                </motion.div>
-              </div>
-
-              {/* Bottom Price & Action Bar */}
-              <div className="px-4 py-3 border-t border-border/70 bg-muted/40 flex flex-wrap items-center justify-between gap-3">
+              {/* Frosted Price & CTA Footer */}
+              <div className="px-5 sm:px-6 py-3.5 border-t border-border/60 bg-muted/40 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
-                    {activeTier.name} · {activeTier.timeline}
+                    Estimated Starting Total
                   </p>
-                  <p className="text-base sm:text-lg font-extrabold font-mono text-foreground">
-                    From ${activeTier.price.toLocaleString()} TTD
-                  </p>
+                  <motion.p
+                    key={estimatedTotal}
+                    initial={{ opacity: 0, y: -3 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="text-xl font-extrabold font-mono text-foreground"
+                  >
+                    ${estimatedTotal.toLocaleString()}{' '}
+                    <span className="text-xs font-normal text-muted-foreground">TTD</span>
+                  </motion.p>
                 </div>
+
                 <div className="flex items-center gap-2">
                   <Button asChild size="sm" variant="outline" className="rounded-full px-3.5 bg-background/70">
                     <a
-                      href={`https://wa.me/18684671453?text=${encodeURIComponent(
-                        `Hi IllusionTech! I'm interested in the ${activeTier.name} package (From $${activeTier.price.toLocaleString()} TTD).`
-                      )}`}
+                      href={`https://wa.me/18684671453?text=${whatsappEstimateText}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
