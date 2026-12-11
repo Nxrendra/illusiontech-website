@@ -65,3 +65,4 @@ export async function POST() {
     return NextResponse.json({ error: 'Failed to sync default packages.' }, { status: 500 });
   }
 }
+

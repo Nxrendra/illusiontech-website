@@ -30,6 +30,7 @@ import { SectionHeader } from '@/components/home/SectionHeader';
 import { ServicesPreviewSection } from '@/components/home/ServicesPreviewSection';
 import { PrinciplesSection } from '@/components/home/PrinciplesSection';
 import FeaturedWork from '@/components/home/FeaturedWork';
+import TestimonialsSection from '@/components/home/TestimonialsSection';
 import { TechStackSection } from '@/components/home/TechStackSection';
 import { ProcessSection } from '@/components/home/ProcessSection';
 import { DigitalKnowledgeSection } from '@/components/home/DigitalKnowledgeSection';
@@ -181,6 +182,12 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
             tier: linkedService?.name || 'Standard'
           };
         })} 
+      />
+
+      <TestimonialsSection
+        heading={content.homeTestimonialsHeading}
+        subheading={content.homeTestimonialsSubheading}
+        testimonials={content.testimonials}
       />
 
       {/* Animated Stats Section */}

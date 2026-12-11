@@ -6,6 +6,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/shared/Footer';
 import { Toaster } from 'sonner';
 import CookieConsentBanner from '@/components/ui/CookieConsentBanner';
+import WhatsAppFloatingButton from '@/components/WhatsAppFloatingButton';
 import { usePathname } from 'next/navigation';
 
 const ChatWidgetContainer = dynamic(
@@ -29,6 +30,7 @@ export default function ClientProviders({
       {!isAdminPage && <Navbar />}
       {children}
       {!isAdminPage && <Footer />}
+      {!isAdminPage && <WhatsAppFloatingButton />}
       <ChatWidgetContainer />
       <CookieConsentBanner />
     </ThemeProvider>

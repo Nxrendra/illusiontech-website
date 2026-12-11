@@ -19,7 +19,7 @@ interface PageContentManagerProps {
   initialContent: IPageContentData;
 }
 
-type ObjectArrayKey = 'coreBeliefs' | 'futureGoals' | 'homeWhyChooseUsPoints' | 'milestones' | 'principles' | 'processSteps' | 'digitalKnowledgeBase' | 'featuredProjects';
+type ObjectArrayKey = 'coreBeliefs' | 'futureGoals' | 'homeWhyChooseUsPoints' | 'milestones' | 'principles' | 'processSteps' | 'digitalKnowledgeBase' | 'featuredProjects' | 'testimonials';
 
 export default function PageContentManager({ initialContent }: PageContentManagerProps) {
   const [formData, setFormData] = useState<IPageContentData>(initialContent);
@@ -100,6 +100,9 @@ export default function PageContentManager({ initialContent }: PageContentManage
         break;
       case 'featuredProjects':
         newItem = { title: 'New Project', description: '', serviceId: '', imageUrl: '', videoUrl: '', videoWebmUrl: '', link: '', tags: [] };
+        break;
+      case 'testimonials':
+        newItem = { name: '', role: '', company: '', quote: '', projectType: '', rating: 5 };
         break;
       default:
         // This should not happen with TypeScript, but as a fallback:
@@ -411,6 +414,29 @@ export default function PageContentManager({ initialContent }: PageContentManage
                     </div>
                   ))}
                   <Button type="button" variant="outline" size="sm" onClick={() => addArrayItem('featuredProjects')}><PlusCircle className="mr-2 h-4 w-4" /> Add Project</Button>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="testimonials">
+                <AccordionTrigger>Testimonials Section</AccordionTrigger>
+                <AccordionContent className="space-y-4 pt-4">
+                  <div className="space-y-2"><Label htmlFor="homeTestimonialsHeading">Heading</Label><Input id="homeTestimonialsHeading" name="homeTestimonialsHeading" value={formData.homeTestimonialsHeading || ''} onChange={handleInputChange} /></div>
+                  <div className="space-y-2"><Label htmlFor="homeTestimonialsSubheading">Subheading</Label><Textarea id="homeTestimonialsSubheading" name="homeTestimonialsSubheading" value={formData.homeTestimonialsSubheading || ''} onChange={handleInputChange} /></div>
+                  <Label>Client Testimonials</Label>
+                  {(formData.testimonials || []).map((item, index) => (
+                    <div key={index} className="p-4 border rounded-md space-y-3 relative bg-background">
+                      <Button type="button" variant="ghost" size="icon" className="absolute top-2 right-2" onClick={() => removeArrayItem('testimonials', index)}><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div className="space-y-2"><Label>Client Name</Label><Input value={item.name} onChange={(e) => handleObjectArrayChange('testimonials', index, 'name', e.target.value)} placeholder="Jane Doe" /></div>
+                        <div className="space-y-2"><Label>Role / Title</Label><Input value={item.role} onChange={(e) => handleObjectArrayChange('testimonials', index, 'role', e.target.value)} placeholder="Founder" /></div>
+                        <div className="space-y-2"><Label>Company (optional)</Label><Input value={item.company || ''} onChange={(e) => handleObjectArrayChange('testimonials', index, 'company', e.target.value)} placeholder="Acme TT" /></div>
+                        <div className="space-y-2"><Label>Project / Package Tag (optional)</Label><Input value={item.projectType || ''} onChange={(e) => handleObjectArrayChange('testimonials', index, 'projectType', e.target.value)} placeholder="Business Starter" /></div>
+                      </div>
+                      <div className="space-y-2"><Label>Quote</Label><Textarea value={item.quote} onChange={(e) => handleObjectArrayChange('testimonials', index, 'quote', e.target.value)} placeholder="What they loved about working with IllusionTech..." /></div>
+                      <div className="space-y-2 max-w-[140px]"><Label>Rating (1-5)</Label><Input type="number" min={1} max={5} value={item.rating ?? 5} onChange={(e) => handleObjectArrayChange('testimonials', index, 'rating', Number(e.target.value))} /></div>
+                    </div>
+                  ))}
+                  <Button type="button" variant="outline" size="sm" onClick={() => addArrayItem('testimonials')}><PlusCircle className="mr-2 h-4 w-4" /> Add Testimonial</Button>
                 </AccordionContent>
               </AccordionItem>
 

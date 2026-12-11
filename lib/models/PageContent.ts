@@ -99,6 +99,16 @@ export interface IPageContentData {
     link: string;
     tags: string[];
   }[];
+  homeTestimonialsHeading?: string;
+  homeTestimonialsSubheading?: string;
+  testimonials?: {
+    name: string;
+    role: string;
+    company?: string;
+    quote: string;
+    projectType?: string;
+    rating?: number;
+  }[];
 
   // Legal Pages
   termsOfServiceContent?: string;
@@ -285,6 +295,21 @@ const PageContentSchema: Schema = new Schema({
         tags: ['WebGL', 'Interactive']
       }
     ]
+  },
+
+  // Testimonials Section
+  homeTestimonialsHeading: { type: String, default: 'Client Feedback' },
+  homeTestimonialsSubheading: { type: String, default: 'What our clients say about working with IllusionTech.' },
+  testimonials: {
+    type: [{
+      name: String,
+      role: String,
+      company: String,
+      quote: String,
+      projectType: String,
+      rating: { type: Number, default: 5 },
+    }],
+    default: [],
   },
 
   // Legal Pages
