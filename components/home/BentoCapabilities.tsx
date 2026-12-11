@@ -4,139 +4,125 @@ import { motion } from 'framer-motion';
 import { Zap, Smartphone, ShieldCheck, MessageCircle, Layers } from 'lucide-react';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 
-const STACK_BADGES = ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'MongoDB', 'AI / Gemini'];
+const STACK_BADGES = ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind'];
+
+const HIGHLIGHTS = [
+  {
+    icon: Smartphone,
+    title: 'Mobile-First UX',
+    desc: 'Built for thumb-friendly browsing where most T&T traffic lives.',
+  },
+  {
+    icon: MessageCircle,
+    title: 'WhatsApp & Local Pay',
+    desc: 'Direct WhatsApp leads plus WiPay, Stripe & bank-transfer flows.',
+  },
+  {
+    icon: Layers,
+    title: '100% Ownership',
+    desc: 'You own your domain and code—optional care from $250/mo.',
+  },
+];
 
 export default function BentoCapabilities() {
   return (
-    <section className="py-20 md:py-24 bg-background">
+    <section className="py-12 sm:py-16 md:py-20 bg-background">
       <div className="container">
-        <div className="max-w-2xl mb-12">
-          <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-2">
-            Why IllusionTech
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-            Built lean, fast, and tailored for real businesses.
-          </h2>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+          <div className="max-w-xl">
+            <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-1.5">
+              Why IllusionTech
+            </p>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground">
+              Lean engineering. Real business results.
+            </h2>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {STACK_BADGES.map((tech) => (
+              <span
+                key={tech}
+                className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-muted/70 text-muted-foreground border border-border"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
-          {/* Card 1: Performance */}
+        {/* Compact 2-Card Top Row */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="md:col-span-3"
           >
-            <SpotlightCard className="h-full p-6 sm:p-8 justify-between">
-              <div>
-                <div className="w-10 h-10 rounded-xl bg-accent/10 text-accent flex items-center justify-center mb-4">
+            <SpotlightCard className="h-full p-5 sm:p-7 justify-between">
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-xl bg-accent/10 text-accent flex items-center justify-center flex-shrink-0">
                   <Zap className="w-5 h-5" />
                 </div>
-                <h3 className="text-xl font-bold text-card-foreground mb-2">
-                  No Bloated Page Builders
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Every site is custom-engineered with Next.js and React—meaning instant page loads, clean SEO structure, and zero sluggish WordPress plugins.
-                </p>
-              </div>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {STACK_BADGES.map((tech) => (
-                  <span
-                    key={tech}
-                    className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-muted text-muted-foreground border border-border"
-                  >
-                    {tech}
-                  </span>
-                ))}
+                <div>
+                  <h3 className="text-lg sm:text-xl font-bold text-card-foreground mb-1.5">
+                    Custom-Coded, Zero Bloat
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    No sluggish WordPress templates. Clean Next.js &amp; React builds with instant load times and built-in SEO.
+                  </p>
+                </div>
               </div>
             </SpotlightCard>
           </motion.div>
 
-          {/* Card 2: Transparent TTD Pricing */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.05 }}
-            className="md:col-span-3"
           >
-            <SpotlightCard className="h-full p-6 sm:p-8 justify-between">
-              <div>
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+            <SpotlightCard className="h-full p-5 sm:p-7 justify-between">
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center flex-shrink-0">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
-                <h3 className="text-xl font-bold text-card-foreground mb-2">
-                  Honest, Lower-Than-Agency TTD Pricing
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Clear base packages starting at $1,200 TTD with itemized Price Breakdowns—so you know exactly what you’re paying for before a single line of code is written.
-                </p>
+                <div>
+                  <h3 className="text-lg sm:text-xl font-bold text-card-foreground mb-1.5">
+                    Honest TTD Pricing
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Starting at $1,200 TTD with itemized Price Breakdowns and a clear 50/50 split—no surprise fees.
+                  </p>
+                </div>
               </div>
-              <div className="mt-6 inline-flex items-center gap-2 text-xs font-mono text-emerald-600 dark:text-emerald-400">
-                <span>50% deposit to start • 50% on launch</span>
-              </div>
-            </SpotlightCard>
-          </motion.div>
-
-          {/* Card 3: Mobile-First */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="md:col-span-2"
-          >
-            <SpotlightCard className="h-full p-6">
-              <div className="w-10 h-10 rounded-xl bg-accent/10 text-accent flex items-center justify-center mb-4">
-                <Smartphone className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold text-card-foreground mb-1.5">Mobile-First UX</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Designed for thumb-friendly browsing where most of your Trinidad &amp; Tobago traffic lives.
-              </p>
-            </SpotlightCard>
-          </motion.div>
-
-          {/* Card 4: WhatsApp & Local Payments */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.15 }}
-            className="md:col-span-2"
-          >
-            <SpotlightCard className="h-full p-6">
-              <div className="w-10 h-10 rounded-xl bg-accent/10 text-accent flex items-center justify-center mb-4">
-                <MessageCircle className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold text-card-foreground mb-1.5">WhatsApp &amp; Local Flows</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Direct WhatsApp lead capture, Stripe/WiPay readiness, and fast turnarounds without corporate friction.
-              </p>
-            </SpotlightCard>
-          </motion.div>
-
-          {/* Card 5: Built-In Admin & Control */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="md:col-span-2"
-          >
-            <SpotlightCard className="h-full p-6">
-              <div className="w-10 h-10 rounded-xl bg-accent/10 text-accent flex items-center justify-center mb-4">
-                <Layers className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold text-card-foreground mb-1.5">You Own Everything</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Clean code, custom CMS editing when needed, and optional monthly care plans starting at $250/mo.
-              </p>
             </SpotlightCard>
           </motion.div>
         </div>
+
+        {/* Unified 3-Pillar Strip (Single compact container instead of 3 stacked cards on mobile) */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.08 }}
+          className="mt-4 rounded-2xl border border-border bg-card shadow-sm grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border"
+        >
+          {HIGHLIGHTS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.title} className="p-4 sm:p-5 flex items-start gap-3.5">
+                <div className="w-9 h-9 rounded-lg bg-accent/10 text-accent flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <Icon className="w-4 h-4" />
+                </div>
+                <div>
+                  <h3 className="text-sm sm:text-base font-bold text-card-foreground">{item.title}</h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground mt-0.5 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </motion.div>
       </div>
     </section>
   );
 }
-
