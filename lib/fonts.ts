@@ -1,15 +1,15 @@
-import { Poppins, Playfair_Display } from 'next/font/google';
+import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 
-export const poppins = Poppins({
+export const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700', '800'],
   display: 'swap',
-  variable: '--font-poppins',
+  variable: '--font-sans',
 });
 
-export const playfair = Playfair_Display({
+export const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '700'],
+  weight: ['400', '500', '600'],
   display: 'swap',
-  variable: '--font-playfair',
+  variable: '--font-mono',
 });

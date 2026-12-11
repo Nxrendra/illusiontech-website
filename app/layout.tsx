@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { poppins, playfair } from "@/lib/fonts";
+import { jakarta, jetbrainsMono } from "@/lib/fonts";
 import "./../styles/globals.css";
 import ClientProviders from "@/components/ClientProviders";
 import TrackingPixel from "@/components/TrackingPixel";
@@ -66,7 +66,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${poppins.variable} ${playfair.variable} font-sans !scroll-smooth`} suppressHydrationWarning>
+    <html lang="en" className={`${jakarta.variable} ${jetbrainsMono.variable} font-sans !scroll-smooth`} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"

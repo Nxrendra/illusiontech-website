@@ -30,7 +30,7 @@ const EnhancedNavbar = () => {
   const [showThemePrompt, setShowThemePrompt] = useState(false);
 
   const isScrolled = scrollPosition > 10;
-  const transparentPages = ['/', '/contact', '/about'];
+  const transparentPages = ['/contact', '/about'];
   const isServicesPage = pathname?.startsWith('/services'); // For header transparency
   const showServicesSubNav = isServicesPage && pathname !== '/services'; // For sub-nav visibility
   // Check for pages that should have a transparent navbar at the top

@@ -25,7 +25,7 @@ export default function ClientProviders({
   const isAdminPage = pathname?.startsWith('/admin');
 
   return (
-    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+    <ThemeProvider attribute="class" defaultTheme="light" enableSystem={true}>
       <Toaster richColors position="bottom-center" toastOptions={{ className: 'font-sans' }} />
       {!isAdminPage && <Navbar />}
       {children}
