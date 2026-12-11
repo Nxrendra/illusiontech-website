@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/shared/Footer';
-import { Toaster } from 'react-hot-toast';
+import { Toaster } from 'sonner';
 import CookieConsentBanner from '@/components/ui/CookieConsentBanner';
 import { usePathname } from 'next/navigation';
 
@@ -25,7 +25,7 @@ export default function ClientProviders({
 
   return (
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-      <Toaster position="bottom-center" toastOptions={{ className: 'font-sans' }} />
+      <Toaster richColors position="bottom-center" toastOptions={{ className: 'font-sans' }} />
       {!isAdminPage && <Navbar />}
       {children}
       {!isAdminPage && <Footer />}
