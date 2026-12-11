@@ -1,3 +1,7 @@
+'use client';
+
+import { useState } from 'react';
+import { toast } from 'sonner';
 import {
   Briefcase,
   Phone,
@@ -11,7 +15,7 @@ import {
   User,
   Wrench,
 } from 'lucide-react';
-import { IContactSubmissionData } from '@/lib/models/ContactSubmission';
+import { IContactSubmissionData, LeadStatus } from '@/lib/models/ContactSubmission';
 
 type SerializedSubmission = IContactSubmissionData & {
   _id: string;
@@ -79,11 +83,45 @@ const DetailItem = ({ icon, label, value }: { icon: React.ReactNode; label: stri
   );
 };
 
+const statusStyles: Record<LeadStatus, string> = {
+  new: 'bg-blue-500/15 text-blue-400 border-blue-500/30',
+  contacted: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
+  quoted: 'bg-purple-500/15 text-purple-400 border-purple-500/30',
+  won: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+  lost: 'bg-zinc-500/15 text-zinc-400 border-zinc-500/30',
+};
+
 export function SubmissionCard({ submission }: { submission: SerializedSubmission }) {
   const {
-    firstName, lastName, email, phoneNumber, message, serviceType, newProjectPackage, maintenancePlan,
+    _id, firstName, lastName, email, phoneNumber, message, serviceType, newProjectPackage, maintenancePlan,
     websiteURL, budget, timeline, createdAt
   } = submission;
+  const [status, setStatus] = useState<LeadStatus>(submission.status || 'new');
+  const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
+
+  const handleStatusChange = async (nextStatus: LeadStatus) => {
+    const previous = status;
+    setStatus(nextStatus);
+    setIsUpdatingStatus(true);
+    try {
+      const response = await fetch(`/api/admin/contact-submissions/${_id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ status: nextStatus }),
+      });
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({}));
+        throw new Error(err.error || 'Failed to update status.');
+      }
+      toast.success(`Lead marked as ${nextStatus}`);
+    } catch (error) {
+      setStatus(previous);
+      toast.error(error instanceof Error ? error.message : 'Failed to update status.');
+    } finally {
+      setIsUpdatingStatus(false);
+    }
+  };
 
   return (
     <div className="bg-card border border-border rounded-lg shadow-sm overflow-hidden">
@@ -100,11 +138,26 @@ export function SubmissionCard({ submission }: { submission: SerializedSubmissio
               </a>
             )}
           </div>
-          <div className="text-sm text-muted-foreground text-left sm:text-right">
-            {new Date(createdAt).toLocaleString('en-US', {
-              dateStyle: 'medium',
-              timeStyle: 'short',
-            })}
+          <div className="flex flex-col sm:items-end gap-2">
+            <select
+              value={status}
+              disabled={isUpdatingStatus}
+              onChange={(e) => handleStatusChange(e.target.value as LeadStatus)}
+              aria-label="Lead status"
+              className={`text-xs font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full border cursor-pointer focus:outline-none ${statusStyles[status]}`}
+            >
+              <option value="new">New</option>
+              <option value="contacted">Contacted</option>
+              <option value="quoted">Quoted</option>
+              <option value="won">Won</option>
+              <option value="lost">Lost</option>
+            </select>
+            <div className="text-sm text-muted-foreground text-left sm:text-right">
+              {new Date(createdAt).toLocaleString('en-US', {
+                dateStyle: 'medium',
+                timeStyle: 'short',
+              })}
+            </div>
           </div>
         </div>
       </div>

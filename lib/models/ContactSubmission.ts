@@ -1,6 +1,8 @@
 // /Users/macbookair/Documents/IllusionTech-Development/lib/models/ContactSubmission.ts
 import mongoose, { Schema, Document, Model } from 'mongoose';
 
+export type LeadStatus = 'new' | 'contacted' | 'quoted' | 'won' | 'lost';
+
 export interface IContactSubmissionData {
   firstName: string;
   lastName: string;
@@ -13,6 +15,7 @@ export interface IContactSubmissionData {
   websiteURL?: string;
   budget?: string;
   timeline?: string;
+  status?: LeadStatus;
   createdAt?: string; // Will be a string after serialization
   updatedAt?: string; // Will be a string after serialization
 }
@@ -31,6 +34,11 @@ const ContactSubmissionSchema = new Schema<IContactSubmission>({
   websiteURL: { type: String },
   budget: { type: String },
   timeline: { type: String },
+  status: {
+    type: String,
+    enum: ['new', 'contacted', 'quoted', 'won', 'lost'],
+    default: 'new',
+  },
 },
   {
   timestamps: true,});

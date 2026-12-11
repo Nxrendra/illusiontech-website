@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
-import { PlusCircle, Loader2 } from 'lucide-react';
+import { PlusCircle, Loader2, RefreshCw } from 'lucide-react';
 import { toast } from 'sonner';
 import { IServiceData } from '@/lib/models/Service';
 import ServiceList from './ServiceList';
@@ -19,6 +19,7 @@ interface ServiceManagerProps {
 export default function ServiceManager({ initialServices }: ServiceManagerProps) {
   const [services, setServices] = useState(initialServices);
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [isSyncing, setIsSyncing] = useState(false);
   const [editingService, setEditingService] = useState<SerializedService | null>(null);
 
   const handleAddClick = () => {
@@ -76,14 +77,41 @@ export default function ServiceManager({ initialServices }: ServiceManagerProps)
     }
   };
 
+  const handleSyncDefaults = async () => {
+    setIsSyncing(true);
+    try {
+      const response = await fetch('/api/admin/services/sync-defaults', {
+        method: 'POST',
+        credentials: 'include',
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.error || 'Failed to sync default packages.');
+      }
+      setServices(result.services);
+      toast.success('Default packages synced to database!');
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : 'An unexpected error occurred.';
+      toast.error(errorMessage);
+    } finally {
+      setIsSyncing(false);
+    }
+  };
+
   return (
     <div className="bg-muted/50 p-6 rounded-lg border">
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
         <h2 className="text-2xl font-bold text-foreground">Service Offerings</h2>
-        <Button onClick={handleAddClick}>
-          <PlusCircle className="mr-2 h-4 w-4" />
-          Add New Service
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" onClick={handleSyncDefaults} disabled={isSyncing}>
+            {isSyncing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <RefreshCw className="mr-2 h-4 w-4" />}
+            Sync Default Packages
+          </Button>
+          <Button onClick={handleAddClick}>
+            <PlusCircle className="mr-2 h-4 w-4" />
+            Add New Service
+          </Button>
+        </div>
       </div>
 
       <ServiceList services={services} onEdit={handleEditClick} onRemove={handleRemove} />
