@@ -72,20 +72,32 @@ export default function NewsletterSection({ content }: NewsletterSectionProps) {
   };
 
   return (
-    <section ref={ref} className="py-20 md:py-24 bg-muted/50 dark:bg-muted/20">
+    <section ref={ref} className="relative py-20 md:py-24 bg-slate-950 text-white overflow-hidden">
+      <div
+        className="absolute inset-0 opacity-20 bg-cover bg-center pointer-events-none"
+        style={{ backgroundImage: "url('/images/tech-image1.jpeg')" }}
+        aria-hidden="true"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/80 pointer-events-none" aria-hidden="true" />
       <motion.div
         variants={containerVariants}
         initial="hidden"
         animate={isInView ? 'visible' : 'hidden'}
-        className="container max-w-4xl mx-auto text-center"
+        className="container relative z-10 max-w-4xl mx-auto text-center"
       >
+        <motion.p
+          variants={itemVariants}
+          className="text-xs font-mono uppercase tracking-widest text-blue-400 font-semibold mb-3"
+        >
+          Stay in the Loop
+        </motion.p>
         <motion.h2
           variants={itemVariants}
-          className="text-3xl md:text-4xl font-bold mb-4"
+          className="text-3xl md:text-4xl font-bold mb-4 text-white"
         >
           {content.homeNewsletterHeading ?? 'Stay Ahead of the Curve'}
         </motion.h2>
-        <motion.p variants={itemVariants} className="text-lg text-muted-foreground mb-8">
+        <motion.p variants={itemVariants} className="text-lg text-slate-300 mb-8">
           {content.homeNewsletterSubheading ??
             'Subscribe to our newsletter for the latest in tech, trends, and exclusive offers.'}
         </motion.p>

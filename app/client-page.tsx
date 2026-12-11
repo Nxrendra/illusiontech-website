@@ -1,12 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import React, { useEffect } from 'react';
 import { Button } from '@/components/ui/Button';
 import { ArrowRight } from 'lucide-react';
 import { HeroSection } from '@/components/home/HeroSection';
 import BentoCapabilities from '@/components/home/BentoCapabilities';
-import InteractivePlayground from '@/components/home/InteractivePlayground';
+import VisualCraftGallery from '@/components/home/VisualCraftGallery';
 import ComparisonSection from '@/components/home/ComparisonSection';
 import { ServicesPreviewSection } from '@/components/home/ServicesPreviewSection';
 import FeaturedWork from '@/components/home/FeaturedWork';
@@ -36,7 +37,7 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
 
       <BentoCapabilities />
 
-      <InteractivePlayground />
+      <VisualCraftGallery />
 
       <ComparisonSection />
 
@@ -67,28 +68,45 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
 
       <NewsletterSection content={content} />
 
-      {/* Clean Modern Final CTA */}
-      <section className="py-20 md:py-24 bg-background border-t border-border/60">
+      {/* Editorial Visual Final CTA */}
+      <section className="py-20 md:py-24 bg-background">
         <div className="container">
-          <div className="rounded-3xl border border-border bg-card p-8 sm:p-12 md:p-16 text-center shadow-sm relative overflow-hidden">
-            <div className="absolute inset-0 hero-ambient-glow pointer-events-none opacity-60" aria-hidden="true" />
-            <div className="relative z-10 max-w-2xl mx-auto">
-              <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-3">
-                Ready to Launch?
-              </p>
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-card-foreground mb-4">
-                {content.homeParallax2Heading ?? 'Let’s Build Something Clean & Fast.'}
-              </h2>
-              <p className="text-base md:text-lg text-muted-foreground mb-8">
-                {content.homeParallax2Subheading ??
-                  'Tell us what you need and get a transparent TTD Price Breakdown within 24 hours.'}
-              </p>
-              <Button asChild size="large" className="rounded-full px-8">
-                <Link href="/contact">
-                  {content.homeParallax2CtaButtonText ?? 'Request a Free Quote'}
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
+          <div className="rounded-3xl border border-border bg-card overflow-hidden shadow-lg grid grid-cols-1 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-7 p-8 sm:p-12 md:p-14 relative">
+              <div className="absolute inset-0 hero-ambient-glow pointer-events-none opacity-50" aria-hidden="true" />
+              <div className="relative z-10 max-w-xl">
+                <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-3">
+                  Ready to Launch?
+                </p>
+                <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-card-foreground mb-4">
+                  {content.homeParallax2Heading ?? 'Let’s Build Something Clean & Fast.'}
+                </h2>
+                <p className="text-base md:text-lg text-muted-foreground mb-8">
+                  {content.homeParallax2Subheading ??
+                    'Tell us what you need and get a transparent TTD Price Breakdown within 24 hours.'}
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <Button asChild size="large" className="rounded-full px-8">
+                    <Link href="/contact">
+                      {content.homeParallax2CtaButtonText ?? 'Request a Free Quote'}
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                  <Button asChild size="large" variant="outline" className="rounded-full px-7">
+                    <Link href="/services">Explore Packages</Link>
+                  </Button>
+                </div>
+              </div>
+            </div>
+            <div className="lg:col-span-5 relative min-h-[260px] lg:min-h-[380px] h-full">
+              <Image
+                src="/images/tech-image2.jpeg"
+                alt="IllusionTech modern digital craft"
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-card via-transparent to-transparent" />
             </div>
           </div>
         </div>
