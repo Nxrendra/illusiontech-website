@@ -72,7 +72,7 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
       <NewsletterSection content={content} />
 
       {/* Editorial Visual Final CTA */}
-      <section className="py-20 md:py-24 bg-background">
+      <section className="py-20 md:py-24 md:min-h-screen md:flex md:flex-col md:justify-center bg-background">
         <div className="container">
           <div className="rounded-3xl border border-border bg-card overflow-hidden shadow-lg grid grid-cols-1 lg:grid-cols-12 items-center">
             <div className="lg:col-span-7 p-8 sm:p-12 md:p-14 relative">

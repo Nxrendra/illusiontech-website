@@ -38,7 +38,7 @@ export function ProcessSection({ content }: { content: IPageContentData }) {
   const processSteps = content.processSteps?.length ? content.processSteps : staticProcessSteps;
 
   return (
-    <section id="process" className="py-20 md:py-28 bg-background relative overflow-hidden">
+    <section id="process" className="py-20 md:py-24 md:min-h-screen md:flex md:flex-col md:justify-center bg-background relative overflow-hidden">
       <div className="container relative z-10">
         <div className="max-w-2xl mb-14">
           <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-2">

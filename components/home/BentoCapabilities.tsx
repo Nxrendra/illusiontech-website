@@ -26,7 +26,7 @@ const HIGHLIGHTS = [
 
 export default function BentoCapabilities() {
   return (
-    <section className="py-12 sm:py-16 md:py-20 bg-background">
+    <section className="py-16 md:py-24 md:min-h-screen md:flex md:flex-col md:justify-center bg-background">
       <div className="container">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
           <div className="max-w-xl">

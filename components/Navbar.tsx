@@ -149,7 +149,7 @@ const EnhancedNavbar = () => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 w-full z-50 transition-colors duration-200 ${
           useFloatingGlass
             ? 'px-4 pt-3'
             : isOpen
@@ -158,13 +158,13 @@ const EnhancedNavbar = () => {
             ? 'bg-transparent'
             : isDarkHeroTop
             ? 'bg-transparent'
-            : 'bg-background/80 backdrop-blur-md border-b border-border/60'
+            : 'bg-background/85 backdrop-blur-md border-b border-border/60'
         }`}
       >
         <div
-          className={`mx-auto flex items-center justify-between transition-all duration-300 ${
+          className={`mx-auto flex items-center justify-between transition-colors duration-200 ${
             useFloatingGlass
-              ? 'max-w-5xl h-14 px-5 sm:px-6 rounded-full border border-border/70 bg-background/75 backdrop-blur-xl shadow-lg shadow-black/5'
+              ? 'max-w-5xl h-14 px-5 sm:px-6 rounded-full border border-border/70 bg-background/85 backdrop-blur-md shadow-lg shadow-black/5'
               : 'container h-20'
           }`}
         >

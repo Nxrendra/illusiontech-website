@@ -27,7 +27,7 @@ export default function TestimonialsSection({
   if (!testimonials || testimonials.length === 0) return null;
 
   return (
-    <section className="py-20 sm:py-28 relative overflow-hidden">
+    <section className="py-20 sm:py-24 md:min-h-screen md:flex md:flex-col md:justify-center relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-3xl mb-14">
           <motion.h2

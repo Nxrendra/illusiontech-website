@@ -72,7 +72,7 @@ export default function NewsletterSection({ content }: NewsletterSectionProps) {
   };
 
   return (
-    <section ref={ref} className="relative py-20 md:py-24 bg-slate-950 text-white overflow-hidden">
+    <section ref={ref} className="relative py-20 md:py-24 md:min-h-screen md:flex md:flex-col md:justify-center bg-slate-950 text-white overflow-hidden">
       <div
         className="absolute inset-0 opacity-20 bg-cover bg-center pointer-events-none"
         style={{ backgroundImage: "url('/images/tech-image1.jpeg')" }}

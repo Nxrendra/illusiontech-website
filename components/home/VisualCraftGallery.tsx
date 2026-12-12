@@ -7,7 +7,7 @@ import { ArrowUpRight } from 'lucide-react';
 
 export default function VisualCraftGallery() {
   return (
-    <section className="py-20 md:py-28 bg-background relative overflow-hidden">
+    <section className="py-20 md:py-24 md:min-h-screen md:flex md:flex-col md:justify-center bg-background relative overflow-hidden">
       {/* Subtle warm-cool painterly wash */}
       <div
         className="pointer-events-none absolute -top-24 left-1/4 w-[520px] h-[520px] rounded-full blur-[120px] opacity-25 dark:opacity-20"

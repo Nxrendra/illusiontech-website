@@ -28,7 +28,7 @@ export default function FeaturedWork({ heading, subheading, projects }: Featured
   if (!projects || projects.length === 0) return null;
 
   return (
-    <section className="py-20 sm:py-32 relative overflow-hidden">
+    <section className="py-20 sm:py-24 md:min-h-screen md:flex md:flex-col md:justify-center relative overflow-hidden">
       {/* Background Ambience */}
       <div className="absolute top-1/4 left-0 w-[500px] h-[500px] bg-[#00f0ff]/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#bd00ff]/5 rounded-full blur-[120px] pointer-events-none" />

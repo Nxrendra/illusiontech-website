@@ -24,7 +24,7 @@ export function ServicesPreviewSection({ services, content }: ServicesPreviewSec
   return (
     <AnimatedSection
       id="services"
-      className="py-20 md:py-24 bg-muted/50 border-y border-border/60"
+      className="py-20 md:py-24 md:min-h-screen md:flex md:flex-col md:justify-center bg-muted/50 border-y border-border/60"
       viewport={{ once: false, amount: 0.15 }}
     >
       <div className="container">
