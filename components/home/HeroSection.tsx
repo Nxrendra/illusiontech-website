@@ -22,8 +22,8 @@ const PACKAGES = [
     basePrice: 1200,
     timeline: '5–7 days',
     idealFor: 'Freelancers, creators & local services',
-    aura: 'radial-gradient(circle at 50% 50%, rgba(16,185,129,0.22), transparent 68%)',
-    hairline: 'from-emerald-400 via-teal-500 to-blue-500',
+    aura: 'radial-gradient(circle at 50% 50%, rgba(16,185,129,0.28), transparent 70%)',
+    hairline: 'from-emerald-400 via-teal-400 to-blue-500',
     includes: [
       'Custom mobile-first single-page layout',
       'Direct WhatsApp & contact lead form',
@@ -38,8 +38,8 @@ const PACKAGES = [
     basePrice: 2500,
     timeline: '2–3 weeks',
     idealFor: 'Growing companies needing 3–5 pages',
-    aura: 'radial-gradient(circle at 50% 50%, rgba(59,130,246,0.24), transparent 68%)',
-    hairline: 'from-blue-500 via-indigo-500 to-violet-500',
+    aura: 'radial-gradient(circle at 50% 50%, rgba(59,130,246,0.32), transparent 70%)',
+    hairline: 'from-blue-400 via-indigo-400 to-violet-500',
     includes: [
       'Up to 5 custom-designed pages',
       'Easy CMS editing + WhatsApp/lead capture',
@@ -54,8 +54,8 @@ const PACKAGES = [
     basePrice: 4500,
     timeline: '3–5 weeks',
     idealFor: 'Brands ready to sell products 24/7',
-    aura: 'radial-gradient(circle at 50% 50%, rgba(139,92,246,0.25), transparent 68%)',
-    hairline: 'from-violet-500 via-fuchsia-500 to-rose-500',
+    aura: 'radial-gradient(circle at 50% 50%, rgba(139,92,246,0.34), transparent 70%)',
+    hairline: 'from-violet-400 via-fuchsia-400 to-rose-500',
     includes: [
       'Full storefront, cart & order dashboard',
       'WiPay, Stripe & bank transfer checkout',
@@ -70,8 +70,8 @@ const PACKAGES = [
     basePrice: 7500,
     timeline: '4–8+ weeks',
     idealFor: 'Portals, booking engines & custom apps',
-    aura: 'radial-gradient(circle at 50% 50%, rgba(244,63,94,0.24), transparent 68%)',
-    hairline: 'from-rose-500 via-violet-500 to-blue-500',
+    aura: 'radial-gradient(circle at 50% 50%, rgba(244,63,94,0.32), transparent 70%)',
+    hairline: 'from-rose-400 via-violet-400 to-blue-500',
     includes: [
       'Bespoke platform & user role permissions',
       'Custom admin operations dashboard',
@@ -140,66 +140,84 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
   const accentHeading = words.slice(splitIndex).join(' ');
 
   return (
-    <section className="relative pt-24 sm:pt-28 md:min-h-screen md:flex md:flex-col md:justify-between overflow-hidden bg-background">
-      {/* Precision Architectural Grid + Subtle Dot Matrix */}
-      <div className="absolute inset-0 bg-grid-modern pointer-events-none" aria-hidden="true" />
+    <section className="relative pt-24 sm:pt-28 md:min-h-screen md:flex md:flex-col md:justify-between overflow-hidden bg-[#09090d] text-white">
+      {/* Subtle Dark Architectural Grid */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-35 dark:opacity-25"
+        className="pointer-events-none absolute inset-0"
         style={{
-          backgroundImage: 'radial-gradient(circle, currentColor 1px, transparent 1px)',
+          backgroundImage:
+            'linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)',
           backgroundSize: '48px 48px',
-          backgroundPosition: '-0.5px -0.5px',
-          maskImage: 'radial-gradient(ellipse 80% 70% at 50% 45%, black 30%, transparent 90%)',
-          WebkitMaskImage: 'radial-gradient(ellipse 80% 70% at 50% 45%, black 30%, transparent 90%)',
         }}
         aria-hidden="true"
       />
 
-      {/* Lightweight GPU-friendly Radial Light Field (zero CSS blur filters) */}
+      {/* Sculpted Right-Side Visual Canvas (#1 + #3) */}
+      <div
+        className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[58%] overflow-hidden"
+        style={{
+          maskImage: 'radial-gradient(ellipse 85% 85% at 70% 48%, black 35%, transparent 88%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 85% 85% at 70% 48%, black 35%, transparent 88%)',
+        }}
+        aria-hidden="true"
+      >
+        <Image
+          src="/images/craft-architecture.jpg"
+          alt=""
+          fill
+          priority
+          sizes="(max-width: 1024px) 100vw, 58vw"
+          className="object-cover object-center opacity-55 lg:opacity-70"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#09090d] via-[#09090d]/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#09090d] via-transparent to-[#09090d]/60" />
+      </div>
+
+      {/* Ambient Brand Radial Glow */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(45% 55% at 76% 32%, rgba(139,92,246,0.16), rgba(244,63,94,0.08) 45%, transparent 72%), radial-gradient(40% 50% at 24% 80%, rgba(59,130,246,0.12), transparent 70%)',
+            'radial-gradient(45% 55% at 75% 40%, rgba(139,92,246,0.22), rgba(244,63,94,0.12) 45%, transparent 72%)',
         }}
         aria-hidden="true"
       />
 
-      <div className="container relative z-10 my-auto pb-12 sm:pb-16">
+      <div className="container relative z-10 my-auto pb-10 sm:pb-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
           {/* Left Column: Editorial Copy */}
-          <div className="lg:col-span-6 xl:col-span-7">
-            <div className="mb-3.5 sm:mb-5 inline-flex items-center gap-2 rounded-full border border-border/80 bg-background/80 px-3 py-1 text-[11px] sm:text-xs font-mono text-muted-foreground shadow-sm">
+          <div className="lg:col-span-6 xl:col-span-6">
+            <div className="mb-4 sm:mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] sm:text-xs font-mono text-zinc-300 backdrop-blur-md">
               <span className="relative h-4 w-4 rounded-sm overflow-hidden flex-shrink-0 bg-[#0d0f13]">
                 <Image src="/images/itd-logo.jpg" alt="" fill sizes="16px" className="object-cover" />
               </span>
               <span>Trinidad &amp; Tobago • Founding Client Rates</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl xl:text-[60px] font-extrabold tracking-tight text-foreground leading-[1.07]">
+            <h1 className="text-3xl sm:text-5xl xl:text-[58px] font-extrabold tracking-tight text-white leading-[1.07]">
               {leadHeading ? `${leadHeading} ` : ''}
-              <span className="bg-gradient-to-r from-rose-500 via-violet-500 to-blue-500 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-rose-400 via-violet-400 to-blue-400 bg-clip-text text-transparent">
                 {accentHeading}
               </span>
             </h1>
 
-            <p className="mt-3.5 sm:mt-5 max-w-xl text-sm sm:text-lg text-muted-foreground leading-relaxed">
+            <p className="mt-4 sm:mt-5 max-w-xl text-sm sm:text-lg text-zinc-300 leading-relaxed">
               {content.homeHeroSubheading ??
                 'Fast, custom-coded websites and web apps without agency bloat. Transparent TTD pricing, mobile-first craft, and direct WhatsApp support.'}
             </p>
 
-            <div className="mt-5 sm:mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3">
               <Button
                 asChild
                 size="default"
-                className="group/cta relative overflow-hidden rounded-full px-6 sm:px-7 sm:h-11 shadow-md shadow-violet-500/15"
+                className="group/cta relative overflow-hidden rounded-full px-6 sm:px-7 sm:h-11 bg-white text-zinc-950 hover:bg-zinc-100 shadow-lg shadow-violet-500/20"
               >
                 <Link href="/contact">
                   <span
-                    className="pointer-events-none absolute inset-0 -translate-x-full group-hover/cta:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+                    className="pointer-events-none absolute inset-0 -translate-x-full group-hover/cta:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-black/10 to-transparent"
                     aria-hidden="true"
                   />
-                  <span className="relative z-10 inline-flex items-center">
+                  <span className="relative z-10 inline-flex items-center font-semibold">
                     Start Your Project
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover/cta:translate-x-0.5" />
                   </span>
@@ -208,155 +226,197 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
               <Button
                 asChild
                 size="default"
-                variant="outline"
-                className="rounded-full px-6 sm:px-7 sm:h-11 bg-background/70"
+                variant="outline-light"
+                className="rounded-full px-6 sm:px-7 sm:h-11 bg-white/5 backdrop-blur-md"
               >
                 <Link href="#services">{content.homeHeroCtaButtonText ?? 'View Packages'}</Link>
               </Button>
             </div>
 
-            <div className="mt-4 sm:mt-5 flex items-center gap-2 text-[11px] sm:text-xs font-mono text-muted-foreground">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+            <div className="mt-4 sm:mt-5 flex items-center gap-2 text-[11px] sm:text-xs font-mono text-zinc-400">
+              <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
               <span>2 Founding Client slots open · Avg. reply &lt; 1 hr</span>
             </div>
           </div>
 
-          {/* Right Column: Precision Frosted Scope & Estimate Card */}
-          <div className="lg:col-span-6 xl:col-span-5 relative">
-            {/* Tier-Adaptive Ambient Aura (pure gradient, no heavy blur filter) */}
+          {/* Right Column: Tactile Moodboard Depth Stack + Scope Card (#2) */}
+          <div className="lg:col-span-6 xl:col-span-6 relative py-2 sm:py-4">
+            {/* Tier-Adaptive Ambient Aura */}
             <div
-              className="pointer-events-none absolute -inset-10 transition-opacity duration-500"
+              className="pointer-events-none absolute -inset-8 transition-opacity duration-500"
               style={{ background: activePkg.aura }}
               aria-hidden="true"
             />
 
-            <div className="relative max-w-md mx-auto lg:ml-auto rounded-3xl border border-border/80 bg-card/85 backdrop-blur-md shadow-xl overflow-hidden">
-              {/* Tier-Adaptive Top Gradient Hairline */}
+            <div className="group/stack relative max-w-md mx-auto lg:ml-auto">
+              {/* Background Angled Artwork 1 (Top-Left Peek) */}
               <div
-                className={`h-0.5 w-full bg-gradient-to-r ${activePkg.hairline} transition-colors duration-300`}
+                className="hidden sm:block pointer-events-none absolute -top-6 -left-10 w-44 h-32 rounded-2xl overflow-hidden border border-white/20 shadow-2xl -rotate-6 transition-transform duration-500 ease-out group-hover/stack:-translate-x-2 group-hover/stack:-translate-y-2 group-hover/stack:-rotate-8"
                 aria-hidden="true"
-              />
+              >
+                <Image
+                  src="/images/craft-mobile.jpg"
+                  alt=""
+                  fill
+                  sizes="176px"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+              </div>
 
-              <div className="p-4 sm:p-6">
-                {/* 4-Tier Pill Switcher */}
-                <div className="grid grid-cols-4 gap-1 rounded-xl bg-muted/60 p-1 border border-border/60 mb-4 sm:mb-5">
-                  {PACKAGES.map((pkg) => {
-                    const isSelected = pkg.id === selectedPkg;
-                    return (
-                      <button
-                        key={pkg.id}
-                        type="button"
-                        onClick={() => setSelectedPkg(pkg.id)}
-                        className={`rounded-lg py-1.5 text-[11px] sm:text-xs font-medium transition-colors text-center ${
-                          isSelected
-                            ? 'bg-background text-foreground font-semibold shadow-sm border border-border/80'
-                            : 'text-muted-foreground hover:text-foreground'
-                        }`}
-                      >
-                        {pkg.tab}
-                      </button>
-                    );
-                  })}
-                </div>
+              {/* Background Angled Artwork 2 (Bottom-Right Peek) */}
+              <div
+                className="hidden sm:block pointer-events-none absolute -bottom-6 -right-8 w-48 h-32 rounded-2xl overflow-hidden border border-white/20 shadow-2xl rotate-6 transition-transform duration-500 ease-out group-hover/stack:translate-x-2 group-hover/stack:translate-y-2 group-hover/stack:rotate-8"
+                aria-hidden="true"
+              >
+                <Image
+                  src="/images/studio-showcase.jpg"
+                  alt=""
+                  fill
+                  sizes="192px"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+              </div>
 
-                {/* Informative Package Breakdown */}
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activePkg.id}
-                    initial={{ opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    transition={{ duration: 0.14 }}
-                    className="space-y-3.5 sm:space-y-4"
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <h2 className="text-base sm:text-lg font-bold text-foreground">{activePkg.name}</h2>
-                        <p className="text-xs text-muted-foreground mt-0.5">{activePkg.idealFor}</p>
-                      </div>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-mono px-2.5 py-1 rounded-full bg-muted/70 border border-border/70 text-muted-foreground whitespace-nowrap">
-                        <Clock className="w-3 h-3 text-accent" />
-                        {activePkg.timeline}
-                      </span>
-                    </div>
+              {/* Foreground Frosted Dark Glass Scope & Estimate Card */}
+              <div className="relative z-10 rounded-3xl border border-white/15 bg-zinc-950/80 backdrop-blur-md shadow-[0_24px_80px_-15px_rgba(0,0,0,0.75)] overflow-hidden">
+                {/* Tier-Adaptive Top Gradient Hairline */}
+                <div
+                  className={`h-0.5 w-full bg-gradient-to-r ${activePkg.hairline} transition-colors duration-300`}
+                  aria-hidden="true"
+                />
 
-                    <ul className="space-y-1.5 sm:space-y-2 rounded-2xl bg-background/60 border border-border/60 p-3 sm:p-3.5">
-                      {activePkg.includes.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5 text-xs sm:text-[13px] text-foreground/90">
-                          <Check className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </motion.div>
-                </AnimatePresence>
-
-                {/* Optional Add-On Pills */}
-                <div className="mt-4 pt-3.5 border-t border-border/50">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
-                      Optional Add-ons
-                    </span>
-                    <span className="text-[10px] font-mono text-muted-foreground flex items-center gap-1">
-                      <ShieldCheck className="w-3 h-3 text-emerald-500" /> 50/50 split
-                    </span>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {ADDONS.map((addon) => {
-                      const active = selectedAddons.includes(addon.id);
+                <div className="p-4 sm:p-6">
+                  {/* 4-Tier Pill Switcher */}
+                  <div className="grid grid-cols-4 gap-1 rounded-xl bg-white/5 p-1 border border-white/10 mb-4 sm:mb-5">
+                    {PACKAGES.map((pkg) => {
+                      const isSelected = pkg.id === selectedPkg;
                       return (
                         <button
-                          key={addon.id}
+                          key={pkg.id}
                           type="button"
-                          onClick={() => toggleAddon(addon.id)}
-                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] transition-colors ${
-                            active
-                              ? 'border-violet-500/60 bg-violet-500/15 text-foreground font-semibold'
-                              : 'border-border/70 bg-background/40 text-muted-foreground hover:text-foreground hover:border-foreground/30'
+                          onClick={() => setSelectedPkg(pkg.id)}
+                          className={`rounded-lg py-1.5 text-[11px] sm:text-xs font-medium transition-colors text-center ${
+                            isSelected
+                              ? 'bg-white text-zinc-950 font-semibold shadow-sm'
+                              : 'text-zinc-400 hover:text-white'
                           }`}
                         >
-                          {active ? (
-                            <Check className="w-3 h-3 text-violet-500" />
-                          ) : (
-                            <Plus className="w-3 h-3 opacity-60" />
-                          )}
-                          <span>{addon.label}</span>
-                          <span className="font-mono opacity-75">+${addon.price}</span>
+                          {pkg.tab}
                         </button>
                       );
                     })}
                   </div>
-                </div>
-              </div>
 
-              {/* Frosted Price & CTA Footer */}
-              <div className="px-4 sm:px-6 py-3.5 border-t border-border/60 bg-muted/40 flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <p className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
-                    Estimated Starting Total
-                  </p>
-                  <p className="text-xl font-extrabold font-mono text-foreground">
-                    <RollingPrice value={estimatedTotal} />{' '}
-                    <span className="text-xs font-normal text-muted-foreground">TTD</span>
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <Button asChild size="sm" variant="outline" className="rounded-full px-3.5 bg-background/70">
-                    <a
-                      href={`https://wa.me/18684671453?text=${whatsappEstimateText}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                  {/* Informative Package Breakdown */}
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activePkg.id}
+                      initial={{ opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.14 }}
+                      className="space-y-3.5 sm:space-y-4"
                     >
-                      WhatsApp
-                    </a>
-                  </Button>
-                  <Button asChild size="sm" className="rounded-full px-4">
-                    <Link href={`/contact?${quoteQuery}`}>
-                      Lock Quote
-                      <ArrowRight className="ml-1.5 w-3.5 h-3.5" />
-                    </Link>
-                  </Button>
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <h2 className="text-base sm:text-lg font-bold text-white">{activePkg.name}</h2>
+                          <p className="text-xs text-zinc-400 mt-0.5">{activePkg.idealFor}</p>
+                        </div>
+                        <span className="inline-flex items-center gap-1 text-[11px] font-mono px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 whitespace-nowrap">
+                          <Clock className="w-3 h-3 text-violet-400" />
+                          {activePkg.timeline}
+                        </span>
+                      </div>
+
+                      <ul className="space-y-1.5 sm:space-y-2 rounded-2xl bg-white/[0.04] border border-white/10 p-3 sm:p-3.5">
+                        {activePkg.includes.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5 text-xs sm:text-[13px] text-zinc-200">
+                            <Check className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0 mt-0.5" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  </AnimatePresence>
+
+                  {/* Optional Add-On Pills */}
+                  <div className="mt-4 pt-3.5 border-t border-white/10">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400">
+                        Optional Add-ons
+                      </span>
+                      <span className="text-[10px] font-mono text-zinc-400 flex items-center gap-1">
+                        <ShieldCheck className="w-3 h-3 text-emerald-400" /> 50/50 split
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {ADDONS.map((addon) => {
+                        const active = selectedAddons.includes(addon.id);
+                        return (
+                          <button
+                            key={addon.id}
+                            type="button"
+                            onClick={() => toggleAddon(addon.id)}
+                            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] transition-colors ${
+                              active
+                                ? 'border-violet-400/70 bg-violet-500/20 text-white font-semibold'
+                                : 'border-white/15 bg-white/5 text-zinc-300 hover:text-white hover:border-white/30'
+                            }`}
+                          >
+                            {active ? (
+                              <Check className="w-3 h-3 text-violet-300" />
+                            ) : (
+                              <Plus className="w-3 h-3 opacity-60" />
+                            )}
+                            <span>{addon.label}</span>
+                            <span className="font-mono opacity-75">+${addon.price}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Frosted Price & CTA Footer */}
+                <div className="px-4 sm:px-6 py-3.5 border-t border-white/10 bg-white/[0.03] flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
+                      Estimated Starting Total
+                    </p>
+                    <p className="text-xl font-extrabold font-mono text-white">
+                      <RollingPrice value={estimatedTotal} />{' '}
+                      <span className="text-xs font-normal text-zinc-400">TTD</span>
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <Button
+                      asChild
+                      size="sm"
+                      variant="outline-light"
+                      className="rounded-full px-3.5 bg-white/5"
+                    >
+                      <a
+                        href={`https://wa.me/18684671453?text=${whatsappEstimateText}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        WhatsApp
+                      </a>
+                    </Button>
+                    <Button
+                      asChild
+                      size="sm"
+                      className="rounded-full px-4 bg-white text-zinc-950 hover:bg-zinc-100 font-semibold"
+                    >
+                      <Link href={`/contact?${quoteQuery}`}>
+                        Lock Quote
+                        <ArrowRight className="ml-1.5 w-3.5 h-3.5" />
+                      </Link>
+                    </Button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -364,8 +424,8 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
         </div>
       </div>
 
-      {/* Pinned Marquee at the Bottom of the Hero Viewport */}
-      <div className="relative z-10 w-full mt-auto">
+      {/* Pinned Marquee at the Bottom of the Dark Hero */}
+      <div className="relative z-10 w-full mt-auto border-t border-white/10 bg-black/30 backdrop-blur-sm">
         <StudioMarquee />
       </div>
     </section>

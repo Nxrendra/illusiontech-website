@@ -31,7 +31,7 @@ const EnhancedNavbar = () => {
   const [showThemePrompt, setShowThemePrompt] = useState(false);
 
   const isScrolled = scrollPosition > 10;
-  const darkHeroPages = ['/contact', '/about'];
+  const darkHeroPages = ['/', '/contact', '/about'];
   const isServicesPage = pathname?.startsWith('/services'); // For header transparency
   const showServicesSubNav = isServicesPage && pathname !== '/services'; // For sub-nav visibility
   const isHomePage = pathname === '/';
