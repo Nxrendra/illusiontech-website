@@ -29,7 +29,7 @@ const FAQS = [
 
 export default function FaqSection() {
   return (
-    <section className="py-20 md:py-24 md:min-h-screen md:flex md:flex-col md:justify-center bg-background border-t border-border/60">
+    <section id="faq" className="py-20 md:py-24 md:min-h-screen md:flex md:flex-col md:justify-center bg-background border-t border-border/60">
       <div className="container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Sticky Editorial Column */}

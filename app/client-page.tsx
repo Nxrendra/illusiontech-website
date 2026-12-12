@@ -6,6 +6,7 @@ import React, { useEffect } from 'react';
 import { Button } from '@/components/ui/Button';
 import { ArrowRight } from 'lucide-react';
 import { HeroSection } from '@/components/home/HeroSection';
+import ScrollExperience from '@/components/home/ScrollExperience';
 import BentoCapabilities from '@/components/home/BentoCapabilities';
 import VisualCraftGallery from '@/components/home/VisualCraftGallery';
 import ComparisonSection from '@/components/home/ComparisonSection';
@@ -33,11 +34,19 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
 
   return (
     <>
-      <HeroSection content={content} />
+      <ScrollExperience />
 
-      <BentoCapabilities />
+      <div id="top">
+        <HeroSection content={content} />
+      </div>
 
-      <VisualCraftGallery />
+      <div id="capabilities">
+        <BentoCapabilities />
+      </div>
+
+      <div id="craft">
+        <VisualCraftGallery />
+      </div>
 
       <ComparisonSection />
 
