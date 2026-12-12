@@ -36,49 +36,63 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
     <>
       <ScrollExperience />
 
-      <div id="top">
+      <div id="top" className="snap-section">
         <HeroSection content={content} />
       </div>
 
-      <div id="capabilities">
+      <div id="capabilities" className="snap-section">
         <BentoCapabilities />
       </div>
 
-      <div id="craft">
+      <div id="craft" className="snap-section">
         <VisualCraftGallery />
       </div>
 
-      <ComparisonSection />
+      <div className="snap-section">
+        <ComparisonSection />
+      </div>
 
-      <ServicesPreviewSection services={services} content={content} />
+      <div className="snap-section">
+        <ServicesPreviewSection services={services} content={content} />
+      </div>
 
-      <FeaturedWork
-        heading={content.homeFeaturedWorkHeading}
-        subheading={content.homeFeaturedWorkSubheading}
-        projects={(content.featuredProjects || []).map((project) => {
-          const linkedService = services.find((s) => s._id === project.serviceId);
-          return {
-            ...project,
-            description: project.description || linkedService?.description || '',
-            tier: linkedService?.name || 'Standard',
-          };
-        })}
-      />
+      <div className="snap-section">
+        <FeaturedWork
+          heading={content.homeFeaturedWorkHeading}
+          subheading={content.homeFeaturedWorkSubheading}
+          projects={(content.featuredProjects || []).map((project) => {
+            const linkedService = services.find((s) => s._id === project.serviceId);
+            return {
+              ...project,
+              description: project.description || linkedService?.description || '',
+              tier: linkedService?.name || 'Standard',
+            };
+          })}
+        />
+      </div>
 
-      <TestimonialsSection
-        heading={content.homeTestimonialsHeading}
-        subheading={content.homeTestimonialsSubheading}
-        testimonials={content.testimonials}
-      />
+      <div className="snap-section">
+        <TestimonialsSection
+          heading={content.homeTestimonialsHeading}
+          subheading={content.homeTestimonialsSubheading}
+          testimonials={content.testimonials}
+        />
+      </div>
 
-      <ProcessSection content={content} />
+      <div className="snap-section">
+        <ProcessSection content={content} />
+      </div>
 
-      <FaqSection />
+      <div className="snap-section">
+        <FaqSection />
+      </div>
 
-      <NewsletterSection content={content} />
+      <div className="snap-section">
+        <NewsletterSection content={content} />
+      </div>
 
       {/* Editorial Visual Final CTA */}
-      <section className="py-20 md:py-24 md:min-h-screen md:flex md:flex-col md:justify-center bg-background">
+      <section className="snap-section py-20 md:py-24 md:min-h-screen md:flex md:flex-col md:justify-center bg-background">
         <div className="container">
           <div className="rounded-3xl border border-border bg-card overflow-hidden shadow-lg grid grid-cols-1 lg:grid-cols-12 items-center">
             <div className="lg:col-span-7 p-8 sm:p-12 md:p-14 relative">
