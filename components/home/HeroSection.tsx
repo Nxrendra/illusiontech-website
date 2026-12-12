@@ -239,8 +239,8 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
             </div>
           </div>
 
-          {/* Right Column: Tactile Moodboard Depth Stack + Scope Card (#2) */}
-          <div className="lg:col-span-6 xl:col-span-6 relative py-2 sm:py-4">
+          {/* Right Column: Clean 2-Image Visual Showcase + Scope Card (Zero Overlap) */}
+          <div className="lg:col-span-6 xl:col-span-6 relative">
             {/* Tier-Adaptive Ambient Aura */}
             <div
               className="pointer-events-none absolute -inset-8 transition-opacity duration-500"
@@ -248,39 +248,40 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
               aria-hidden="true"
             />
 
-            <div className="group/stack relative max-w-md mx-auto lg:ml-auto">
-              {/* Background Angled Artwork 1 (Top-Left Peek) */}
-              <div
-                className="hidden sm:block pointer-events-none absolute -top-6 -left-10 w-44 h-32 rounded-2xl overflow-hidden border border-white/20 shadow-2xl -rotate-6 transition-transform duration-500 ease-out group-hover/stack:-translate-x-2 group-hover/stack:-translate-y-2 group-hover/stack:-rotate-8"
-                aria-hidden="true"
-              >
-                <Image
-                  src="/images/craft-mobile.jpg"
-                  alt=""
-                  fill
-                  sizes="176px"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-              </div>
+            <div className="relative z-10 max-w-md mx-auto lg:ml-auto space-y-3">
+              {/* Top 2-Image Visual Strip (Unblocked, Crisp Framing) */}
+              <div className="hidden sm:grid grid-cols-2 gap-3">
+                <div className="group/img relative h-28 rounded-2xl overflow-hidden border border-white/15 bg-zinc-900 shadow-lg">
+                  <Image
+                    src="/images/craft-mobile.jpg"
+                    alt="Mobile-first glass UI craft"
+                    fill
+                    sizes="220px"
+                    className="object-cover transition-transform duration-500 group-hover/img:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                  <span className="absolute bottom-2.5 left-3 text-[10px] font-mono uppercase tracking-wider text-white/90">
+                    Mobile Craft
+                  </span>
+                </div>
 
-              {/* Background Angled Artwork 2 (Bottom-Right Peek) */}
-              <div
-                className="hidden sm:block pointer-events-none absolute -bottom-6 -right-8 w-48 h-32 rounded-2xl overflow-hidden border border-white/20 shadow-2xl rotate-6 transition-transform duration-500 ease-out group-hover/stack:translate-x-2 group-hover/stack:translate-y-2 group-hover/stack:rotate-8"
-                aria-hidden="true"
-              >
-                <Image
-                  src="/images/studio-showcase.jpg"
-                  alt=""
-                  fill
-                  sizes="192px"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                <div className="group/img relative h-28 rounded-2xl overflow-hidden border border-white/15 bg-zinc-900 shadow-lg">
+                  <Image
+                    src="/images/studio-showcase.jpg"
+                    alt="Modern web dashboard interface"
+                    fill
+                    sizes="220px"
+                    className="object-cover transition-transform duration-500 group-hover/img:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                  <span className="absolute bottom-2.5 left-3 text-[10px] font-mono uppercase tracking-wider text-white/90">
+                    Custom Systems
+                  </span>
+                </div>
               </div>
 
               {/* Foreground Frosted Dark Glass Scope & Estimate Card */}
-              <div className="relative z-10 rounded-3xl border border-white/15 bg-zinc-950/80 backdrop-blur-md shadow-[0_24px_80px_-15px_rgba(0,0,0,0.75)] overflow-hidden">
+              <div className="rounded-3xl border border-white/15 bg-zinc-950/80 backdrop-blur-md shadow-[0_24px_80px_-15px_rgba(0,0,0,0.75)] overflow-hidden">
                 {/* Tier-Adaptive Top Gradient Hairline */}
                 <div
                   className={`h-0.5 w-full bg-gradient-to-r ${activePkg.hairline} transition-colors duration-300`}
