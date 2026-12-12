@@ -7,13 +7,10 @@ import { Button } from '@/components/ui/Button';
 import { ArrowRight } from 'lucide-react';
 import { HeroSection } from '@/components/home/HeroSection';
 import ScrollExperience from '@/components/home/ScrollExperience';
-import BentoCapabilities from '@/components/home/BentoCapabilities';
-import VisualCraftGallery from '@/components/home/VisualCraftGallery';
-import ComparisonSection from '@/components/home/ComparisonSection';
-import { ServicesPreviewSection } from '@/components/home/ServicesPreviewSection';
+import EditorialChapters from '@/components/home/EditorialChapters';
+import PricingStudio from '@/components/home/PricingStudio';
 import FeaturedWork from '@/components/home/FeaturedWork';
 import TestimonialsSection from '@/components/home/TestimonialsSection';
-import { ProcessSection } from '@/components/home/ProcessSection';
 import FaqSection from '@/components/home/FaqSection';
 import NewsletterSection from '@/components/home/NewsletterSection';
 import { ServiceWithIcon } from './page';
@@ -41,22 +38,14 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
       </div>
 
       <div id="capabilities" className="snap-section">
-        <BentoCapabilities />
+        <EditorialChapters />
+      </div>
+
+      <div id="services" className="snap-section">
+        <PricingStudio />
       </div>
 
       <div id="craft" className="snap-section">
-        <VisualCraftGallery />
-      </div>
-
-      <div className="snap-section">
-        <ComparisonSection />
-      </div>
-
-      <div className="snap-section">
-        <ServicesPreviewSection services={services} content={content} />
-      </div>
-
-      <div className="snap-section">
         <FeaturedWork
           heading={content.homeFeaturedWorkHeading}
           subheading={content.homeFeaturedWorkSubheading}
@@ -79,11 +68,7 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
         />
       </div>
 
-      <div className="snap-section">
-        <ProcessSection content={content} />
-      </div>
-
-      <div className="snap-section">
+      <div id="process" className="snap-section">
         <FaqSection />
       </div>
 
