@@ -7,6 +7,7 @@ import { motion, AnimatePresence, animate } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
 import { ArrowRight, Check, Plus, Clock, ShieldCheck } from 'lucide-react';
 import { IPageContentData } from '@/lib/models/PageContent';
+import StudioMarquee from '@/components/home/StudioMarquee';
 
 interface HeroSectionProps {
   content: IPageContentData;
@@ -139,7 +140,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
   const accentHeading = words.slice(splitIndex).join(' ');
 
   return (
-    <section className="relative pt-24 pb-14 sm:pt-28 sm:pb-20 md:min-h-screen md:flex md:flex-col md:justify-center overflow-hidden bg-background border-b border-border/60">
+    <section className="relative pt-24 sm:pt-28 md:min-h-screen md:flex md:flex-col md:justify-between overflow-hidden bg-background">
       {/* Precision Architectural Grid + Subtle Dot Matrix */}
       <div className="absolute inset-0 bg-grid-modern pointer-events-none" aria-hidden="true" />
       <div
@@ -164,7 +165,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
         aria-hidden="true"
       />
 
-      <div className="container relative z-10">
+      <div className="container relative z-10 my-auto pb-12 sm:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
           {/* Left Column: Editorial Copy */}
           <div className="lg:col-span-6 xl:col-span-7">
@@ -361,6 +362,11 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Pinned Marquee at the Bottom of the Hero Viewport */}
+      <div className="relative z-10 w-full mt-auto">
+        <StudioMarquee />
       </div>
     </section>
   );
