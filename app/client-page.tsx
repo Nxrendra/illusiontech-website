@@ -12,7 +12,6 @@ import PricingStudio from '@/components/home/PricingStudio';
 import FeaturedWork from '@/components/home/FeaturedWork';
 import TestimonialsSection from '@/components/home/TestimonialsSection';
 import FaqSection from '@/components/home/FaqSection';
-import NewsletterSection from '@/components/home/NewsletterSection';
 import { ServiceWithIcon } from './page';
 import { IPageContentData } from '@/lib/models/PageContent';
 
@@ -70,10 +69,6 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
 
       <div id="process" className="snap-section">
         <FaqSection />
-      </div>
-
-      <div className="snap-section">
-        <NewsletterSection content={content} />
       </div>
 
       {/* Editorial Visual Final CTA */}
