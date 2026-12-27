@@ -44,28 +44,32 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
         <PricingStudio />
       </div>
 
-      <div id="craft" className="snap-section">
-        <FeaturedWork
-          heading={content.homeFeaturedWorkHeading}
-          subheading={content.homeFeaturedWorkSubheading}
-          projects={(content.featuredProjects || []).map((project) => {
-            const linkedService = services.find((s) => s._id === project.serviceId);
-            return {
-              ...project,
-              description: project.description || linkedService?.description || '',
-              tier: linkedService?.name || 'Standard',
-            };
-          })}
-        />
-      </div>
+      {(content.featuredProjects?.length ?? 0) > 0 && (
+        <div id="craft" className="snap-section">
+          <FeaturedWork
+            heading={content.homeFeaturedWorkHeading}
+            subheading={content.homeFeaturedWorkSubheading}
+            projects={(content.featuredProjects || []).map((project) => {
+              const linkedService = services.find((s) => s._id === project.serviceId);
+              return {
+                ...project,
+                description: project.description || linkedService?.description || '',
+                tier: linkedService?.name || 'Standard',
+              };
+            })}
+          />
+        </div>
+      )}
 
-      <div className="snap-section">
-        <TestimonialsSection
-          heading={content.homeTestimonialsHeading}
-          subheading={content.homeTestimonialsSubheading}
-          testimonials={content.testimonials}
-        />
-      </div>
+      {(content.testimonials?.length ?? 0) > 0 && (
+        <div className="snap-section">
+          <TestimonialsSection
+            heading={content.homeTestimonialsHeading}
+            subheading={content.homeTestimonialsSubheading}
+            testimonials={content.testimonials}
+          />
+        </div>
+      )}
 
       <div id="process" className="snap-section">
         <FaqSection />
