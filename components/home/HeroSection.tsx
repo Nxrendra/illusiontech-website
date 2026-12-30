@@ -33,7 +33,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
       {/* Bespoke Atmospheric Backdrop */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <Image
-          src="/images/hero-backdrop.jpg"
+          src="/images/hero-backdrop-v3.jpg"
           alt=""
           fill
           priority
@@ -106,7 +106,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
         >
           {/* Layer 1: Surface Art */}
           <Image
-            src="/images/hero-stage.jpg"
+            src="/images/hero-stage-v3.jpg"
             alt="IllusionTech surface craft"
             fill
             priority
