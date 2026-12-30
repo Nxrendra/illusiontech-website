@@ -118,11 +118,11 @@ export default function PricingStudio() {
       id="pricing"
       className="relative py-10 md:py-12 md:min-h-screen md:flex md:flex-col md:justify-center bg-zinc-50 dark:bg-zinc-950/60 border-y border-border/60 overflow-hidden"
     >
-      {/* Continuous Gentle Ambient Background Drift (pure transform, zero blur filter) */}
+      {/* Continuous Gentle Ambient Background Drift (Desktop only — zero mobile GPU load) */}
       <motion.div
         animate={{ x: ['-4%', '4%', '-4%'], y: ['-2%', '3%', '-2%'] }}
         transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute -inset-24 opacity-60"
+        className="hidden md:block pointer-events-none absolute -inset-24 opacity-60"
         style={{
           background:
             'radial-gradient(45% 45% at 50% 45%, color-mix(in oklab, hsl(var(--accent)) 10%, transparent), transparent 72%)',
@@ -197,7 +197,12 @@ export default function PricingStudio() {
           </div>
         </motion.div>
 
-        {/* 3 Spacious, Animated Cards */}
+        {/* Mobile Swipe Hint */}
+        <p className="md:hidden text-center text-[11px] font-mono text-muted-foreground mb-1">
+          Swipe left or right to compare packages →
+        </p>
+
+        {/* 3 Cards: Horizontal Snap Carousel on Mobile, 3-Column Grid on Desktop */}
         <AnimatePresence mode="wait">
           <motion.div
             key={mode}
@@ -205,7 +210,7 @@ export default function PricingStudio() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 lg:gap-8 items-stretch"
+            className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pt-3 pb-2 md:grid md:grid-cols-3 md:gap-6 lg:gap-8 md:overflow-visible md:mx-0 md:px-0 md:pt-0 md:pb-0 items-stretch"
           >
             {plans.map((plan, index) => {
               const displayedPrice =
@@ -217,17 +222,16 @@ export default function PricingStudio() {
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.4, delay: index * 0.08, ease: 'easeOut' }}
-                  whileHover={{ y: -6 }}
-                  className={`group relative rounded-3xl p-[1.5px] transition-shadow duration-300 ${
+                  transition={{ duration: 0.4, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  className={`group relative w-[82vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none rounded-3xl p-[1.5px] transition-shadow duration-300 ${
                     plan.popular
-                      ? 'shadow-xl hover:shadow-2xl hover:shadow-accent/20 md:-translate-y-1.5'
-                      : 'shadow-sm hover:shadow-lg'
+                      ? 'bg-gradient-to-br from-rose-500/60 via-violet-500/60 to-sky-500/60 md:bg-none shadow-lg md:shadow-xl md:hover:shadow-2xl md:hover:shadow-accent/20 md:-translate-y-1.5'
+                      : 'bg-border/70 md:bg-transparent shadow-sm md:hover:shadow-lg'
                   }`}
                 >
-                  {/* Animated Orbiting Border Beam */}
+                  {/* Animated Orbiting Border Beam (Desktop only for 60fps mobile scroll) */}
                   <div
-                    className="pointer-events-none absolute inset-0 rounded-3xl overflow-hidden"
+                    className="hidden md:block pointer-events-none absolute inset-0 rounded-3xl overflow-hidden"
                     aria-hidden="true"
                   >
                     <div
@@ -248,7 +252,7 @@ export default function PricingStudio() {
                       transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
                       className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-3.5 py-0.5 text-[11px] font-semibold text-accent-foreground shadow-sm whitespace-nowrap z-20 inline-flex items-center gap-1.5"
                     >
-                      <span className="h-1.5 w-1.5 rounded-full bg-white animate-ping" aria-hidden="true" />
+                      <span className="hidden md:inline-block h-1.5 w-1.5 rounded-full bg-white animate-ping" aria-hidden="true" />
                       Most Popular
                     </motion.span>
                   )}
@@ -297,7 +301,7 @@ export default function PricingStudio() {
                     <div className="relative">
                       {plan.popular && (
                         <span
-                          className="pointer-events-none absolute -inset-0.5 rounded-full bg-accent/30 blur-sm animate-popular-halo"
+                          className="hidden md:block pointer-events-none absolute -inset-0.5 rounded-full bg-accent/30 blur-sm animate-popular-halo"
                           aria-hidden="true"
                         />
                       )}

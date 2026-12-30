@@ -128,8 +128,8 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
             >
               <Button
                 asChild
-                size="large"
-                className="rounded-full px-8 bg-white text-zinc-950 hover:bg-zinc-100 font-semibold shadow-xl"
+                size="default"
+                className="rounded-full px-6 h-11 sm:h-12 sm:px-8 text-sm sm:text-base bg-white text-zinc-950 hover:bg-zinc-100 font-semibold shadow-xl"
               >
                 <Link href="/contact">
                   {content.homeParallax2CtaButtonText ?? 'Request a Free Quote'}
@@ -138,9 +138,9 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
               </Button>
               <Button
                 asChild
-                size="large"
+                size="default"
                 variant="outline-light"
-                className="rounded-full px-7 bg-black/30 backdrop-blur-md"
+                className="rounded-full px-6 h-11 sm:h-12 sm:px-7 text-sm sm:text-base bg-black/55 md:bg-black/30 md:backdrop-blur-md"
               >
                 <Link href="/services">Explore Packages</Link>
               </Button>

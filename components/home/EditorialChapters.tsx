@@ -63,18 +63,88 @@ export default function EditorialChapters() {
               Three disciplines. One cohesive studio.
             </h2>
           </div>
-          <p className="text-xs font-mono text-muted-foreground">
+          <p className="hidden md:block text-xs font-mono text-muted-foreground">
             Click or hover a panel to expand
           </p>
         </motion.div>
 
-        {/* Expanding Visual Accordion Strips */}
+        {/* Mobile-Native Layout: Compact Segmented Tabs + Single Unclipped Showcase Card */}
+        {(() => {
+          const activeChapter = CHAPTERS.find((c) => c.id === activeId) ?? CHAPTERS[0];
+          return (
+            <div className="md:hidden space-y-3">
+              <div className="grid grid-cols-3 gap-1.5 rounded-2xl bg-muted/60 p-1 border border-border">
+                {CHAPTERS.map((chapter) => {
+                  const selected = chapter.id === activeId;
+                  return (
+                    <button
+                      key={chapter.id}
+                      type="button"
+                      onClick={() => setActiveId(chapter.id)}
+                      className={`rounded-xl px-2 py-2 text-[11px] font-mono font-semibold transition-colors truncate ${
+                        selected
+                          ? 'bg-background text-foreground shadow-sm border border-border/60'
+                          : 'text-muted-foreground hover:text-foreground'
+                      }`}
+                    >
+                      {chapter.num} · {chapter.tag.split(' ')[0]}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="relative rounded-2xl overflow-hidden border border-border bg-zinc-950 min-h-[300px] flex flex-col justify-between p-4 text-white">
+                <Image
+                  src={activeChapter.image}
+                  alt={activeChapter.alt}
+                  fill
+                  sizes="100vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-black/30" />
+
+                <div className="relative z-10 flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-white/15 border border-white/20">
+                    {activeChapter.num} / {activeChapter.tag}
+                  </span>
+                  <Link
+                    href={activeChapter.href}
+                    className="inline-flex items-center gap-1 text-[11px] font-mono px-3 py-1 rounded-full bg-white text-zinc-950 font-semibold"
+                  >
+                    Explore <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+
+                <div className="relative z-10 mt-auto pt-8">
+                  <h3 className="text-lg font-bold tracking-tight mb-1.5">
+                    {activeChapter.title}
+                  </h3>
+                  <p className="text-xs text-zinc-200 leading-relaxed mb-3">
+                    {activeChapter.desc}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {activeChapter.highlights.map((item) => (
+                      <span
+                        key={item}
+                        className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/15 border border-white/20 text-white"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
+
+        {/* Desktop Expanding Visual Accordion Strips */}
         <motion.div
           initial={{ opacity: 0, y: 22, scale: 0.985 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col md:flex-row gap-3.5 md:h-[450px] lg:h-[480px]"
+          className="hidden md:flex flex-row gap-3.5 h-[450px] lg:h-[480px]"
         >
           {CHAPTERS.map((chapter) => {
             const isActive = chapter.id === activeId;

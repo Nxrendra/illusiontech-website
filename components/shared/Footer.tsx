@@ -144,7 +144,7 @@ export default function Footer() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.5, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-        className={cn('container relative z-10 px-5 sm:px-6 mx-auto', isHome ? 'pt-12 pb-8 md:pt-28 md:pb-8 my-auto' : 'py-12')}
+        className={cn('container relative z-10 px-5 sm:px-6 mx-auto', isHome ? 'pt-12 pb-16 md:pt-28 md:pb-8 my-auto' : 'py-12 pb-16 md:pb-12')}
       >
         <div className="grid grid-cols-1 gap-y-7 gap-x-6 md:gap-y-10 md:gap-x-8 md:grid-cols-2 lg:grid-cols-12">
           {/* Branding & Socials */}

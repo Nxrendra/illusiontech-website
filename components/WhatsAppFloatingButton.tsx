@@ -17,7 +17,7 @@ export default function WhatsAppFloatingButton() {
       whileTap={{ scale: 0.94 }}
       transition={{ type: 'spring', stiffness: 400, damping: 18 }}
       aria-label="Chat with us on WhatsApp"
-      className="fixed bottom-4 left-4 md:bottom-6 md:left-6 z-40 flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-3 shadow-lg hover:shadow-emerald-500/25 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 transition-colors"
+      className="fixed bottom-3 right-3 p-2.5 md:bottom-6 md:left-6 md:right-auto md:px-4 md:py-3 z-40 flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg hover:shadow-emerald-500/25 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 transition-colors"
     >
       <svg
         className="w-5 h-5 flex-shrink-0"

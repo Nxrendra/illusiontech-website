@@ -164,7 +164,7 @@ const EnhancedNavbar = () => {
         <div
           className={`mx-auto flex items-center justify-between transition-all duration-500 ease-out ${
             useFloatingGlass
-              ? 'max-w-5xl h-12 sm:h-14 px-4 sm:px-6 rounded-full border border-border/70 bg-background/85 backdrop-blur-md shadow-lg shadow-black/5'
+              ? 'max-w-5xl h-12 sm:h-14 px-4 sm:px-6 rounded-full border border-border/70 bg-background/95 md:bg-background/85 md:backdrop-blur-md shadow-lg shadow-black/5'
               : 'container h-16 md:h-20'
           }`}
         >
