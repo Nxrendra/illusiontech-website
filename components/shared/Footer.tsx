@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { FormEvent, useState } from 'react';
+import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
 import { Send, Loader2, ShieldCheck, Lock } from 'lucide-react';
 import { useAssistantStore } from '@/lib/assistant-store';
@@ -138,7 +139,13 @@ export default function Footer() {
         aria-hidden="true"
       />
 
-      <div className={cn('container relative z-10 px-5 sm:px-6 mx-auto', isHome ? 'pt-12 pb-8 md:pt-28 md:pb-8 my-auto' : 'py-12')}>
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+        className={cn('container relative z-10 px-5 sm:px-6 mx-auto', isHome ? 'pt-12 pb-8 md:pt-28 md:pb-8 my-auto' : 'py-12')}
+      >
         <div className="grid grid-cols-1 gap-y-7 gap-x-6 md:gap-y-10 md:gap-x-8 md:grid-cols-2 lg:grid-cols-12">
           {/* Branding & Socials */}
           <div className="lg:col-span-4 space-y-4">
@@ -326,18 +333,22 @@ export default function Footer() {
             ))}
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Architectural Bottom Wordmark on Homepage Full-Screen Snap */}
       {isHome && (
-        <div
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
           className="pointer-events-none select-none w-full overflow-hidden text-center px-2 pt-2 pb-1"
           aria-hidden="true"
         >
           <p className="text-[11.5vw] font-black tracking-tighter leading-[0.82] text-white/[0.045] whitespace-nowrap">
             ILLUSIONTECH
           </p>
-        </div>
+        </motion.div>
       )}
     </footer>
   );

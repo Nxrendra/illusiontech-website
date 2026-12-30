@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Plus, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
@@ -40,7 +41,13 @@ export default function FaqSection() {
       <div className="container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
           {/* Left Top-Anchored Editorial Column (never shifts when FAQ items expand) */}
-          <div className="lg:col-span-5 lg:sticky lg:top-32">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 lg:sticky lg:top-32"
+          >
             <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-2">
               Questions &amp; Clarity
             </p>
@@ -70,14 +77,21 @@ export default function FaqSection() {
                 </a>
               </Button>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Minimal Editorial Accordion with Smooth Grid Expand */}
           <div className="lg:col-span-7 divide-y divide-border border-y border-border">
             {FAQS.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
-                <div key={item.q} className="py-4 sm:py-6">
+                <motion.div
+                  key={item.q}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.4, delay: 0.08 + idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  className="py-4 sm:py-6"
+                >
                   <button
                     type="button"
                     aria-expanded={isOpen}
@@ -121,7 +135,7 @@ export default function FaqSection() {
                       </p>
                     </div>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>

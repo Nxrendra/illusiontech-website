@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRef } from 'react';
+import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
 import { ArrowRight } from 'lucide-react';
 import { IPageContentData } from '@/lib/models/PageContent';
@@ -76,27 +77,47 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
       <div className="container relative z-10 my-auto py-5 sm:py-12">
         <div className="max-w-3xl">
           {/* Studio Status Pill */}
-          <div className="mb-4 sm:mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] backdrop-blur-md px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-mono text-zinc-200">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+            className="mb-4 sm:mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] backdrop-blur-md px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-mono text-zinc-200"
+          >
             <span className="relative h-3.5 w-3.5 sm:h-4 sm:w-4 rounded-sm overflow-hidden flex-shrink-0 bg-[#0d0f13]">
               <Image src="/images/itd-logo.jpg" alt="" fill sizes="16px" className="object-cover" />
             </span>
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
             <span>2 Founding Slots Open · Trinidad &amp; Tobago</span>
-          </div>
+          </motion.div>
 
-          <h1 className="text-[2rem] sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-extrabold tracking-tight text-white leading-[1.06] sm:leading-[1.03]">
+          <motion.h1
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="text-[2rem] sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-extrabold tracking-tight text-white leading-[1.06] sm:leading-[1.03]"
+          >
             {leadHeading ? `${leadHeading} ` : ''}
             <span className="bg-gradient-to-r from-rose-400 via-violet-400 to-sky-400 bg-clip-text text-transparent">
               {accentHeading}
             </span>
-          </h1>
+          </motion.h1>
 
-          <p className="mt-3.5 sm:mt-5 max-w-xl text-sm sm:text-lg text-zinc-300 leading-relaxed">
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-3.5 sm:mt-5 max-w-xl text-sm sm:text-lg text-zinc-300 leading-relaxed"
+          >
             {content.homeHeroSubheading ??
               'Surface beauty powered by precision engineering underneath. Custom Next.js websites & web apps at transparent TTD pricing.'}
-          </p>
+          </motion.p>
 
-          <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3.5">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-6 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3.5"
+          >
             <Button
               asChild
               size="default"
@@ -115,10 +136,15 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
             >
               <Link href="#pricing">Explore Packages</Link>
             </Button>
-          </div>
+          </motion.div>
 
           {/* Hairline Studio Proof Strip (No Cluttered Boxes) */}
-          <div className="mt-8 sm:mt-16 pt-4 sm:pt-6 border-t border-white/10 grid grid-cols-3 gap-3 sm:gap-8 max-w-2xl">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-8 sm:mt-16 pt-4 sm:pt-6 border-t border-white/10 grid grid-cols-3 gap-3 sm:gap-8 max-w-2xl"
+          >
             <div>
               <p className="text-base sm:text-2xl font-bold tracking-tight text-white">0.4s</p>
               <p className="mt-0.5 text-[10px] sm:text-xs font-mono text-zinc-400">
@@ -137,7 +163,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
                 Design to Live Launch
               </p>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
 

@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 
 const CHAPTERS = [
@@ -47,7 +48,13 @@ export default function EditorialChapters() {
   return (
     <section className="py-12 md:py-20 md:min-h-screen md:flex md:flex-col md:justify-center bg-background">
       <div className="container">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4 mb-6 md:mb-10">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4 mb-6 md:mb-10"
+        >
           <div className="max-w-xl">
             <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-1.5">
               What We Craft
@@ -59,10 +66,16 @@ export default function EditorialChapters() {
           <p className="text-xs font-mono text-muted-foreground">
             Click or hover a panel to expand
           </p>
-        </div>
+        </motion.div>
 
         {/* Expanding Visual Accordion Strips */}
-        <div className="flex flex-col md:flex-row gap-3.5 md:h-[450px] lg:h-[480px]">
+        <motion.div
+          initial={{ opacity: 0, y: 22, scale: 0.985 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col md:flex-row gap-3.5 md:h-[450px] lg:h-[480px]"
+        >
           {CHAPTERS.map((chapter) => {
             const isActive = chapter.id === activeId;
             return (
@@ -149,7 +162,7 @@ export default function EditorialChapters() {
               </div>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

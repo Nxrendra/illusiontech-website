@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import React, { useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
 import { ArrowRight } from 'lucide-react';
 import { HeroSection } from '@/components/home/HeroSection';
@@ -96,7 +97,13 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
 
         <div className="container relative z-10 py-12 sm:py-20 md:py-24">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-8">
-            <div className="max-w-2xl">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.5, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+              className="max-w-2xl"
+            >
               <p className="text-xs font-semibold uppercase tracking-widest text-rose-300/90 mb-2 sm:mb-3">
                 Ready to Launch?
               </p>
@@ -110,9 +117,15 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
                 {content.homeParallax2Subheading ??
                   'Tell us what you need and get a clear, honest TTD quote within 24 hours.'}
               </p>
-            </div>
+            </motion.div>
 
-            <div className="flex flex-wrap items-center gap-3.5 lg:pb-1">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.5, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-wrap items-center gap-3.5 lg:pb-1"
+            >
               <Button
                 asChild
                 size="large"
@@ -131,7 +144,7 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
               >
                 <Link href="/services">Explore Packages</Link>
               </Button>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
