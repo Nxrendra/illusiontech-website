@@ -116,7 +116,7 @@ export default function PricingStudio() {
   return (
     <section
       id="pricing"
-      className="relative pt-16 pb-10 md:py-12 min-h-[100dvh] flex flex-col justify-center bg-zinc-50 dark:bg-zinc-950/60 border-y border-border/60 overflow-hidden"
+      className="relative pt-10 pb-6 md:py-12 min-h-[100dvh] flex flex-col justify-center bg-zinc-50 dark:bg-zinc-950/60 border-y border-border/60 overflow-hidden"
     >
       {/* Continuous Gentle Ambient Background Drift (Desktop only — zero mobile GPU load) */}
       <motion.div
@@ -137,18 +137,18 @@ export default function PricingStudio() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.45, ease: 'easeOut' }}
-          className="text-center max-w-2xl mx-auto mb-3 sm:mb-6"
+          className="text-center max-w-2xl mx-auto mb-2 sm:mb-6"
         >
-          <p className="text-xs font-semibold text-accent mb-1">Simple Pricing</p>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
+          <p className="text-[11px] sm:text-xs font-semibold text-accent mb-0.5 sm:mb-1">Simple Pricing</p>
+          <h2 className="text-xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
             Clear packages. Honest prices.
           </h2>
-          <p className="mt-1.5 sm:mt-2 text-xs sm:text-base text-muted-foreground">
+          <p className="mt-1 sm:mt-2 text-xs sm:text-base text-muted-foreground">
             Pay 50% to start, and the remaining 50% when your site is ready to launch.
           </p>
 
           {/* Animated Mode Switcher + Deposit Preview Toggle */}
-          <div className="mt-3 sm:mt-4 flex flex-wrap items-center justify-center gap-2">
+          <div className="mt-2.5 sm:mt-4 flex flex-wrap items-center justify-center gap-2">
             <div className="inline-flex rounded-full bg-card border border-border p-1 shadow-sm">
               {[
                 { id: 'websites' as const, label: 'New Websites' },
@@ -163,7 +163,7 @@ export default function PricingStudio() {
                       setMode(tab.id);
                       if (tab.id === 'care') setShowDeposit(false);
                     }}
-                    className={`relative rounded-full px-5 py-1.5 text-sm font-medium transition-colors ${
+                    className={`relative rounded-full px-4 py-1 sm:px-5 sm:py-1.5 text-xs sm:text-sm font-medium transition-colors ${
                       active ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
@@ -184,7 +184,7 @@ export default function PricingStudio() {
               <button
                 type="button"
                 onClick={() => setShowDeposit((v) => !v)}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-semibold transition-colors ${
                   showDeposit
                     ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                     : 'border-border bg-card text-muted-foreground hover:text-foreground'
@@ -258,16 +258,16 @@ export default function PricingStudio() {
                   )}
 
                   {/* Inner Card Surface */}
-                  <div className="relative z-10 h-full rounded-[22.5px] bg-card p-4 sm:p-6 flex flex-col justify-between border border-border/40">
+                  <div className="relative z-10 h-full rounded-[22.5px] bg-card p-3.5 sm:p-6 flex flex-col justify-between border border-border/40">
                     <div>
                       <h3 className="text-base sm:text-lg font-bold text-card-foreground">{plan.name}</h3>
-                      <p className="mt-1 text-xs sm:text-sm text-muted-foreground sm:min-h-[36px]">
+                      <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-muted-foreground sm:min-h-[36px]">
                         {plan.subtitle}
                       </p>
 
-                      <div className="mt-2.5 mb-2.5 sm:mt-4 sm:mb-4">
+                      <div className="mt-2 mb-2 sm:mt-4 sm:mb-4">
                         <div className="flex items-baseline gap-1.5">
-                          <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-card-foreground">
+                          <span className="text-2xl sm:text-4xl font-extrabold tracking-tight text-card-foreground">
                             <AnimatedPrice value={displayedPrice} />
                           </span>
                           <span className="text-xs sm:text-sm font-medium text-muted-foreground">
@@ -283,7 +283,7 @@ export default function PricingStudio() {
                         )}
                       </div>
 
-                      <ul className="space-y-1.5 sm:space-y-2 border-t border-border pt-3 sm:pt-4 mb-4 sm:mb-5">
+                      <ul className="space-y-1.5 sm:space-y-2 border-t border-border pt-2.5 sm:pt-4 mb-3 sm:mb-5">
                         {plan.features.map((feature) => (
                           <li
                             key={feature}
@@ -327,7 +327,7 @@ export default function PricingStudio() {
         </AnimatePresence>
 
         {/* Friendly One-Line Note */}
-        <p className="mt-4 sm:mt-6 text-center text-xs sm:text-sm text-muted-foreground">
+        <p className="mt-2.5 sm:mt-6 text-center text-[11px] sm:text-sm text-muted-foreground">
           Need a custom web app (from $7,500 TTD)?{' '}
           <Link href="/services" className="font-semibold text-foreground underline underline-offset-4 hover:text-accent">
             See all services
