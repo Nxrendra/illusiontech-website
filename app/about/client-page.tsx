@@ -119,8 +119,8 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
           }}
           aria-hidden="true"
         />
-        <div className="container relative z-10 max-w-5xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
+        <div className="container relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
             <div className="lg:col-span-7">
               <motion.p
                 initial={{ opacity: 0, y: 12 }}
@@ -134,7 +134,7 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.75, delay: 0.08, ease: smoothEase }}
-                className="text-2xl sm:text-4xl lg:text-[3.25rem] font-bold tracking-tight text-foreground leading-[1.08]"
+                className="text-2xl sm:text-4xl lg:text-6xl font-bold tracking-tight text-foreground leading-[1.06]"
               >
                 {leadHeading ? `${leadHeading} ` : ''}
                 <span className="bg-gradient-to-r from-rose-500 via-violet-500 to-sky-500 bg-clip-text text-transparent">
@@ -218,8 +218,8 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
         id="our-story"
         className="snap-section min-h-[100lvh] md:min-h-screen flex flex-col justify-center py-12 sm:py-16"
       >
-        <div className="container max-w-5xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-start">
+        <div className="container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -353,8 +353,8 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background/90" />
         </div>
-        <div className="container relative z-10 max-w-5xl">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+        <div className="container relative z-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
