@@ -210,7 +210,7 @@ export default function PricingStudio() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pt-3 pb-2 md:grid md:grid-cols-3 md:gap-6 lg:gap-8 md:overflow-visible md:mx-0 md:px-0 md:pt-0 md:pb-0 items-stretch"
+            className="no-scrollbar flex overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory gap-4 -mx-4 px-4 pt-3 pb-2 md:grid md:grid-cols-3 md:gap-6 lg:gap-8 md:overflow-visible md:mx-0 md:px-0 md:pt-0 md:pb-0 items-stretch"
           >
             {plans.map((plan, index) => {
               const displayedPrice =
