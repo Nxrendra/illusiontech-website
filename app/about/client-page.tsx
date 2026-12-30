@@ -96,6 +96,7 @@ const BELIEF_STYLES = [
 export default function AboutClientPage({ content }: AboutClientPageProps) {
   const [activeStep, setActiveStep] = useState(0);
   const [compareMode, setCompareMode] = useState<'studio' | 'agency'>('studio');
+  const [mobileSnap2Tab, setMobileSnap2Tab] = useState<'principles' | 'process'>('principles');
   const [mobileSnap3Tab, setMobileSnap3Tab] = useState<'tech' | 'pricing'>('pricing');
 
   const coreBeliefs = content.coreBeliefs?.length ? content.coreBeliefs : defaultCoreBeliefs;
@@ -250,28 +251,29 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
               </div>
             </motion.div>
 
+            {/* Desktop Principles */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.7, delay: 0.08, ease: smoothEase }}
-              className="lg:col-span-7 divide-y divide-border border-y border-border"
+              className="hidden lg:block lg:col-span-7 divide-y divide-border border-y border-border"
             >
               {coreBeliefs.map((belief, idx) => (
-                <div key={belief.title} className="py-2.5 sm:py-4 flex items-start gap-3">
+                <div key={belief.title} className="py-4 flex items-start gap-3.5">
                   <span
                     className={cn(
-                      'mt-0.5 inline-flex items-center justify-center rounded-full border px-2 py-0.5 text-[10px] sm:text-[11px] font-mono font-semibold flex-shrink-0',
+                      'mt-0.5 inline-flex items-center justify-center rounded-full border px-2 py-0.5 text-[11px] font-mono font-semibold flex-shrink-0',
                       BELIEF_STYLES[idx % BELIEF_STYLES.length]
                     )}
                   >
                     0{idx + 1}
                   </span>
                   <div>
-                    <h3 className="text-xs sm:text-lg font-semibold text-foreground">
+                    <h3 className="text-lg font-semibold text-foreground">
                       {belief.title}
                     </h3>
-                    <p className="mt-0.5 text-[11px] sm:text-base text-muted-foreground leading-snug sm:leading-relaxed">
+                    <p className="mt-0.5 text-base text-muted-foreground leading-relaxed">
                       {belief.description}
                     </p>
                   </div>
@@ -280,24 +282,122 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
             </motion.div>
           </div>
 
-          {/* Interactive 4-Step "How a Project Runs" Timeline */}
+          {/* Mobile-Native Tabbed View for Snap 2 (Our Principles | How It Works) */}
+          <div className="lg:hidden mt-5">
+            <div className="inline-flex rounded-full bg-muted p-1 mb-3.5 w-full border border-border/60">
+              {[
+                { id: 'principles' as const, label: 'Our Principles' },
+                { id: 'process' as const, label: 'How a Project Runs' },
+              ].map((tab) => {
+                const active = mobileSnap2Tab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setMobileSnap2Tab(tab.id)}
+                    className={cn(
+                      'relative flex-1 rounded-full px-3 py-1.5 text-xs font-medium transition-colors',
+                      active ? 'text-primary-foreground' : 'text-muted-foreground'
+                    )}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="aboutMobileSnap2Pill"
+                        transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                        className="absolute inset-0 rounded-full bg-primary shadow-sm"
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="min-h-[250px] flex flex-col justify-between">
+              {mobileSnap2Tab === 'principles' ? (
+                <div className="divide-y divide-border border-y border-border">
+                  {coreBeliefs.map((belief, idx) => (
+                    <div key={belief.title} className="py-3 flex items-start gap-3">
+                      <span
+                        className={cn(
+                          'mt-0.5 inline-flex items-center justify-center rounded-full border px-2 py-0.5 text-[10px] font-mono font-semibold flex-shrink-0',
+                          BELIEF_STYLES[idx % BELIEF_STYLES.length]
+                        )}
+                      >
+                        0{idx + 1}
+                      </span>
+                      <div>
+                        <h3 className="text-sm font-semibold text-foreground">{belief.title}</h3>
+                        <p className="mt-0.5 text-xs text-muted-foreground leading-relaxed">
+                          {belief.description}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="rounded-2xl border border-border bg-card/90 p-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <p className="text-[11px] font-mono uppercase tracking-widest text-muted-foreground font-semibold">
+                        4-Step Flow
+                      </p>
+                      <p className="text-[10px] font-mono text-muted-foreground">Tap a step</p>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      {PROCESS_STEPS.map((step, idx) => {
+                        const active = activeStep === idx;
+                        return (
+                          <button
+                            key={step.num}
+                            type="button"
+                            onClick={() => setActiveStep(idx)}
+                            className={cn(
+                              'text-left rounded-xl border px-3 py-2.5 transition-colors duration-200',
+                              active
+                                ? 'border-violet-500/45 bg-gradient-to-br from-rose-500/[0.07] via-violet-500/[0.07] to-sky-500/[0.07] text-foreground'
+                                : 'border-border bg-background/60 text-muted-foreground'
+                            )}
+                          >
+                            <div className="flex items-center justify-between text-[10px] font-mono mb-0.5">
+                              <span className={active ? 'text-rose-500 font-semibold' : ''}>{step.num}</span>
+                              <span>{step.day}</span>
+                            </div>
+                            <p className="text-xs font-semibold truncate">{step.title}</p>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                  <p className="mt-3 pt-3 border-t border-border/60 text-xs text-muted-foreground leading-relaxed">
+                    <span className="font-semibold text-foreground">
+                      {PROCESS_STEPS[activeStep].num} · {PROCESS_STEPS[activeStep].title}:
+                    </span>{' '}
+                    {PROCESS_STEPS[activeStep].detail}
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Desktop Interactive 4-Step "How a Project Runs" Timeline */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.7, delay: 0.14, ease: smoothEase }}
-            className="mt-5 sm:mt-10 pt-4 sm:pt-7 border-t border-border/70"
+            className="hidden lg:block mt-10 pt-7 border-t border-border/70"
           >
-            <div className="flex items-center justify-between gap-4 mb-2 sm:mb-3">
-              <p className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-muted-foreground font-semibold">
+            <div className="flex items-center justify-between gap-4 mb-3">
+              <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground font-semibold">
                 How a Project Runs
               </p>
-              <p className="text-[10px] sm:text-[11px] font-mono text-muted-foreground">
+              <p className="text-[11px] font-mono text-muted-foreground">
                 Tap a step to inspect
               </p>
             </div>
 
-            <div className="grid grid-cols-4 gap-1.5 sm:gap-3">
+            <div className="grid grid-cols-4 gap-3">
               {PROCESS_STEPS.map((step, idx) => {
                 const active = activeStep === idx;
                 return (
@@ -306,17 +406,17 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
                     type="button"
                     onClick={() => setActiveStep(idx)}
                     className={cn(
-                      'text-left rounded-xl border px-2 py-2 sm:px-4 sm:py-3 transition-colors duration-200',
+                      'text-left rounded-xl border px-4 py-3 transition-colors duration-200',
                       active
                         ? 'border-violet-500/45 bg-gradient-to-br from-rose-500/[0.07] via-violet-500/[0.07] to-sky-500/[0.07] text-foreground'
                         : 'border-border bg-card/50 text-muted-foreground hover:border-foreground/25 hover:text-foreground'
                     )}
                   >
-                    <div className="flex items-center justify-between text-[9px] sm:text-[11px] font-mono mb-0.5 sm:mb-1">
+                    <div className="flex items-center justify-between text-[11px] font-mono mb-1">
                       <span className={active ? 'text-rose-500 font-semibold' : ''}>{step.num}</span>
-                      <span className="hidden sm:inline">{step.day}</span>
+                      <span>{step.day}</span>
                     </div>
-                    <p className="text-[11px] sm:text-sm font-semibold truncate">{step.title}</p>
+                    <p className="text-sm font-semibold truncate">{step.title}</p>
                   </button>
                 );
               })}
@@ -329,7 +429,7 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.2 }}
-                className="mt-2 sm:mt-3 text-[11px] sm:text-base text-muted-foreground leading-relaxed min-h-[32px]"
+                className="mt-3 text-base text-muted-foreground leading-relaxed min-h-[32px]"
               >
                 <span className="font-semibold text-foreground">
                   {PROCESS_STEPS[activeStep].num} · {PROCESS_STEPS[activeStep].title}:
