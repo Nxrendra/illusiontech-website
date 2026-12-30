@@ -341,8 +341,19 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
       </section>
 
       {/* 3. How We Build, Interactive Studio vs Agency Toggle & Closing CTA (Full Screen Snap 3) */}
-      <section className="snap-section min-h-[100lvh] md:min-h-screen flex flex-col justify-center py-12 sm:py-16 border-t border-border/60 bg-muted/30">
-        <div className="container max-w-5xl">
+      <section className="snap-section relative overflow-hidden min-h-[100lvh] md:min-h-screen flex flex-col justify-center py-12 sm:py-16 border-t border-border/60 bg-muted/30">
+        {/* Subtle Washed Architectural Texture */}
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <Image
+            src="/images/studio-showcase.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-center opacity-[0.07] dark:opacity-[0.12]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background/90" />
+        </div>
+        <div className="container relative z-10 max-w-5xl">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
