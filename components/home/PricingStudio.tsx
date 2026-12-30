@@ -221,12 +221,12 @@ export default function PricingStudio() {
                   key={plan.name}
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.4, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                  className={`group relative w-[82vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none rounded-3xl p-[1.5px] [contain:layout_paint] md:transition-all md:duration-300 md:ease-[cubic-bezier(0.22,1,0.36,1)] md:hover:-translate-y-2 ${
+                  viewport={{ once: true, amount: 0.08 }}
+                  transition={{ duration: 0.4, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  className={`group relative w-[82vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none rounded-3xl p-[1.5px] [contain:layout_paint] will-change-transform md:transition-transform md:duration-300 md:ease-[cubic-bezier(0.22,1,0.36,1)] md:hover:-translate-y-2 ${
                     plan.popular
-                      ? 'bg-gradient-to-br from-rose-500/60 via-violet-500/60 to-sky-500/60 md:bg-none shadow-lg md:shadow-xl md:hover:shadow-2xl md:hover:shadow-accent/25 md:-translate-y-1.5'
-                      : 'bg-border/70 md:bg-transparent shadow-sm md:hover:shadow-xl md:hover:shadow-black/15'
+                      ? 'bg-gradient-to-br from-rose-500/60 via-violet-500/60 to-sky-500/60 md:bg-none shadow-lg md:shadow-xl md:-translate-y-1.5'
+                      : 'bg-border/70 md:bg-transparent shadow-sm'
                   }`}
                 >
                   {/* Animated Orbiting Border Beam (Desktop only, GPU-isolated) */}
@@ -318,7 +318,7 @@ export default function PricingStudio() {
                         asChild
                         size="default"
                         variant={plan.popular ? 'primary' : 'outline'}
-                        className="relative w-full rounded-full md:group-hover:shadow-md md:group-hover:scale-[1.01] transition-all duration-200"
+                        className="relative w-full rounded-full md:group-hover:scale-[1.01] md:transition-transform md:duration-200 will-change-transform"
                       >
                         <Link href={`/contact?package=${plan.slug}&estimate=${plan.price}`}>
                           <span className="inline-flex items-center">

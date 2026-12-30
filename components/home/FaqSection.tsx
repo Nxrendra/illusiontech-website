@@ -48,11 +48,11 @@ export default function FaqSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-16 items-start">
           {/* Left Top-Anchored Editorial Column (never shifts when FAQ items expand) */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 lg:sticky lg:top-28"
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 lg:sticky lg:top-28 will-change-transform"
           >
             <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-1.5">
               Questions &amp; Clarity
@@ -92,11 +92,11 @@ export default function FaqSection() {
               return (
                 <motion.div
                   key={item.q}
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.4, delay: 0.08 + idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                  className="py-3 sm:py-5"
+                  viewport={{ once: true, amount: 0.08 }}
+                  transition={{ duration: 0.35, delay: 0.05 + idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                  className="py-3 sm:py-5 will-change-transform"
                 >
                   <button
                     type="button"
