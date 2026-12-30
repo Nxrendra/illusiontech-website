@@ -205,7 +205,7 @@ export default function PricingStudio() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch"
+            className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 lg:gap-8 items-stretch"
           >
             {plans.map((plan, index) => {
               const displayedPrice =
@@ -254,14 +254,14 @@ export default function PricingStudio() {
                   )}
 
                   {/* Inner Card Surface */}
-                  <div className="relative z-10 h-full rounded-[22.5px] bg-card p-5 sm:p-6 flex flex-col justify-between border border-border/40">
+                  <div className="relative z-10 h-full rounded-[22.5px] bg-card p-4 sm:p-6 flex flex-col justify-between border border-border/40">
                     <div>
-                      <h3 className="text-lg font-bold text-card-foreground">{plan.name}</h3>
-                      <p className="mt-1 text-xs sm:text-sm text-muted-foreground min-h-[36px]">
+                      <h3 className="text-base sm:text-lg font-bold text-card-foreground">{plan.name}</h3>
+                      <p className="mt-1 text-xs sm:text-sm text-muted-foreground sm:min-h-[36px]">
                         {plan.subtitle}
                       </p>
 
-                      <div className="mt-4 mb-4">
+                      <div className="mt-3 mb-3 sm:mt-4 sm:mb-4">
                         <div className="flex items-baseline gap-1.5">
                           <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-card-foreground">
                             <AnimatedPrice value={displayedPrice} />

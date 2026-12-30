@@ -35,32 +35,32 @@ export default function FaqSection() {
   return (
     <section
       id="faq"
-      className="relative py-20 md:pt-32 md:pb-24 md:min-h-screen bg-background border-t border-border/60"
+      className="relative py-12 md:pt-32 md:pb-24 md:min-h-screen bg-background border-t border-border/60"
     >
       <div className="container">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
           {/* Left Top-Anchored Editorial Column (never shifts when FAQ items expand) */}
           <div className="lg:col-span-5 lg:sticky lg:top-32">
-            <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-3">
+            <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-2">
               Questions &amp; Clarity
             </p>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground leading-[1.08] mb-4">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground leading-[1.08] mb-3 sm:mb-4">
               Everything you need to know{' '}
               <span className="bg-gradient-to-r from-rose-500 via-violet-500 to-sky-500 bg-clip-text text-transparent">
                 before starting.
               </span>
             </h2>
-            <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-7 max-w-md">
+            <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-5 sm:mb-7 max-w-md">
               Still unsure which package fits? Message us directly on WhatsApp or request a free 15-minute consultation.
             </p>
-            <div className="flex flex-wrap gap-3">
-              <Button asChild size="default" className="rounded-full px-6 h-11 font-semibold">
+            <div className="flex flex-wrap gap-2.5 sm:gap-3">
+              <Button asChild size="default" className="rounded-full px-5 sm:px-6 h-10 sm:h-11 text-xs sm:text-sm font-semibold">
                 <Link href="/contact">
                   Ask a Question
                   <ArrowRight className="ml-2 h-4 w-4 animate-arrow-nudge" />
                 </Link>
               </Button>
-              <Button asChild size="default" variant="outline" className="rounded-full px-6 h-11">
+              <Button asChild size="default" variant="outline" className="rounded-full px-5 sm:px-6 h-10 sm:h-11 text-xs sm:text-sm">
                 <a
                   href="https://wa.me/18684671453?text=Hi%20IllusionTech!%20I%20have%20a%20question%20about%20a%20project."
                   target="_blank"
@@ -77,7 +77,7 @@ export default function FaqSection() {
             {FAQS.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
-                <div key={item.q} className="py-5 sm:py-6">
+                <div key={item.q} className="py-4 sm:py-6">
                   <button
                     type="button"
                     aria-expanded={isOpen}
@@ -93,7 +93,7 @@ export default function FaqSection() {
                       >
                         0{idx + 1}
                       </span>
-                      <span className="font-semibold text-foreground text-base sm:text-lg leading-snug group-hover:text-accent transition-colors">
+                      <span className="font-semibold text-foreground text-sm sm:text-lg leading-snug group-hover:text-accent transition-colors">
                         {item.q}
                       </span>
                     </div>

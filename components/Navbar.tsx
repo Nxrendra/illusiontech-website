@@ -129,7 +129,7 @@ const EnhancedNavbar = () => {
         ? 'text-white bg-white/15 font-semibold'
         : 'text-white/80 hover:text-white hover:bg-white/10'
     }`;
-    const mobileClasses = `font-sans text-3xl font-semibold transition-colors duration-300 ${
+    const mobileClasses = `font-sans text-2xl sm:text-3xl font-semibold transition-colors duration-300 ${
       isActive ? 'text-accent' : 'text-foreground hover:text-accent'
     }`;
 
@@ -151,7 +151,7 @@ const EnhancedNavbar = () => {
       <header
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-out ${
           useFloatingGlass
-            ? 'px-4 pt-3'
+            ? 'px-3 pt-2 sm:px-4 sm:pt-3'
             : isOpen
             ? 'bg-background border-b border-border'
             : isHomePage
@@ -164,19 +164,19 @@ const EnhancedNavbar = () => {
         <div
           className={`mx-auto flex items-center justify-between transition-all duration-500 ease-out ${
             useFloatingGlass
-              ? 'max-w-5xl h-14 px-5 sm:px-6 rounded-full border border-border/70 bg-background/85 backdrop-blur-md shadow-lg shadow-black/5'
-              : 'container h-20'
+              ? 'max-w-5xl h-12 sm:h-14 px-4 sm:px-6 rounded-full border border-border/70 bg-background/85 backdrop-blur-md shadow-lg shadow-black/5'
+              : 'container h-16 md:h-20'
           }`}
         >
           <Link
             onMouseEnter={(e) => setInteraction("Let's head back to the homepage.", e.currentTarget)}
             onMouseLeave={() => setInteraction(null, null)}
             href="/"
-            className={`font-sans flex items-center gap-2.5 text-xl sm:text-2xl font-bold tracking-tight transition-colors duration-300 ${
+            className={`font-sans flex items-center gap-2 sm:gap-2.5 text-lg sm:text-2xl font-bold tracking-tight transition-colors duration-300 ${
               useForegroundText ? 'text-foreground' : 'text-white'
             }`}
           >
-            <span className="relative h-8 w-8 sm:h-9 sm:w-9 rounded-xl overflow-hidden ring-1 ring-white/20 shadow-sm flex-shrink-0 bg-[#0d0f13]">
+            <span className="relative h-7 w-7 sm:h-9 sm:w-9 rounded-lg sm:rounded-xl overflow-hidden ring-1 ring-white/20 shadow-sm flex-shrink-0 bg-[#0d0f13]">
               <Image
                 src="/images/itd-logo.jpg"
                 alt="IllusionTech Development logo"
@@ -226,7 +226,7 @@ const EnhancedNavbar = () => {
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
             >
-              {isOpen ? <X size={28} /> : <Menu size={28} />}
+              {isOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>

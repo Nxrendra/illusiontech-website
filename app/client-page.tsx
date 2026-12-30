@@ -76,7 +76,7 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
       </div>
 
       {/* Full-Bleed Edge-to-Edge Architectural Finale CTA */}
-      <section className="snap-section relative min-h-[540px] md:min-h-screen flex items-end bg-[#07080c] text-white overflow-hidden">
+      <section className="snap-section relative min-h-[380px] sm:min-h-[460px] md:min-h-screen flex items-end bg-[#07080c] text-white overflow-hidden">
         <Image
           src="/images/launch-finale.jpg"
           alt="Obsidian and glass monoliths at twilight"
@@ -94,19 +94,19 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
           aria-hidden="true"
         />
 
-        <div className="container relative z-10 py-16 sm:py-20 md:py-24">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div className="container relative z-10 py-12 sm:py-20 md:py-24">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-8">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-widest text-rose-300/90 mb-3">
+              <p className="text-xs font-semibold uppercase tracking-widest text-rose-300/90 mb-2 sm:mb-3">
                 Ready to Launch?
               </p>
-              <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.06]">
+              <h2 className="text-2xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08] sm:leading-[1.06]">
                 Let’s Build Something{' '}
                 <span className="bg-gradient-to-r from-rose-300 via-violet-300 to-blue-300 bg-clip-text text-transparent">
                   Unforgettable.
                 </span>
               </h2>
-              <p className="mt-4 text-base sm:text-lg text-zinc-300 max-w-xl leading-relaxed">
+              <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-zinc-300 max-w-xl leading-relaxed">
                 {content.homeParallax2Subheading ??
                   'Tell us what you need and get a clear, honest TTD quote within 24 hours.'}
               </p>

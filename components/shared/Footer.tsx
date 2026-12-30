@@ -138,8 +138,8 @@ export default function Footer() {
         aria-hidden="true"
       />
 
-      <div className={cn('container relative z-10 px-6 mx-auto', isHome ? 'pt-20 pb-10 md:pt-28 md:pb-8 my-auto' : 'py-14')}>
-        <div className="grid grid-cols-1 gap-y-10 gap-x-8 md:grid-cols-2 lg:grid-cols-12">
+      <div className={cn('container relative z-10 px-5 sm:px-6 mx-auto', isHome ? 'pt-12 pb-8 md:pt-28 md:pb-8 my-auto' : 'py-12')}>
+        <div className="grid grid-cols-1 gap-y-7 gap-x-6 md:gap-y-10 md:gap-x-8 md:grid-cols-2 lg:grid-cols-12">
           {/* Branding & Socials */}
           <div className="lg:col-span-4 space-y-4">
             <Link
@@ -299,7 +299,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <hr className="my-8 md:my-10 border-white/10" />
+        <hr className="my-6 md:my-10 border-white/10" />
 
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
           <p className="text-xs sm:text-sm text-zinc-500">

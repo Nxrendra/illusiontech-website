@@ -33,7 +33,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
       ref={sectionRef}
       onPointerMove={handlePointerMove}
       style={{ ['--rx' as string]: '65%', ['--ry' as string]: '42%' }}
-      className="group/hero relative pt-24 sm:pt-28 md:min-h-screen md:flex md:flex-col md:justify-between overflow-hidden bg-[#09090d] text-white"
+      className="group/hero relative pt-20 sm:pt-28 md:min-h-screen md:flex md:flex-col md:justify-between overflow-hidden bg-[#09090d] text-white"
     >
       {/* Bespoke Fluted Architectural Glass Backdrop */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -73,67 +73,67 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
       />
 
       {/* Main Editorial Content */}
-      <div className="container relative z-10 my-auto py-8 sm:py-12">
+      <div className="container relative z-10 my-auto py-5 sm:py-12">
         <div className="max-w-3xl">
           {/* Studio Status Pill */}
-          <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] backdrop-blur-md px-3.5 py-1.5 text-xs font-mono text-zinc-200">
-            <span className="relative h-4 w-4 rounded-sm overflow-hidden flex-shrink-0 bg-[#0d0f13]">
+          <div className="mb-4 sm:mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] backdrop-blur-md px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-mono text-zinc-200">
+            <span className="relative h-3.5 w-3.5 sm:h-4 sm:w-4 rounded-sm overflow-hidden flex-shrink-0 bg-[#0d0f13]">
               <Image src="/images/itd-logo.jpg" alt="" fill sizes="16px" className="object-cover" />
             </span>
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
             <span>2 Founding Slots Open · Trinidad &amp; Tobago</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-extrabold tracking-tight text-white leading-[1.03]">
+          <h1 className="text-[2rem] sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-extrabold tracking-tight text-white leading-[1.06] sm:leading-[1.03]">
             {leadHeading ? `${leadHeading} ` : ''}
             <span className="bg-gradient-to-r from-rose-400 via-violet-400 to-sky-400 bg-clip-text text-transparent">
               {accentHeading}
             </span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-base sm:text-lg text-zinc-300 leading-relaxed">
+          <p className="mt-3.5 sm:mt-5 max-w-xl text-sm sm:text-lg text-zinc-300 leading-relaxed">
             {content.homeHeroSubheading ??
               'Surface beauty powered by precision engineering underneath. Custom Next.js websites & web apps at transparent TTD pricing.'}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3.5">
             <Button
               asChild
               size="default"
-              className="rounded-full px-7 h-11 sm:h-12 bg-white text-zinc-950 hover:bg-zinc-100 font-semibold shadow-lg shadow-violet-500/20"
+              className="rounded-full px-5 sm:px-7 h-10 sm:h-12 text-xs sm:text-sm bg-white text-zinc-950 hover:bg-zinc-100 font-semibold shadow-lg shadow-violet-500/20"
             >
               <Link href="/contact">
                 Start Your Project
-                <ArrowRight className="ml-2 h-4 w-4 animate-arrow-nudge" />
+                <ArrowRight className="ml-1.5 sm:ml-2 h-3.5 w-3.5 sm:h-4 sm:w-4 animate-arrow-nudge" />
               </Link>
             </Button>
             <Button
               asChild
               size="default"
               variant="outline-light"
-              className="rounded-full px-7 h-11 sm:h-12 bg-white/[0.06] backdrop-blur-md border-white/20 hover:bg-white/10"
+              className="rounded-full px-5 sm:px-7 h-10 sm:h-12 text-xs sm:text-sm bg-white/[0.06] backdrop-blur-md border-white/20 hover:bg-white/10"
             >
               <Link href="#pricing">Explore Packages</Link>
             </Button>
           </div>
 
           {/* Hairline Studio Proof Strip (No Cluttered Boxes) */}
-          <div className="mt-12 sm:mt-16 pt-6 border-t border-white/10 grid grid-cols-3 gap-4 sm:gap-8 max-w-2xl">
+          <div className="mt-8 sm:mt-16 pt-4 sm:pt-6 border-t border-white/10 grid grid-cols-3 gap-3 sm:gap-8 max-w-2xl">
             <div>
-              <p className="text-lg sm:text-2xl font-bold tracking-tight text-white">0.4s</p>
-              <p className="mt-0.5 text-[11px] sm:text-xs font-mono text-zinc-400">
+              <p className="text-base sm:text-2xl font-bold tracking-tight text-white">0.4s</p>
+              <p className="mt-0.5 text-[10px] sm:text-xs font-mono text-zinc-400">
                 First Contentful Paint
               </p>
             </div>
-            <div className="border-l border-white/10 pl-4 sm:pl-8">
-              <p className="text-lg sm:text-2xl font-bold tracking-tight text-white">$1,200 TTD</p>
-              <p className="mt-0.5 text-[11px] sm:text-xs font-mono text-zinc-400">
+            <div className="border-l border-white/10 pl-3 sm:pl-8">
+              <p className="text-base sm:text-2xl font-bold tracking-tight text-white">$1,200 TTD</p>
+              <p className="mt-0.5 text-[10px] sm:text-xs font-mono text-zinc-400">
                 Transparent Starting Rate
               </p>
             </div>
-            <div className="border-l border-white/10 pl-4 sm:pl-8">
-              <p className="text-lg sm:text-2xl font-bold tracking-tight text-white">5–14 Days</p>
-              <p className="mt-0.5 text-[11px] sm:text-xs font-mono text-zinc-400">
+            <div className="border-l border-white/10 pl-3 sm:pl-8">
+              <p className="text-base sm:text-2xl font-bold tracking-tight text-white">5–14 Days</p>
+              <p className="mt-0.5 text-[10px] sm:text-xs font-mono text-zinc-400">
                 Design to Live Launch
               </p>
             </div>

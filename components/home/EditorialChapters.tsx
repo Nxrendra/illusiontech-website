@@ -45,14 +45,14 @@ export default function EditorialChapters() {
   const [activeId, setActiveId] = useState<(typeof CHAPTERS)[number]['id']>('brand');
 
   return (
-    <section className="py-16 md:py-20 md:min-h-screen md:flex md:flex-col md:justify-center bg-background">
+    <section className="py-12 md:py-20 md:min-h-screen md:flex md:flex-col md:justify-center bg-background">
       <div className="container">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 md:mb-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4 mb-6 md:mb-10">
           <div className="max-w-xl">
-            <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-2">
+            <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-1.5">
               What We Craft
             </p>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
               Three disciplines. One cohesive studio.
             </h2>
           </div>
@@ -78,10 +78,10 @@ export default function EditorialChapters() {
                     setActiveId(chapter.id);
                   }
                 }}
-                className={`group relative rounded-3xl overflow-hidden border cursor-pointer transition-[flex] duration-500 ease-out focus:outline-none ${
+                className={`group relative rounded-2xl md:rounded-3xl overflow-hidden border cursor-pointer transition-[flex] duration-500 ease-out focus:outline-none ${
                   isActive
-                    ? 'md:flex-[3.4] min-h-[300px] md:min-h-0 border-accent/50 shadow-xl'
-                    : 'md:flex-1 min-h-[84px] md:min-h-0 border-border hover:border-foreground/30'
+                    ? 'md:flex-[3.4] min-h-[220px] md:min-h-0 border-accent/50 shadow-xl'
+                    : 'md:flex-1 min-h-[68px] md:min-h-0 border-border hover:border-foreground/30'
                 }`}
               >
                 <Image
