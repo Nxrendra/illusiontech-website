@@ -1,17 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { motion, Variants } from 'framer-motion';
+import Image from 'next/image';
+import { usePathname } from 'next/navigation';
+import { FormEvent, useState } from 'react';
 import { Button } from '@/components/ui/Button';
-import {
-  Mail,
-  Phone,
-  Send,
-  Loader2,
-  Rocket,
-  ShieldCheck,
-  Lock,
-} from 'lucide-react';
+import { Send, Loader2, ShieldCheck, Lock } from 'lucide-react';
+import { useAssistantStore } from '@/lib/assistant-store';
+import { cn } from '@/lib/utils';
 
 const Facebook = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -47,8 +43,6 @@ const Github = ({ className }: { className?: string }) => (
     <path d="M9 18c-4.51 2-5-2-7-2" />
   </svg>
 );
-import { FormEvent, useState } from 'react';
-import { useAssistantStore } from '@/lib/assistant-store';
 
 const QuickLinks = [
   { name: 'Home', href: '/' },
@@ -58,36 +52,37 @@ const QuickLinks = [
 ];
 
 const serviceLinks = [
-  { name: 'Starter Website', href: '/services/web-development#starter' },
-  { name: 'Business Website', href: '/services/web-development#business' },
-  { name: 'Pro Website', href: '/services/web-development#pro' },
+  { name: 'Launchpad Website', href: '/services' },
+  { name: 'Business Starter', href: '/services' },
+  { name: 'E-Commerce Store', href: '/services' },
+  { name: 'Custom Web Apps', href: '/services' },
 ];
 
 const SocialLinks = [
   {
     name: 'Facebook',
-    href: 'https://www.facebook.com/profile.php?id=61579589552907', // Replace with your Facebook page URL
-    icon: <Facebook className="w-6 h-6" />,
+    href: 'https://www.facebook.com/profile.php?id=61579589552907',
+    icon: <Facebook className="w-5 h-5" />,
   },
   {
     name: 'Twitter',
-    href: 'https://x.com/IllusionTechDev', // Replace with your Twitter profile URL
-    icon: <Twitter className="w-6 h-6" />,
+    href: 'https://x.com/IllusionTechDev',
+    icon: <Twitter className="w-5 h-5" />,
   },
   {
     name: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/illusiontechdevelopment-illusiontech-development-40482837b/', // Replace with your LinkedIn profile URL
-    icon: <Linkedin className="w-6 h-6" />,
+    href: 'https://www.linkedin.com/in/illusiontechdevelopment-illusiontech-development-40482837b/',
+    icon: <Linkedin className="w-5 h-5" />,
   },
   {
     name: 'Instagram',
-    href: 'https://www.instagram.com/illusiontech_development/', // Replace with your Instagram profile URL
-    icon: <Instagram className="w-6 h-6" />,
+    href: 'https://www.instagram.com/illusiontech_development/',
+    icon: <Instagram className="w-5 h-5" />,
   },
   {
     name: 'GitHub',
-    href: 'https://github.com/IllusionTechDevelopment', // Replace with your GitHub profile URL
-    icon: <Github className="w-6 h-6" />,
+    href: 'https://github.com/IllusionTechDevelopment',
+    icon: <Github className="w-5 h-5" />,
   },
 ];
 
@@ -96,24 +91,9 @@ const legalLinks = [
   { name: 'Terms of Service', href: '/terms-of-service' },
 ];
 
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.1 },
-  },
-};
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { type: 'spring', stiffness: 100 },
-  },
-};
-
 export default function Footer() {
+  const pathname = usePathname();
+  const isHome = pathname === '/';
   const setInteraction = useAssistantStore((state) => state.setInteraction);
   const [email, setEmail] = useState('');
   const [formState, setFormState] = useState({
@@ -126,16 +106,14 @@ export default function Footer() {
     setFormState({ status: 'loading', message: '' });
 
     try {
-      // This is a placeholder for your API call
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      console.log('Subscribing with:', email);
+      await new Promise((resolve) => setTimeout(resolve, 600));
       setFormState({
         status: 'success',
         message: 'Thanks for subscribing!',
       });
       setEmail('');
       setTimeout(() => setFormState({ status: 'idle', message: '' }), 3000);
-    } catch (error) {
+    } catch {
       setFormState({
         status: 'error',
         message: 'Could not connect to the server.',
@@ -144,30 +122,43 @@ export default function Footer() {
   };
 
   return (
-    <motion.footer
-      className="bg-muted text-muted-foreground"
-      variants={containerVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: false, amount: 0.2 }}
+    <footer
+      className={cn(
+        'relative overflow-hidden bg-[#09090d] text-zinc-400 border-t border-white/10',
+        isHome && 'snap-section md:min-h-screen md:flex md:flex-col md:justify-between'
+      )}
     >
-      <div className="container px-6 py-16 mx-auto">
-        <div className="grid grid-cols-1 gap-y-12 gap-x-8 md:grid-cols-2 lg:grid-cols-4">
+      {/* Subtle Ambient Bottom Glow (Pure CSS gradient, zero blur filter) */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(60% 45% at 50% 100%, rgba(139,92,246,0.12), rgba(244,63,94,0.06) 45%, transparent 78%)',
+        }}
+        aria-hidden="true"
+      />
+
+      <div className={cn('container relative z-10 px-6 mx-auto', isHome ? 'pt-20 pb-10 md:pt-28 md:pb-8 my-auto' : 'py-14')}>
+        <div className="grid grid-cols-1 gap-y-10 gap-x-8 md:grid-cols-2 lg:grid-cols-12">
           {/* Branding & Socials */}
-          <motion.div className="space-y-4" variants={itemVariants}>
+          <div className="lg:col-span-4 space-y-4">
             <Link
               href="/"
-              className="flex items-center gap-2 mb-4"
+              className="inline-flex items-center gap-3 mb-2 group"
               onMouseEnter={(e) => setInteraction('Back to the top!', e.currentTarget)}
               onMouseLeave={() => setInteraction(null, null)}
             >
-              <Rocket className="h-8 w-8 text-accent" />
-              <span className="text-2xl font-bold text-foreground">IllusionTech</span>
+              <span className="relative h-8 w-8 rounded-lg overflow-hidden border border-white/15 bg-[#0d0f13]">
+                <Image src="/images/itd-logo.jpg" alt="IllusionTech" fill sizes="32px" className="object-cover" />
+              </span>
+              <span className="text-xl font-bold tracking-tight text-white">IllusionTech</span>
             </Link>
-            <p className="text-sm text-muted-foreground/80 max-w-xs">
-              Crafting bespoke digital experiences that captivate and convert.
+
+            <p className="text-sm text-zinc-400 max-w-xs leading-relaxed">
+              Modern web engineering and bespoke digital craft from Trinidad &amp; Tobago—built to convert.
             </p>
-            <div className="flex pt-2 space-x-4">
+
+            <div className="flex pt-1 space-x-4">
               {SocialLinks.map((social) => (
                 <a
                   key={social.name}
@@ -175,57 +166,57 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.name}
-                  className="text-muted-foreground transition-colors hover:text-accent"
+                  className="text-zinc-400 transition-colors hover:text-white"
                 >
                   {social.icon}
                 </a>
               ))}
             </div>
-            <div className="pt-4">
-              <h4 className="font-semibold text-foreground text-sm mb-3">Security & Trust</h4>
-              <div className="flex items-center gap-x-6 gap-y-2 text-muted-foreground flex-wrap">
-                <div
-                  className="flex items-center gap-2 cursor-pointer"
-                  title="SSL Secured Connection"
-                  onMouseEnter={(e) =>
-                    setInteraction(
-                      'Your connection is secured with SSL encryption, keeping your data safe.',
-                      e.currentTarget
-                    )
-                  }
-                  onMouseLeave={() => setInteraction(null, null)}
-                >
-                  <ShieldCheck className="w-5 h-5 text-green-400 flex-shrink-0" />
-                  <span className="text-xs">SSL Secured</span>
-                </div>
-                <div
-                  className="flex items-center gap-2 cursor-pointer"
-                  title="Encrypted Data Handling"
-                  onMouseEnter={(e) =>
-                    setInteraction(
-                      'We encrypt all sensitive data to ensure your privacy and security.',
-                      e.currentTarget
-                    )
-                  }
-                  onMouseLeave={() => setInteraction(null, null)}
-                >
-                  <Lock className="w-5 h-5 text-green-400 flex-shrink-0" />
-                  <span className="text-xs">Data Encryption</span>
-                </div>
+
+            <div className="pt-3 flex items-center gap-x-5 gap-y-2 text-zinc-400 flex-wrap">
+              <div
+                className="flex items-center gap-1.5 cursor-pointer"
+                title="SSL Secured Connection"
+                onMouseEnter={(e) =>
+                  setInteraction(
+                    'Your connection is secured with SSL encryption, keeping your data safe.',
+                    e.currentTarget
+                  )
+                }
+                onMouseLeave={() => setInteraction(null, null)}
+              >
+                <ShieldCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                <span className="text-xs font-mono">SSL Secured</span>
+              </div>
+              <div
+                className="flex items-center gap-1.5 cursor-pointer"
+                title="Encrypted Data Handling"
+                onMouseEnter={(e) =>
+                  setInteraction(
+                    'We encrypt all sensitive data to ensure your privacy and security.',
+                    e.currentTarget
+                  )
+                }
+                onMouseLeave={() => setInteraction(null, null)}
+              >
+                <Lock className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                <span className="text-xs font-mono">Data Encryption</span>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Quick Links */}
-          <motion.div variants={itemVariants}>
-            <h3 className="text-lg font-semibold text-foreground">Quick Links</h3>
+          <div className="lg:col-span-2">
+            <h3 className="text-xs font-mono uppercase tracking-widest text-zinc-300 font-semibold">
+              Navigation
+            </h3>
             <nav className="mt-4">
-              <ul className="space-y-2">
+              <ul className="space-y-2.5 text-sm">
                 {QuickLinks.map((link) => (
                   <li key={link.name}>
                     <Link
                       href={link.href}
-                      className="text-gray-400 transition-colors hover:text-accent hover:underline"
+                      className="text-zinc-400 transition-colors hover:text-white"
                       onMouseEnter={(e) => setInteraction(`Navigate to the ${link.name} page.`, e.currentTarget)}
                       onMouseLeave={() => setInteraction(null, null)}
                     >
@@ -235,19 +226,21 @@ export default function Footer() {
                 ))}
               </ul>
             </nav>
-          </motion.div>
+          </div>
 
           {/* Our Services */}
-          <motion.div variants={itemVariants}>
-            <h3 className="text-lg font-semibold text-foreground">Our Services</h3>
+          <div className="lg:col-span-2">
+            <h3 className="text-xs font-mono uppercase tracking-widest text-zinc-300 font-semibold">
+              Packages
+            </h3>
             <nav className="mt-4">
-              <ul className="space-y-2">
+              <ul className="space-y-2.5 text-sm">
                 {serviceLinks.map((link) => (
                   <li key={link.name}>
                     <Link
                       href={link.href}
-                      className="text-gray-400 transition-colors hover:text-accent hover:underline"
-                      onMouseEnter={(e) => setInteraction(`Learn more about the ${link.name} package.`, e.currentTarget)}
+                      className="text-zinc-400 transition-colors hover:text-white"
+                      onMouseEnter={(e) => setInteraction(`Learn more about ${link.name}.`, e.currentTarget)}
                       onMouseLeave={() => setInteraction(null, null)}
                     >
                       {link.name}
@@ -256,18 +249,17 @@ export default function Footer() {
                 ))}
               </ul>
             </nav>
-          </motion.div>
+          </div>
 
           {/* Newsletter */}
-          <motion.div variants={itemVariants}>
-            <h3 className="text-lg font-semibold text-foreground">Stay Ahead of the Curve</h3>
-            <p className="mt-4 text-sm text-muted-foreground/80">
-              Join our newsletter for the latest tech insights and offers.
+          <div className="lg:col-span-4">
+            <h3 className="text-xs font-mono uppercase tracking-widest text-zinc-300 font-semibold">
+              Stay Ahead of the Curve
+            </h3>
+            <p className="mt-4 text-sm text-zinc-400 leading-relaxed">
+              Join our newsletter for web engineering insights and founding client slots.
             </p>
-            <form
-              className="mt-4 flex items-center gap-2"
-              onSubmit={handleSubscribe}
-            >
+            <form className="mt-4 flex items-center gap-2" onSubmit={handleSubscribe}>
               <label htmlFor="newsletter-email" className="sr-only">
                 Email address
               </label>
@@ -276,7 +268,7 @@ export default function Footer() {
                 type="email"
                 placeholder="Enter your email"
                 aria-label="Email for newsletter"
-                className="min-w-0 flex-grow px-4 py-2 text-foreground bg-background border-border rounded-md focus:border-accent focus:ring-accent focus:outline-none focus:ring focus:ring-opacity-40 disabled:bg-muted"
+                className="min-w-0 flex-grow h-10 px-4 text-sm text-white placeholder:text-zinc-500 bg-white/[0.05] border border-white/15 rounded-full focus:border-violet-400 focus:outline-none disabled:opacity-50"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -287,6 +279,7 @@ export default function Footer() {
                 size="icon"
                 aria-label="Subscribe"
                 disabled={formState.status === 'loading'}
+                className="h-10 w-10 rounded-full bg-white text-zinc-950 hover:bg-zinc-200 flex-shrink-0"
               >
                 {formState.status === 'loading' ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -295,43 +288,29 @@ export default function Footer() {
                 )}
               </Button>
             </form>
-            <div className="mt-2 text-sm text-center h-5">
+            <div className="mt-2 text-xs h-4">
               {formState.status === 'success' && (
-                <p className="text-green-500">{formState.message}</p>
+                <p className="text-emerald-400">{formState.message}</p>
               )}
               {formState.status === 'error' && (
-                <p className="text-red-500">{formState.message}</p>
+                <p className="text-rose-400">{formState.message}</p>
               )}
             </div>
-            <p className="mt-2 text-xs text-muted-foreground/60 text-center leading-relaxed">
-              We are committed to protecting your privacy. Unsubscribe at any time.
-            </p>
-          </motion.div>
+          </div>
         </div>
 
-        <hr className="my-8 border-border" />
+        <hr className="my-8 md:my-10 border-white/10" />
 
-        <div className="text-center text-sm text-muted-foreground/80 mb-6">
-          <p>
-            We use cookies to enhance your experience. By continuing to visit this
-            site you agree to our use of cookies. Learn more in our{' '}
-            <Link href="/privacy-policy#cookies" className="underline hover:text-accent">
-              Privacy Policy
-            </Link>
-            .
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+          <p className="text-xs sm:text-sm text-zinc-500">
+            &copy; {new Date().getFullYear()} IllusionTech Development. All Rights Reserved.
           </p>
-        </div>
-
-        <div className="flex flex-col sm:flex-row justify-between items-center text-center sm:text-left">
-          <p className="text-sm text-muted-foreground/80">
-            &copy; {new Date().getFullYear()} IllusionTech. All Rights Reserved.
-          </p>
-          <div className="flex mt-4 sm:mt-0 space-x-4">
+          <div className="flex flex-wrap justify-center gap-5">
             {legalLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
-                className="text-sm text-muted-foreground/60 hover:text-muted-foreground transition-colors"
+                className="text-xs sm:text-sm text-zinc-500 hover:text-zinc-200 transition-colors"
                 onMouseEnter={(e) =>
                   setInteraction(
                     link.name === 'Privacy Policy'
@@ -348,6 +327,18 @@ export default function Footer() {
           </div>
         </div>
       </div>
-    </motion.footer>
+
+      {/* Architectural Bottom Wordmark on Homepage Full-Screen Snap */}
+      {isHome && (
+        <div
+          className="pointer-events-none select-none w-full overflow-hidden text-center px-2 pt-2 pb-1"
+          aria-hidden="true"
+        >
+          <p className="text-[11.5vw] font-black tracking-tighter leading-[0.82] text-white/[0.045] whitespace-nowrap">
+            ILLUSIONTECH
+          </p>
+        </div>
+      )}
+    </footer>
   );
 }
