@@ -39,12 +39,13 @@ const EnhancedNavbar = () => {
       return;
     }
     const prev = lastScrollY.current;
-    if (scrollPosition > 64 && scrollPosition > prev + 4) {
+    if (scrollPosition > 64 && scrollPosition > prev + 18) {
       setHideMobileNav(true);
-    } else if (scrollPosition < prev - 4 || scrollPosition <= 64) {
+      lastScrollY.current = scrollPosition;
+    } else if (scrollPosition < prev - 18 || scrollPosition <= 64) {
       setHideMobileNav(false);
+      lastScrollY.current = scrollPosition;
     }
-    lastScrollY.current = scrollPosition;
   }, [scrollPosition, isOpen]);
 
   const isScrolled = scrollPosition > 10;
@@ -166,7 +167,7 @@ const EnhancedNavbar = () => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ease-out ${
+        className={`fixed top-0 left-0 w-full z-50 transition-[transform,opacity,padding] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
           hideMobileNav ? '-translate-y-[120%] opacity-0 md:translate-y-0 md:opacity-100 pointer-events-none md:pointer-events-auto' : 'translate-y-0 opacity-100'
         } ${
           useFloatingGlass

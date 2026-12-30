@@ -116,7 +116,7 @@ export default function PricingStudio() {
   return (
     <section
       id="pricing"
-      className="relative pt-10 pb-6 md:py-12 min-h-[100dvh] flex flex-col justify-center bg-zinc-50 dark:bg-zinc-950/60 border-y border-border/60 overflow-hidden"
+      className="relative pt-10 pb-6 md:py-12 min-h-[100svh] flex flex-col justify-center bg-zinc-50 dark:bg-zinc-950/60 border-y border-border/60 overflow-hidden"
     >
       {/* Continuous Gentle Ambient Background Drift (Desktop only — zero mobile GPU load) */}
       <motion.div
