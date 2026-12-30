@@ -1,373 +1,449 @@
 // /Users/macbookair/Documents/IllusionTech-Development/app/about/client-page.tsx
 'use client';
-import ParticleBackground from '@/components/ParticleBackground';
-import { AnimatedSection } from '@/components/ui/AnimatedSection';
-import React, { useRef, useEffect, useState } from 'react';
+
+import React, { useRef } from 'react';
 import Link from 'next/link';
-import { motion, useInView, useScroll } from 'framer-motion';
+import Image from 'next/image';
+import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
 import {
   ArrowRight,
-  Heart,
-  Users,
+  Code2,
+  Layers,
+  ShieldCheck,
+  Sparkles,
   Zap,
-  DollarSign,
-  Code,
-  Smartphone,
-  LayoutTemplate,
-  ChevronDown,
+  Globe2,
 } from 'lucide-react';
 import { IPageContentData } from '@/lib/models/PageContent';
-import type { ISourceOptions } from '@tsparticles/engine';
 import { getIcon } from '@/lib/get-icon';
 
-
-// Reusable animation variants
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.15 } },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
-};
-
-// Default content for sections
 const defaultCoreBeliefs = [
   {
-    icon: <Heart className="w-8 h-8 text-accent" />,
-    title: 'Passion for Creation',
-    description: 'We are driven by a deep-seated passion for building beautiful, functional, and impactful digital products. Technology is our craft, and we pour our hearts into every project.',
+    icon: <Layers className="w-5 h-5 text-rose-400" />,
+    title: 'Craft Over Templates',
+    description:
+      'Every site is custom-engineered from scratch—no bloated page builders, no recycled themes, and zero clutter.',
   },
   {
-    icon: <Users className="w-8 h-8 text-accent" />,
-    title: 'Empowering Businesses',
-    description: 'Our core mission is to level the playing field. We believe every business, regardless of size, deserves a high-quality digital presence that can drive growth and open new opportunities.',
+    icon: <Zap className="w-5 h-5 text-violet-400" />,
+    title: 'Built for Speed & Mobile',
+    description:
+      'Designed phone-first so your pages load in under a second and convert effortlessly on any screen size.',
   },
   {
-    icon: <Zap className="w-8 h-8 text-accent" />,
-    title: 'The Pursuit of Excellence',
-    description: 'We are relentless in our pursuit of quality. From clean code to intuitive design, we hold ourselves to the highest standards to deliver solutions that are not just good, but exceptional.',
+    icon: <ShieldCheck className="w-5 h-5 text-sky-400" />,
+    title: '100% Ownership & Clarity',
+    description:
+      'Transparent TTD pricing, 50/50 milestone splits, and complete ownership of your domain and finished code.',
   },
 ];
 
 const defaultFutureGoals = [
-    {
-        icon: <LayoutTemplate className="w-10 h-10 text-accent" />,
-        title: "Customizable Web Templates",
-        description: "We are developing a line of professionally designed, fully editable web templates. This will provide an affordable, high-quality starting point for businesses wanting to get online quickly without sacrificing design integrity."
-    },
-    {
-        icon: <Smartphone className="w-10 h-10 text-accent" />,
-        title: "Mobile App Development",
-        description: "Expanding beyond the browser, we are gearing up to offer native mobile app development for iOS and Android, helping businesses engage with their customers on the most personal devices."
-    }
+  {
+    icon: <Sparkles className="w-5 h-5 text-rose-400" />,
+    title: 'Smart Lead & Booking Flows',
+    description:
+      'Streamlined WhatsApp handoffs, instant quote calculators, and automated intake built right into your website.',
+  },
+  {
+    icon: <Globe2 className="w-5 h-5 text-violet-400" />,
+    title: 'Caribbean Commerce & Portals',
+    description:
+      'Seamless WiPay, card, and bank-transfer checkouts alongside custom client dashboards tailored to how you operate.',
+  },
 ];
 
 interface AboutClientPageProps {
   content: IPageContentData;
 }
 
-export default function AboutClientPage({ content }: AboutClientPageProps) {
-  const { scrollY } = useScroll();
-  const [isAtTop, setIsAtTop] = useState(true);
-  const heroRef = useRef(null);
-  const isHeroInView = useInView(heroRef, { once: false, amount: 0.2 });
+const smoothEase = [0.16, 1, 0.3, 1] as const;
 
-  // Use CMS content if available, otherwise use defaults
+export default function AboutClientPage({ content }: AboutClientPageProps) {
+  const heroRef = useRef<HTMLElement>(null);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (!heroRef.current) return;
+    const rect = heroRef.current.getBoundingClientRect();
+    heroRef.current.style.setProperty('--rx', `${e.clientX - rect.left}px`);
+    heroRef.current.style.setProperty('--ry', `${e.clientY - rect.top}px`);
+  };
+
   const coreBeliefs = content.coreBeliefs?.length
-    ? content.coreBeliefs.map(b => {
+    ? content.coreBeliefs.map((b, i) => {
         const icon = getIcon(b.icon as string);
-        return { ...b, icon: icon && React.cloneElement(icon, { className: "w-8 h-8 text-accent" }) };
+        return {
+          ...b,
+          icon: icon ? React.cloneElement(icon, { className: 'w-5 h-5 text-accent' }) : defaultCoreBeliefs[i % 3].icon,
+        };
       })
     : defaultCoreBeliefs;
 
   const futureGoals = content.futureGoals?.length
-    ? content.futureGoals.map(g => {
+    ? content.futureGoals.map((g, i) => {
         const icon = getIcon(g.icon as string);
-        return { ...g, icon: icon && React.cloneElement(icon, { className: "w-10 h-10 text-accent" }) };
+        return {
+          ...g,
+          icon: icon ? React.cloneElement(icon, { className: 'w-5 h-5 text-accent' }) : defaultFutureGoals[i % 2].icon,
+        };
       })
     : defaultFutureGoals;
 
-  const particleOptions: ISourceOptions = {
-    fullScreen: { enable: false },
-    background: {
-      color: {
-        value: 'transparent',
-      },
-    },
-    fpsLimit: 120,
-    particles: {
-      number: {
-        value: 150,
-        density: {
-          enable: true,
-        },
-      },
-      color: {
-        value: '#ffffff',
-      },
-      shape: {
-        type: 'circle',
-      },
-      opacity: {
-        value: { min: 0.3, max: 0.8 },
-      },
-      size: {
-        value: { min: 1, max: 3 },
-      },
-      move: {
-        enable: true,
-        speed: 4,
-        direction: 'none',
-        random: false,
-        straight: false,
-        outModes: {
-          default: 'out',
-        },
-      },
-    },
-    interactivity: {
-      events: {
-        onHover: {
-          enable: true,
-          mode: 'repulse',
-        },
-      },
-      modes: {
-        repulse: {
-          distance: 100,
-          duration: 0.4,
-        },
-      },
-    },
-    detectRetina: true,
-  };
-
-  useEffect(() => {
-    return scrollY.on('change', (currentY) => {
-      // A small threshold to avoid flickering on some devices
-      setIsAtTop(currentY < 10);
-    });
-  }, [scrollY]);
-
-  const arrowVariants = {
-    visible: {
-      opacity: 1,
-      y: [0, 10, 0],
-      transition: {
-        y: {
-          duration: 1.5,
-          repeat: Infinity,
-          repeatType: 'loop',
-          ease: 'easeInOut',
-        },
-        opacity: { duration: 0.3 },
-      },
-    },
-    hidden: {
-      opacity: 0,
-      y: 20,
-      transition: {
-        duration: 0.3,
-      },
-    },
-  };
-
-  const handleScrollDown = () => {
-    const nextSection = document.getElementById('our-story');
-    if (nextSection) {
-      nextSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <>
-      {/* Hero Section */}
-      <motion.section
+      {/* 1. Full-Bleed Architectural Studio Hero */}
+      <section
         ref={heroRef}
-        className="relative min-h-screen flex items-center justify-center text-white bg-gray-900 dark:bg-black"
-        variants={containerVariants}
-        initial="hidden"
-        animate={isHeroInView ? 'visible' : 'hidden'}
+        onPointerMove={handlePointerMove}
+        style={{ ['--rx' as string]: '65%', ['--ry' as string]: '42%' }}
+        className="group/hero relative pt-24 pb-12 sm:pt-32 sm:pb-16 min-h-[82svh] md:min-h-[88vh] flex flex-col justify-center overflow-hidden bg-[#09090d] text-white"
       >
-        <ParticleBackground options={particleOptions} className="absolute inset-0" />
-        <div className="relative z-10 text-center container">
-          <motion.h1 variants={itemVariants} className="text-4xl md:text-6xl font-bold font-playfair">
-            {content.aboutHeroHeading ?? 'Driven by Passion, Defined by Code.'}
-          </motion.h1>
-          <motion.p variants={itemVariants} className="mt-4 text-lg md:text-xl max-w-3xl mx-auto text-gray-300">
-            {content.aboutHeroSubheading ?? 'We are IllusionTech—a small, dedicated team of developers and designers transforming complex problems into elegant digital solutions.'}
-          </motion.p>
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <Image
+            src="/images/hero-backdrop-v4.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center opacity-85"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#09090d]/90 via-[#09090d]/55 to-[#09090d]/25" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#09090d] via-transparent to-[#09090d]/40" />
         </div>
-        <motion.button
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 p-2 rounded-full text-white/70 hover:text-white hover:bg-white/10 transition-colors hidden md:block"
-          onClick={handleScrollDown}
-          aria-label="Scroll to next section"
-          variants={arrowVariants}
-          initial={false}
-          animate={isAtTop ? 'visible' : 'hidden'}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-        >
-          <ChevronDown className="w-8 h-8" />
-        </motion.button>
-      </motion.section>
 
-      {/* Who We Are & Why We Do It */}
-      <AnimatedSection
-        id="our-story"
-        className="py-20 md:py-28 bg-background min-h-screen flex flex-col justify-center"
-        viewport={{ once: false, amount: 0.2 }}>
-        <div className="container">
-          <motion.div variants={itemVariants} className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground">{content.aboutStoryHeading ?? 'Our Story & Our "Why"'}</h2>
-            <p className="mt-4 text-lg text-muted-foreground">
-              {content.aboutStorySubheading ?? 'We started IllusionTech with a simple belief: technology should be a tool for empowerment, not a barrier. Here’s what drives us every day.'}
-            </p>
-          </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {coreBeliefs.map((belief) => (
-              <motion.div
-                key={belief.title}
-                variants={itemVariants}
-                whileHover={{ y: -5, scale: 1.02 }}
-                transition={{ type: 'spring', stiffness: 300 }}
-                className="bg-card p-8 rounded-xl border border-border text-center"
-              >
-                <div className="flex items-center justify-center w-16 h-16 mx-auto mb-6 bg-accent/10 rounded-full">
-                  {belief.icon}
-                </div>
-                <h3 className="text-xl font-bold text-card-foreground mb-2">{belief.title}</h3>
-                <p className="text-muted-foreground">{belief.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </AnimatedSection>
+        {/* Desktop-only optical lens */}
+        <div
+          className="hidden md:block pointer-events-none absolute inset-0 opacity-0 group-hover/hero:opacity-100 transition-opacity duration-500"
+          style={{
+            background:
+              'radial-gradient(280px circle at var(--rx) var(--ry), rgba(56,189,248,0.12), rgba(139,92,246,0.08) 45%, transparent 75%)',
+          }}
+          aria-hidden="true"
+        />
 
-      {/* The Power of the Modern Web */}
-      <AnimatedSection className="py-20 md:py-28 bg-muted" viewport={{ once: false, amount: 0.2 }}>
-        <div className="container grid lg:grid-cols-2 gap-16 items-center">
-          <motion.div variants={itemVariants} className="space-y-4">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground">
-              {content.aboutWebAppHeading ?? 'Beyond a Website: The Power of a Web Application'}
-            </h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              {content.aboutWebAppParagraph1 ?? "In today's digital landscape, a simple, static website is no longer enough. Businesses need dynamic, interactive experiences to engage customers and streamline operations. This is where web applications shine."}
-            </p>
-            <p
-              className="text-muted-foreground leading-relaxed"
-              dangerouslySetInnerHTML={{
-                __html: content.aboutWebAppParagraph2 ?? 'Unlike a traditional website which primarily displays information, a <strong>web application</strong> is a powerful tool that allows users to perform tasks. Think of customer portals, booking systems, interactive dashboards, or online stores. They offer superior engagement, data-driven insights, and scalability for your business.'
-              }}
-            />
-          </motion.div>
-          <motion.div
-            variants={itemVariants}
-            whileHover={{ y: -5, scale: 1.02 }}
-            transition={{ type: 'spring', stiffness: 300 }}
-            className="p-8 bg-card rounded-lg shadow-lg border border-border"
-          >
-            <h3 className="font-bold text-xl mb-4 flex items-center gap-3 text-card-foreground"><Code className="w-6 h-6 text-accent" />{content.aboutTechActionHeading ?? 'Our Technology in Action'}</h3>
-            <p className="text-muted-foreground">
-              {content.aboutTechActionParagraph ?? "The very website you are browsing is a high-performance web application built with the same cutting-edge technology we use for our clients. It demonstrates our commitment to speed, security, and a seamless user experience. It's not just a portfolio; it's a testament to our capabilities."}
-            </p>
-          </motion.div>
-        </div>
-      </AnimatedSection>
-
-      {/* Our Pricing Philosophy */}
-      <AnimatedSection className="py-20 md:py-28 bg-background" viewport={{ once: false, amount: 0.2 }}>
-        <div className="container grid lg:grid-cols-2 gap-16 items-center">
+        <div className="container relative z-10">
+          <div className="max-w-3xl">
             <motion.div
-                variants={itemVariants}
-                whileHover={{ y: -5, scale: 1.02 }}
-                transition={{ type: 'spring', stiffness: 300 }}
-                className="p-8 bg-primary text-primary-foreground rounded-lg shadow-2xl"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.04, ease: smoothEase }}
+              className="mb-4 sm:mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] md:backdrop-blur-sm px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-medium text-zinc-200 whitespace-nowrap"
             >
-                <div className="flex items-center gap-3 mb-4">
-                    <DollarSign className="w-8 h-8 text-accent" />
-                    <h3 className="font-bold text-2xl">{content.aboutPricingHeading ?? 'Our Pricing Philosophy'}</h3>
-                </div>
-                <p className="text-primary-foreground/90 leading-relaxed">
-                    {content.aboutPricingSubheading ?? "We believe world-class web development shouldn't come with an inaccessible price tag. Our competitive pricing is a direct result of our lean, efficient workflow and low overhead. We focus on what truly matters: writing clean code, designing beautiful interfaces, and delivering exceptional value to our clients."}
-                </p>
+              <span className="relative h-3.5 w-3.5 sm:h-4 sm:w-4 rounded-sm overflow-hidden flex-shrink-0 bg-[#0d0f13]">
+                <Image src="/images/itd-logo.jpg" alt="" fill sizes="16px" className="object-cover" />
+              </span>
+              <span>Independent Web Studio · Trinidad &amp; Tobago</span>
             </motion.div>
-            <motion.div variants={itemVariants} className="space-y-4">
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground">
-                {content.aboutPremiumHeading ?? 'Premium Quality, Accessible Price'}
-                </h2>
-                <p className="text-lg text-muted-foreground leading-relaxed">
-                {content.aboutPremiumSubheading ?? 'By leveraging modern tools and a streamlined process, we minimize unnecessary costs and pass those savings directly on to you. This allows us to provide top-tier, custom solutions that are typically associated with much larger agency fees.'}
-                </p>
-            </motion.div>
-        </div>
-      </AnimatedSection>
 
-      {/* Future Goals */}
-      <AnimatedSection className="py-20 md:py-28 bg-muted" viewport={{ once: false, amount: 0.2 }}>
-        <div className="container">
-          <motion.div variants={itemVariants} className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground">{content.aboutFutureHeading ?? 'Our Vision for the Future'}</h2>
-            <p className="mt-4 text-lg text-muted-foreground">
-              {content.aboutFutureSubheading ?? 'We are constantly evolving and expanding our services to better serve our clients and the broader digital community. Here’s a glimpse of what’s next.'}
-            </p>
-          </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {futureGoals.map((goal) => (
-              <motion.div
-                key={goal.title}
-                variants={itemVariants}
-                whileHover={{ y: -5, scale: 1.02, boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)' }}
-                transition={{ type: 'spring', stiffness: 300 }}
-                className="bg-card p-8 rounded-xl shadow-md flex items-start gap-6 border border-border"
+            <motion.h1
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.12, ease: smoothEase }}
+              className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.06]"
+            >
+              {content.aboutHeroHeading ?? (
+                <>
+                  Built to stand out.{' '}
+                  <span className="bg-gradient-to-r from-rose-400 via-violet-400 to-sky-400 bg-clip-text text-transparent">
+                    Engineered to last.
+                  </span>
+                </>
+              )}
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.22, ease: smoothEase }}
+              className="mt-4 sm:mt-5 max-w-xl text-sm sm:text-lg text-zinc-300 leading-relaxed"
+            >
+              {content.aboutHeroSubheading ??
+                'We are IllusionTech—a focused digital studio crafting fast, custom-coded websites and web apps without traditional agency bloat.'}
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.3, ease: smoothEase }}
+              className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3"
+            >
+              <Button
+                asChild
+                size="default"
+                className="rounded-full px-6 h-10 sm:h-11 text-xs sm:text-sm bg-white text-zinc-950 hover:bg-zinc-100 font-semibold shadow-lg shadow-violet-500/20"
               >
-                <div className="flex-shrink-0 flex items-center justify-center w-16 h-16 bg-accent/10 rounded-full mt-1">
-                  {goal.icon}
-                </div>
-                <div>
-                    <h3 className="text-xl font-bold text-card-foreground mb-2">{goal.title}</h3>
-                    <p className="text-muted-foreground">{goal.description}</p>
-                </div>
-              </motion.div>
-            ))}
+                <Link href="/contact">
+                  Start a Project
+                  <ArrowRight className="ml-2 h-4 w-4 animate-arrow-nudge" />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                size="default"
+                variant="outline-light"
+                className="rounded-full px-6 h-10 sm:h-11 text-xs sm:text-sm bg-white/[0.08] md:backdrop-blur-sm border-white/20 hover:bg-white/10"
+              >
+                <Link href="#our-story">Our Story</Link>
+              </Button>
+            </motion.div>
+
+            {/* Hairline Proof Strip */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.38, ease: smoothEase }}
+              className="mt-10 sm:mt-14 pt-5 border-t border-white/10 grid grid-cols-3 gap-3 sm:gap-8 max-w-2xl"
+            >
+              <div>
+                <p className="text-base sm:text-2xl font-bold text-white">100%</p>
+                <p className="mt-0.5 text-[10px] sm:text-xs text-zinc-400">Custom-Built Code</p>
+              </div>
+              <div className="border-l border-white/10 pl-3 sm:pl-8">
+                <p className="text-base sm:text-2xl font-bold text-white">$1,200 TTD</p>
+                <p className="mt-0.5 text-[10px] sm:text-xs text-zinc-400">Transparent Starting Rate</p>
+              </div>
+              <div className="border-l border-white/10 pl-3 sm:pl-8">
+                <p className="text-base sm:text-2xl font-bold text-white">5–14 Days</p>
+                <p className="mt-0.5 text-[10px] sm:text-xs text-zinc-400">Typical Launch Window</p>
+              </div>
+            </motion.div>
           </div>
         </div>
-      </AnimatedSection>
+      </section>
 
-      {/* Final CTA Section */}
-      <section className="bg-gray-900 text-white">
-        <div className="container py-20 text-center">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.5 }}
-            transition={{ duration: 0.6 }}
-            className="text-3xl md:text-4xl font-bold mb-4">
-            {content.aboutCtaHeading ?? 'Have a Project in Mind?'}
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.5 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-lg text-gray-300 max-w-2xl mx-auto mb-8">
-            {content.aboutCtaSubheading ?? "Let's turn your idea into an unforgettable digital experience. We're excited to hear what you're dreaming up."}
-          </motion.p>
+      {/* 2. Our Story & Core Principles */}
+      <section id="our-story" className="py-16 sm:py-24 bg-background border-t border-border/60">
+        <div className="container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.7, ease: smoothEase }}
+              className="lg:col-span-5 lg:sticky lg:top-28"
+            >
+              <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-2">
+                Our Story &amp; Why
+              </p>
+              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground leading-[1.08] mb-4">
+                {content.aboutStoryHeading ?? 'Technology should empower your business, not hold it back.'}
+              </h2>
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                {content.aboutStorySubheading ??
+                  'We started IllusionTech with a simple goal: give local businesses and creators fast, modern websites that used to cost big-agency fees—delivered directly, honestly, and on time.'}
+              </p>
+            </motion.div>
+
+            <div className="lg:col-span-7 space-y-4">
+              {coreBeliefs.map((belief, idx) => (
+                <motion.div
+                  key={belief.title}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.65, delay: idx * 0.08, ease: smoothEase }}
+                  className="group rounded-2xl border border-border bg-card p-5 sm:p-6 transition-colors duration-300 hover:border-accent/40"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-muted border border-border">
+                      {belief.icon}
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2.5 mb-1">
+                        <span className="text-[11px] font-mono text-muted-foreground">0{idx + 1}</span>
+                        <h3 className="text-base sm:text-lg font-bold text-card-foreground">{belief.title}</h3>
+                      </div>
+                      <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                        {belief.description}
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Studio Bento: Websites vs. Web Apps + Pricing Philosophy */}
+      <section className="py-16 sm:py-24 bg-zinc-50 dark:bg-zinc-950/60 border-y border-border/60">
+        <div className="container">
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: false, amount: 0.5 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.7, ease: smoothEase }}
+            className="max-w-2xl mb-10"
           >
-            <Button asChild size="large" variant="secondary">
-              <Link href="/contact">
-                Get in Touch <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
+            <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-2">
+              How We Work
+            </p>
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-foreground">
+              {content.aboutWebAppHeading ?? 'More than a pretty page—systems built to convert.'}
+            </h2>
           </motion.div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            {/* Feature Bento Card with Studio Visual */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.7, ease: smoothEase }}
+              className="lg:col-span-7 rounded-3xl border border-border bg-card overflow-hidden flex flex-col justify-between"
+            >
+              <div className="p-6 sm:p-8">
+                <div className="inline-flex items-center gap-2 text-xs font-mono text-accent mb-3">
+                  <Code2 className="w-4 h-4" />
+                  <span>{content.aboutTechActionHeading ?? 'Modern Web Engineering'}</span>
+                </div>
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-3">
+                  {content.aboutWebAppParagraph1 ??
+                    'A static brochure isn’t enough anymore. Your site should actively capture WhatsApp inquiries, showcase your work cleanly on every phone, and scale into bookings or e-commerce whenever you’re ready.'}
+                </p>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  {content.aboutTechActionParagraph ??
+                    'This very website runs on the same fast architecture we build for clients—giving you instant page transitions, clean SEO foundations, and room to grow.'}
+                </p>
+              </div>
+              <div className="relative h-48 sm:h-56 w-full border-t border-border/60">
+                <Image
+                  src="/images/studio-showcase.jpg"
+                  alt="IllusionTech custom web dashboard showcase"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 60vw"
+                  className="object-cover"
+                />
+              </div>
+            </motion.div>
+
+            {/* Right Stack: Lean Pricing + What's Next */}
+            <div className="lg:col-span-5 flex flex-col gap-5">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.7, delay: 0.1, ease: smoothEase }}
+                className="flex-1 rounded-3xl bg-[#09090d] text-white p-6 sm:p-8 border border-white/10 flex flex-col justify-between"
+              >
+                <div>
+                  <p className="text-xs font-mono uppercase tracking-widest text-rose-400 mb-2">
+                    Pricing Philosophy
+                  </p>
+                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-3">
+                    {content.aboutPremiumHeading ?? 'High craft, honest TTD rates.'}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                    {content.aboutPricingSubheading ??
+                      'We keep our studio lean—no unnecessary office overhead or middlemen. Those savings go straight into lower TTD rates for growing brands, with a simple 50/50 split to get started.'}
+                  </p>
+                </div>
+                <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono text-zinc-400">
+                  <span>Starting at $1,200 TTD</span>
+                  <Link href="/services" className="text-white hover:text-rose-300 inline-flex items-center gap-1">
+                    View Packages <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.7, delay: 0.16, ease: smoothEase }}
+                className="rounded-3xl border border-border bg-card p-6 sm:p-7"
+              >
+                <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-2">
+                  Where We’re Headed
+                </p>
+                <div className="space-y-4 mt-3">
+                  {futureGoals.map((goal) => (
+                    <div key={goal.title} className="flex items-start gap-3">
+                      <div className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-muted border border-border">
+                        {goal.icon}
+                      </div>
+                      <div>
+                        <h4 className="text-sm font-bold text-card-foreground">{goal.title}</h4>
+                        <p className="text-xs text-muted-foreground leading-relaxed mt-0.5">
+                          {goal.description}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Full-Bleed Architectural Finale CTA */}
+      <section className="relative min-h-[380px] sm:min-h-[440px] flex items-end bg-[#07080c] text-white overflow-hidden">
+        <Image
+          src="/images/launch-finale.jpg"
+          alt="Obsidian and glass monoliths at twilight"
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07080c] via-[#07080c]/60 to-transparent"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#07080c]/90 via-[#07080c]/35 to-transparent"
+          aria-hidden="true"
+        />
+
+        <div className="container relative z-10 py-14 sm:py-20">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.7, ease: smoothEase }}
+              className="max-w-2xl"
+            >
+              <p className="text-xs font-semibold uppercase tracking-widest text-rose-300/90 mb-2">
+                Ready When You Are
+              </p>
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.08]">
+                {content.aboutCtaHeading ?? 'Have a Project in Mind?'}
+              </h2>
+              <p className="mt-3 text-sm sm:text-lg text-zinc-300 max-w-xl leading-relaxed">
+                {content.aboutCtaSubheading ??
+                  'Tell us what you want to build and get a clear, honest TTD quote within 24 hours.'}
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.7, delay: 0.12, ease: smoothEase }}
+              className="flex flex-wrap items-center gap-3"
+            >
+              <Button
+                asChild
+                size="default"
+                className="rounded-full px-6 h-11 sm:h-12 sm:px-8 text-sm sm:text-base bg-white text-zinc-950 hover:bg-zinc-100 font-semibold shadow-xl"
+              >
+                <Link href="/contact">
+                  Get in Touch
+                  <ArrowRight className="ml-2 h-4 w-4 animate-arrow-nudge" />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                size="default"
+                variant="outline-light"
+                className="rounded-full px-6 h-11 sm:h-12 sm:px-7 text-sm sm:text-base bg-black/55 md:bg-black/30 md:backdrop-blur-sm"
+              >
+                <Link href="/services">Explore Packages</Link>
+              </Button>
+            </motion.div>
+          </div>
         </div>
       </section>
     </>
