@@ -101,19 +101,75 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
         <div
           ref={revealRef}
           onPointerMove={handlePointerMove}
-          className="group/reveal relative mt-8 sm:mt-10 max-w-5xl mx-auto h-[200px] sm:h-[250px] lg:h-[280px] rounded-3xl overflow-hidden border border-white/15 bg-zinc-950 shadow-2xl select-none cursor-crosshair"
+          className="group/reveal relative mt-8 sm:mt-10 max-w-5xl mx-auto h-[220px] sm:h-[255px] lg:h-[280px] rounded-3xl overflow-hidden border border-white/20 bg-[#0a0d16]/65 backdrop-blur-xl shadow-[0_24px_80px_rgba(0,0,0,0.55)] select-none cursor-crosshair"
           style={{ ['--rx' as string]: '50%', ['--ry' as string]: '50%' }}
         >
-          {/* Layer 1: Surface Art */}
-          <Image
-            src="/images/hero-stage-v3.jpg"
-            alt="IllusionTech surface craft"
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 1024px"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+          {/* Layer 1: Live Translucent Studio UI Showcase */}
+          <div className="relative h-full p-4 sm:p-5 pb-12 flex flex-col justify-between bg-gradient-to-br from-white/[0.06] via-transparent to-violet-500/[0.06]">
+            {/* Browser Chrome */}
+            <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-3">
+              <div className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-300/80" />
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+              </div>
+              <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-[11px] font-mono text-zinc-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span>illusiontech.dev · Live Production Build</span>
+              </div>
+              <span className="hidden sm:inline-flex items-center rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-0.5 text-[10px] font-mono text-emerald-300">
+                CWV 99/100
+              </span>
+            </div>
+
+            {/* Bento UI Preview Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-auto pt-3">
+              {/* Primary Client Showcase Card */}
+              <div className="sm:col-span-2 rounded-2xl border border-white/15 bg-white/[0.05] p-3.5 sm:p-4 flex flex-col justify-between relative overflow-hidden">
+                <div
+                  className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br from-rose-500/25 via-violet-500/20 to-transparent"
+                  aria-hidden="true"
+                />
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-rose-300">
+                    Bespoke Web Experience
+                  </span>
+                  <span className="text-[10px] font-mono text-zinc-400">0.4s FCP</span>
+                </div>
+                <div className="mt-2">
+                  <p className="text-sm sm:text-base font-bold text-white tracking-tight">
+                    Crafted interfaces that turn visitors into WhatsApp &amp; web leads.
+                  </p>
+                  <div className="mt-3 flex items-center gap-2">
+                    <span className="inline-flex items-center rounded-full bg-gradient-to-r from-rose-500 to-violet-500 px-3 py-1 text-[10px] font-semibold text-white shadow-sm">
+                      Launch in 5–14 Days
+                    </span>
+                    <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[10px] font-mono text-zinc-300">
+                      TTD Transparent Pricing
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Telemetry Stack */}
+              <div className="hidden sm:flex flex-col gap-3">
+                <div className="flex-1 rounded-2xl border border-white/15 bg-white/[0.04] p-3 flex flex-col justify-between">
+                  <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400">
+                    <span>STACK</span>
+                    <span className="text-violet-300">v16</span>
+                  </div>
+                  <p className="text-xs font-semibold text-white">Next.js + Edge SSR</p>
+                </div>
+                <div className="flex-1 rounded-2xl border border-white/15 bg-white/[0.04] p-3 flex flex-col justify-between">
+                  <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400">
+                    <span>CONVERSION</span>
+                    <span className="text-emerald-400">Active</span>
+                  </div>
+                  <p className="text-xs font-semibold text-white">WhatsApp + AI Intake</p>
+                </div>
+              </div>
+            </div>
+          </div>
 
           {/* Layer 2: Underlying Engineered Blueprint (Revealed by Cursor Lens) */}
           <div
