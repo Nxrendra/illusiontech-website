@@ -183,6 +183,15 @@
   }
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 .grecaptcha-badge {
   /* Move to bottom-left to avoid overlapping with the chat widget */
   right: auto !important;
