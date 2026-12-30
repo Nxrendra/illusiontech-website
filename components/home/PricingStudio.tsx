@@ -116,9 +116,21 @@ export default function PricingStudio() {
   return (
     <section
       id="pricing"
-      className="py-16 md:py-24 md:min-h-screen md:flex md:flex-col md:justify-center bg-zinc-50 dark:bg-zinc-950/60 border-y border-border/60 overflow-hidden"
+      className="relative py-16 md:py-24 md:min-h-screen md:flex md:flex-col md:justify-center bg-zinc-50 dark:bg-zinc-950/60 border-y border-border/60 overflow-hidden"
     >
-      <div className="container max-w-6xl">
+      {/* Continuous Gentle Ambient Background Drift (pure transform, zero blur filter) */}
+      <motion.div
+        animate={{ x: ['-4%', '4%', '-4%'], y: ['-2%', '3%', '-2%'] }}
+        transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute -inset-24 opacity-60"
+        style={{
+          background:
+            'radial-gradient(45% 45% at 50% 45%, color-mix(in oklab, hsl(var(--accent)) 10%, transparent), transparent 72%)',
+        }}
+        aria-hidden="true"
+      />
+
+      <div className="container relative z-10 max-w-6xl">
         {/* Warm, Plain-English Header + Friendly Controls */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
@@ -214,9 +226,21 @@ export default function PricingStudio() {
                   }`}
                 >
                   {plan.popular && (
-                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-accent px-4 py-1 text-xs font-semibold text-accent-foreground shadow-sm whitespace-nowrap">
-                      Most Popular
-                    </span>
+                    <>
+                      <motion.span
+                        animate={{ y: [0, -3, 0] }}
+                        transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+                        className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-accent px-4 py-1 text-xs font-semibold text-accent-foreground shadow-sm whitespace-nowrap z-20"
+                      >
+                        Most Popular
+                      </motion.span>
+                      <div
+                        className="pointer-events-none absolute inset-0 rounded-3xl overflow-hidden"
+                        aria-hidden="true"
+                      >
+                        <div className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-accent/10 to-transparent skew-x-[-20deg] animate-cta-sheen" />
+                      </div>
+                    </>
                   )}
 
                   <div>
@@ -262,11 +286,19 @@ export default function PricingStudio() {
                     asChild
                     size="large"
                     variant={plan.popular ? 'primary' : 'outline'}
-                    className="w-full rounded-full group-hover:shadow-md transition-shadow"
+                    className="relative overflow-hidden w-full rounded-full group-hover:shadow-md transition-shadow"
                   >
                     <Link href={`/contact?package=${plan.slug}&estimate=${plan.price}`}>
-                      Get Started
-                      <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      {plan.popular && (
+                        <span
+                          className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-[-20deg] animate-cta-sheen"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="relative z-10 inline-flex items-center">
+                        Get Started
+                        <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      </span>
                     </Link>
                   </Button>
                 </motion.div>

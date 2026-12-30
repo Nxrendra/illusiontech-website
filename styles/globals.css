@@ -130,6 +130,19 @@
   animation-play-state: paused;
 }
 
+@keyframes cta-sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  45%, 100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-cta-sheen {
+  animation: cta-sheen 4.5s ease-in-out infinite;
+}
+
 @media (min-width: 768px) and (min-height: 600px) {
   html:has(.snap-section) {
     scroll-snap-type: y mandatory;
