@@ -143,6 +143,33 @@
   animation: popular-halo 3.6s ease-in-out infinite;
 }
 
+@keyframes border-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-border-spin {
+  animation: border-spin 7s linear infinite;
+}
+
+.animate-border-spin-slow {
+  animation: border-spin 11s linear infinite;
+}
+
+@keyframes arrow-nudge {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(3.5px);
+  }
+}
+
+.animate-arrow-nudge {
+  animation: arrow-nudge 1.8s ease-in-out infinite;
+}
+
 @media (min-width: 768px) and (min-height: 600px) {
   html:has(.snap-section) {
     scroll-snap-type: y mandatory;

@@ -219,81 +219,103 @@ export default function PricingStudio() {
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.4, delay: index * 0.08, ease: 'easeOut' }}
                   whileHover={{ y: -6 }}
-                  className={`group relative rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition-shadow duration-300 ${
+                  className={`group relative rounded-3xl p-[1.5px] transition-shadow duration-300 ${
                     plan.popular
-                      ? 'bg-card border-2 border-accent shadow-xl hover:shadow-2xl hover:shadow-accent/15 md:-translate-y-1.5'
-                      : 'bg-card border border-border shadow-sm hover:shadow-lg hover:border-accent/40'
+                      ? 'shadow-xl hover:shadow-2xl hover:shadow-accent/20 md:-translate-y-1.5'
+                      : 'shadow-sm hover:shadow-lg'
                   }`}
                 >
-                  {plan.popular && (
-                    <>
-                      <motion.span
-                        animate={{ y: [0, -3, 0] }}
-                        transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                        className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-3.5 py-0.5 text-[11px] font-semibold text-accent-foreground shadow-sm whitespace-nowrap z-20 inline-flex items-center gap-1.5"
-                      >
-                        <span className="h-1.5 w-1.5 rounded-full bg-white animate-ping" aria-hidden="true" />
-                        Most Popular
-                      </motion.span>
-                      <div
-                        className="pointer-events-none absolute -inset-[3px] rounded-[26px] border border-accent/50 animate-popular-halo"
-                        aria-hidden="true"
-                      />
-                    </>
-                  )}
-
-                  <div>
-                    <h3 className="text-lg font-bold text-card-foreground">{plan.name}</h3>
-                    <p className="mt-1 text-xs sm:text-sm text-muted-foreground min-h-[36px]">
-                      {plan.subtitle}
-                    </p>
-
-                    <div className="mt-4 mb-4">
-                      <div className="flex items-baseline gap-1.5">
-                        <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-card-foreground">
-                          <AnimatedPrice value={displayedPrice} />
-                        </span>
-                        <span className="text-xs sm:text-sm font-medium text-muted-foreground">
-                          TTD{mode === 'care' ? ' / mo' : ''}
-                        </span>
-                      </div>
-                      {mode === 'websites' && (
-                        <p className="mt-1 text-[11px] text-muted-foreground">
-                          {showDeposit
-                            ? `50% deposit today (Full price: $${plan.price.toLocaleString()} TTD)`
-                            : `Or $${Math.round(plan.price * 0.5).toLocaleString()} TTD to start`}
-                        </p>
-                      )}
-                    </div>
-
-                    <ul className="space-y-2 border-t border-border pt-4 mb-5">
-                      {plan.features.map((feature) => (
-                        <li
-                          key={feature}
-                          className="flex items-start gap-2.5 text-xs sm:text-sm text-card-foreground/90"
-                        >
-                          <span className="mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 transition-transform duration-200 group-hover:scale-110">
-                            <Check className="h-3 w-3" />
-                          </span>
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
+                  {/* Animated Orbiting Border Beam */}
+                  <div
+                    className="pointer-events-none absolute inset-0 rounded-3xl overflow-hidden"
+                    aria-hidden="true"
+                  >
+                    <div
+                      className={`absolute -inset-[100%] ${
+                        plan.popular ? 'animate-border-spin opacity-95' : 'animate-border-spin-slow opacity-45 group-hover:opacity-80 transition-opacity'
+                      }`}
+                      style={{
+                        background: plan.popular
+                          ? 'conic-gradient(from 0deg, transparent 55%, hsl(var(--accent)) 75%, #8b5cf6 88%, #f43f5e 96%, transparent 100%)'
+                          : 'conic-gradient(from 0deg, transparent 65%, hsl(var(--accent) / 0.7) 85%, transparent 100%)',
+                      }}
+                    />
                   </div>
 
-                  <Button
-                    asChild
-                    size="default"
-                    variant={plan.popular ? 'primary' : 'outline'}
-                    className="w-full rounded-full group-hover:shadow-md transition-shadow"
-                  >
-                    <Link href={`/contact?package=${plan.slug}&estimate=${plan.price}`}>
-                      <span className="inline-flex items-center">
-                        Get Started
-                        <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                      </span>
-                    </Link>
-                  </Button>
+                  {plan.popular && (
+                    <motion.span
+                      animate={{ y: [0, -3, 0] }}
+                      transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+                      className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-3.5 py-0.5 text-[11px] font-semibold text-accent-foreground shadow-sm whitespace-nowrap z-20 inline-flex items-center gap-1.5"
+                    >
+                      <span className="h-1.5 w-1.5 rounded-full bg-white animate-ping" aria-hidden="true" />
+                      Most Popular
+                    </motion.span>
+                  )}
+
+                  {/* Inner Card Surface */}
+                  <div className="relative z-10 h-full rounded-[22.5px] bg-card p-5 sm:p-6 flex flex-col justify-between border border-border/40">
+                    <div>
+                      <h3 className="text-lg font-bold text-card-foreground">{plan.name}</h3>
+                      <p className="mt-1 text-xs sm:text-sm text-muted-foreground min-h-[36px]">
+                        {plan.subtitle}
+                      </p>
+
+                      <div className="mt-4 mb-4">
+                        <div className="flex items-baseline gap-1.5">
+                          <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-card-foreground">
+                            <AnimatedPrice value={displayedPrice} />
+                          </span>
+                          <span className="text-xs sm:text-sm font-medium text-muted-foreground">
+                            TTD{mode === 'care' ? ' / mo' : ''}
+                          </span>
+                        </div>
+                        {mode === 'websites' && (
+                          <p className="mt-1 text-[11px] text-muted-foreground">
+                            {showDeposit
+                              ? `50% deposit today (Full price: $${plan.price.toLocaleString()} TTD)`
+                              : `Or $${Math.round(plan.price * 0.5).toLocaleString()} TTD to start`}
+                          </p>
+                        )}
+                      </div>
+
+                      <ul className="space-y-2 border-t border-border pt-4 mb-5">
+                        {plan.features.map((feature) => (
+                          <li
+                            key={feature}
+                            className="flex items-start gap-2.5 text-xs sm:text-sm text-card-foreground/90"
+                          >
+                            <span className="mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 transition-transform duration-200 group-hover:scale-110">
+                              <Check className="h-3 w-3" />
+                            </span>
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="relative">
+                      {plan.popular && (
+                        <span
+                          className="pointer-events-none absolute -inset-0.5 rounded-full bg-accent/30 blur-sm animate-popular-halo"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <Button
+                        asChild
+                        size="default"
+                        variant={plan.popular ? 'primary' : 'outline'}
+                        className="relative w-full rounded-full group-hover:shadow-md transition-shadow"
+                      >
+                        <Link href={`/contact?package=${plan.slug}&estimate=${plan.price}`}>
+                          <span className="inline-flex items-center">
+                            Get Started
+                            <ArrowRight className="ml-2 h-4 w-4 animate-arrow-nudge" />
+                          </span>
+                        </Link>
+                      </Button>
+                    </div>
+                  </div>
                 </motion.div>
               );
             })}
