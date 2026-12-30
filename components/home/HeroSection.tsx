@@ -38,9 +38,9 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center opacity-60"
+          className="object-cover object-center opacity-85"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#09090d]/40 via-[#09090d]/50 to-[#09090d]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#09090d]/25 via-[#09090d]/35 to-[#09090d]" />
       </div>
 
       {/* Centered Radial Brand Glow */}
@@ -113,7 +113,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
             sizes="(max-width: 1024px) 100vw, 1024px"
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
 
           {/* Layer 2: Underlying Engineered Blueprint (Revealed by Cursor Lens) */}
           <div
