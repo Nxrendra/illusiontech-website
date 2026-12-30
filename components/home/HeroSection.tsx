@@ -81,7 +81,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-3 sm:mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] md:bg-white/[0.06] md:backdrop-blur-md px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-medium text-zinc-200 whitespace-nowrap"
+            className="mb-3 sm:mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] md:backdrop-blur-sm px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-medium text-zinc-200 whitespace-nowrap"
           >
             <span className="relative h-3.5 w-3.5 sm:h-4 sm:w-4 rounded-sm overflow-hidden flex-shrink-0 bg-[#0d0f13]">
               <Image src="/images/itd-logo.jpg" alt="" fill sizes="16px" className="object-cover" />
@@ -133,7 +133,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
               asChild
               size="default"
               variant="outline-light"
-              className="rounded-full px-5 sm:px-7 h-10 sm:h-12 text-xs sm:text-sm bg-white/[0.08] md:bg-white/[0.06] md:backdrop-blur-md border-white/20 hover:bg-white/10"
+              className="rounded-full px-5 sm:px-7 h-10 sm:h-12 text-xs sm:text-sm bg-white/[0.08] md:backdrop-blur-sm border-white/20 hover:bg-white/10"
             >
               <Link href="#pricing">Explore Packages</Link>
             </Button>
@@ -169,7 +169,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
       </div>
 
       {/* Pinned Marquee at the Bottom of the Hero */}
-      <div className="relative z-10 w-full mt-auto border-t border-white/10 bg-[#09090d]/85 md:bg-black/35 md:backdrop-blur-md">
+      <div className="relative z-10 w-full mt-auto border-t border-white/10 bg-[#09090d]/85 md:bg-black/45 md:backdrop-blur-sm">
         <StudioMarquee />
       </div>
     </section>

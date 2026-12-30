@@ -223,20 +223,20 @@ export default function PricingStudio() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.4, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                  className={`group relative w-[82vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none rounded-3xl p-[1.5px] transition-shadow duration-300 ${
+                  className={`group relative w-[82vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none rounded-3xl p-[1.5px] [contain:layout_paint] md:transition-all md:duration-300 md:ease-[cubic-bezier(0.22,1,0.36,1)] md:hover:-translate-y-2 ${
                     plan.popular
-                      ? 'bg-gradient-to-br from-rose-500/60 via-violet-500/60 to-sky-500/60 md:bg-none shadow-lg md:shadow-xl md:hover:shadow-2xl md:hover:shadow-accent/20 md:-translate-y-1.5'
-                      : 'bg-border/70 md:bg-transparent shadow-sm md:hover:shadow-lg'
+                      ? 'bg-gradient-to-br from-rose-500/60 via-violet-500/60 to-sky-500/60 md:bg-none shadow-lg md:shadow-xl md:hover:shadow-2xl md:hover:shadow-accent/25 md:-translate-y-1.5'
+                      : 'bg-border/70 md:bg-transparent shadow-sm md:hover:shadow-xl md:hover:shadow-black/15'
                   }`}
                 >
-                  {/* Animated Orbiting Border Beam (Desktop only for 60fps mobile scroll) */}
+                  {/* Animated Orbiting Border Beam (Desktop only, GPU-isolated) */}
                   <div
                     className="hidden md:block pointer-events-none absolute inset-0 rounded-3xl overflow-hidden"
                     aria-hidden="true"
                   >
                     <div
-                      className={`absolute -inset-[100%] ${
-                        plan.popular ? 'animate-border-spin opacity-95' : 'animate-border-spin-slow opacity-45 group-hover:opacity-80 transition-opacity'
+                      className={`absolute -inset-[100%] will-change-transform ${
+                        plan.popular ? 'animate-border-spin opacity-95' : 'animate-border-spin-slow opacity-45 group-hover:opacity-100 transition-opacity duration-300'
                       }`}
                       style={{
                         background: plan.popular
@@ -258,8 +258,17 @@ export default function PricingStudio() {
                   )}
 
                   {/* Inner Card Surface */}
-                  <div className="relative z-10 h-full rounded-[22.5px] bg-card p-3.5 sm:p-6 flex flex-col justify-between border border-border/40">
-                    <div>
+                  <div className="relative z-10 h-full rounded-[22.5px] bg-card p-3.5 sm:p-6 flex flex-col justify-between border border-border/40 md:group-hover:border-accent/40 transition-colors duration-300 overflow-hidden">
+                    {/* Desktop Hover Spotlight */}
+                    <div
+                      className="hidden md:block pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                      style={{
+                        background:
+                          'radial-gradient(80% 55% at 50% 0%, color-mix(in oklab, hsl(var(--accent)) 10%, transparent), transparent 70%)',
+                      }}
+                      aria-hidden="true"
+                    />
+                    <div className="relative">
                       <h3 className="text-base sm:text-lg font-bold text-card-foreground">{plan.name}</h3>
                       <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-muted-foreground sm:min-h-[36px]">
                         {plan.subtitle}
@@ -309,7 +318,7 @@ export default function PricingStudio() {
                         asChild
                         size="default"
                         variant={plan.popular ? 'primary' : 'outline'}
-                        className="relative w-full rounded-full group-hover:shadow-md transition-shadow"
+                        className="relative w-full rounded-full md:group-hover:shadow-md md:group-hover:scale-[1.01] transition-all duration-200"
                       >
                         <Link href={`/contact?package=${plan.slug}&estimate=${plan.price}`}>
                           <span className="inline-flex items-center">

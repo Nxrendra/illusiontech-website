@@ -172,8 +172,8 @@ export default function EditorialChapters() {
                   alt={chapter.alt}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className={`object-cover transition-transform duration-700 ease-out ${
-                    isActive ? 'scale-100' : 'scale-110 brightness-75'
+                  className={`object-cover transition-transform duration-700 ease-out will-change-transform ${
+                    isActive ? 'scale-100' : 'scale-105'
                   }`}
                 />
                 <div
@@ -187,7 +187,7 @@ export default function EditorialChapters() {
                 {/* Top Index Badge */}
                 <div className="relative z-10 h-full p-5 sm:p-7 flex flex-col justify-between text-white">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20">
+                    <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-black/45 border border-white/20">
                       {chapter.num} / {chapter.tag}
                     </span>
                     {isActive && (
@@ -214,7 +214,7 @@ export default function EditorialChapters() {
                         {chapter.highlights.map((item) => (
                           <span
                             key={item}
-                            className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-white/95 backdrop-blur-sm"
+                            className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-black/40 border border-white/20 text-white/95"
                           >
                             {item}
                           </span>
