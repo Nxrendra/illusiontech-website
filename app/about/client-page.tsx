@@ -96,6 +96,7 @@ const BELIEF_STYLES = [
 export default function AboutClientPage({ content }: AboutClientPageProps) {
   const [activeStep, setActiveStep] = useState(0);
   const [compareMode, setCompareMode] = useState<'studio' | 'agency'>('studio');
+  const [mobileSnap3Tab, setMobileSnap3Tab] = useState<'tech' | 'pricing'>('pricing');
 
   const coreBeliefs = content.coreBeliefs?.length ? content.coreBeliefs : defaultCoreBeliefs;
   const futureGoals = content.futureGoals?.length ? content.futureGoals : defaultFutureGoals;
@@ -233,7 +234,7 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
               <h2 className="text-xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground mb-1.5 sm:mb-2.5">
                 {content.aboutStoryHeading ?? 'Why we started'}
               </h2>
-              <p className="text-xs sm:text-base text-muted-foreground leading-relaxed">
+              <p className="text-xs sm:text-base text-muted-foreground leading-relaxed line-clamp-3 sm:line-clamp-none">
                 {content.aboutStorySubheading ??
                   'Too many local businesses are stuck choosing between generic templates that feel sluggish or overpriced agency retainers. We started IllusionTech to offer a clear middle ground: custom-coded websites that look sharp, load fast, and stay affordable.'}
               </p>
@@ -354,7 +355,139 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
           <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background/90" />
         </div>
         <div className="container relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-16">
+          {/* Mobile-Native Tabbed View for Snap 3 (Zero Double-Swipe, Zero Wall of Text) */}
+          <div className="md:hidden">
+            <div className="inline-flex rounded-full bg-muted p-1 mb-4 w-full border border-border/60">
+              {[
+                { id: 'pricing' as const, label: 'Pricing & Value' },
+                { id: 'tech' as const, label: 'Technology' },
+              ].map((tab) => {
+                const active = mobileSnap3Tab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setMobileSnap3Tab(tab.id)}
+                    className={cn(
+                      'relative flex-1 rounded-full px-3 py-1.5 text-xs font-medium transition-colors',
+                      active ? 'text-primary-foreground' : 'text-muted-foreground'
+                    )}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="aboutMobileSnap3Pill"
+                        transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                        className="absolute inset-0 rounded-full bg-primary shadow-sm"
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {mobileSnap3Tab === 'tech' ? (
+              <div className="rounded-2xl border border-border bg-card/90 p-4 space-y-3">
+                <div>
+                  <p className="text-[11px] font-mono uppercase tracking-widest text-accent font-semibold mb-1">
+                    Technology
+                  </p>
+                  <h2 className="text-lg font-bold tracking-tight text-foreground mb-1.5">
+                    {content.aboutWebAppHeading ?? 'Websites built to work harder'}
+                  </h2>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    {content.aboutWebAppParagraph1 ??
+                      'Your site shouldn’t just sit online like a static flyer. From WhatsApp flows to online stores and booking dashboards, we build tools that support your business.'}
+                  </p>
+                </div>
+                <div className="pt-2.5 border-t border-border/70">
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground mb-1.5">
+                    Expanding next
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {futureGoals.map((goal) => (
+                      <span
+                        key={goal.title}
+                        className="rounded-full border border-border bg-muted/60 px-2.5 py-0.5 text-[11px] font-medium text-foreground"
+                      >
+                        {goal.title}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-widest text-accent font-semibold mb-1">
+                  Pricing Philosophy
+                </p>
+                <h2 className="text-lg font-bold tracking-tight text-foreground mb-1.5">
+                  {content.aboutPremiumHeading ?? 'Lean studio, fair TTD rates'}
+                </h2>
+                <p className="text-xs text-muted-foreground leading-relaxed mb-3">
+                  {content.aboutPricingSubheading ??
+                    'Low studio overhead means transparent rates starting at $1,200 TTD.'}
+                </p>
+
+                <div
+                  className={cn(
+                    'rounded-2xl border p-3 transition-colors duration-300',
+                    compareMode === 'studio'
+                      ? 'border-violet-500/35 bg-gradient-to-br from-violet-500/[0.06] via-card to-emerald-500/[0.05]'
+                      : 'border-border bg-card'
+                  )}
+                >
+                  <div className="inline-flex rounded-full bg-muted p-1 mb-2.5 w-full">
+                    {[
+                      { id: 'studio' as const, label: 'IllusionTech Studio' },
+                      { id: 'agency' as const, label: 'Typical Agency' },
+                    ].map((tab) => {
+                      const active = compareMode === tab.id;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          onClick={() => setCompareMode(tab.id)}
+                          className={cn(
+                            'relative flex-1 rounded-full px-3 py-1 text-[11px] font-medium transition-colors',
+                            active ? 'text-primary-foreground' : 'text-muted-foreground'
+                          )}
+                        >
+                          {active && (
+                            <motion.span
+                              layoutId="aboutComparePillMobile"
+                              transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                              className="absolute inset-0 rounded-full bg-primary shadow-sm"
+                            />
+                          )}
+                          <span className="relative z-10">{tab.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="space-y-2 divide-y divide-border/60">
+                    {COMPARISON[compareMode].map((row) => (
+                      <div key={row.label} className="pt-2 first:pt-0 flex items-start gap-2 text-xs">
+                        <Check
+                          className={cn(
+                            'w-3.5 h-3.5 mt-0.5 flex-shrink-0',
+                            compareMode === 'studio' ? 'text-emerald-500' : 'text-muted-foreground/50'
+                          )}
+                        />
+                        <div>
+                          <span className="font-semibold text-foreground">{row.label}: </span>
+                          <span className="text-muted-foreground">{row.value}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Desktop 2-Column Editorial View */}
+          <div className="hidden md:grid md:grid-cols-2 gap-16">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
