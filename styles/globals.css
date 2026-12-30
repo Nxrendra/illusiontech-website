@@ -126,8 +126,10 @@
   animation: studio-marquee 28s linear infinite;
 }
 
-.animate-studio-marquee:hover {
-  animation-play-state: paused;
+@media (hover: hover) {
+  .animate-studio-marquee:hover {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes popular-halo {

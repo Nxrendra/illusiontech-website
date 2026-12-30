@@ -34,7 +34,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
       ref={sectionRef}
       onPointerMove={handlePointerMove}
       style={{ ['--rx' as string]: '65%', ['--ry' as string]: '42%' }}
-      className="group/hero relative pt-20 sm:pt-28 min-h-[100lvh] flex flex-col justify-between overflow-hidden bg-[#09090d] text-white"
+      className="group/hero relative pt-16 sm:pt-28 min-h-[100svh] md:min-h-screen flex flex-col justify-between overflow-hidden bg-[#09090d] text-white"
     >
       {/* Bespoke Fluted Architectural Glass Backdrop */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -74,14 +74,14 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
       />
 
       {/* Main Editorial Content */}
-      <div className="container relative z-10 my-auto py-5 sm:py-12">
+      <div className="container relative z-10 my-auto py-3 sm:py-12">
         <div className="max-w-3xl">
           {/* Studio Status Pill */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-4 sm:mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] md:bg-white/[0.06] md:backdrop-blur-md px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-mono text-zinc-200 whitespace-nowrap"
+            className="mb-3 sm:mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] md:bg-white/[0.06] md:backdrop-blur-md px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-medium text-zinc-200 whitespace-nowrap"
           >
             <span className="relative h-3.5 w-3.5 sm:h-4 sm:w-4 rounded-sm overflow-hidden flex-shrink-0 bg-[#0d0f13]">
               <Image src="/images/itd-logo.jpg" alt="" fill sizes="16px" className="object-cover" />
@@ -95,7 +95,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="text-[2rem] sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-extrabold tracking-tight text-white leading-[1.06] sm:leading-[1.03]"
+            className="text-[1.85rem] sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-extrabold tracking-tight text-white leading-[1.06] sm:leading-[1.03]"
           >
             {leadHeading ? `${leadHeading} ` : ''}
             <span className="bg-gradient-to-r from-rose-400 via-violet-400 to-sky-400 bg-clip-text text-transparent">
@@ -107,7 +107,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-3.5 sm:mt-5 max-w-xl text-sm sm:text-lg text-zinc-300 leading-relaxed"
+            className="mt-3 sm:mt-5 max-w-xl text-sm sm:text-lg text-zinc-300 leading-relaxed"
           >
             {content.homeHeroSubheading ??
               'Surface beauty powered by precision engineering underneath. Custom Next.js websites & web apps at transparent TTD pricing.'}
@@ -117,7 +117,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3.5"
+            className="mt-5 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3.5"
           >
             <Button
               asChild
@@ -139,29 +139,29 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
             </Button>
           </motion.div>
 
-          {/* Hairline Studio Proof Strip (No Cluttered Boxes) */}
+          {/* Hairline Studio Proof Strip (Warm, Plain-English Metrics) */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-8 sm:mt-16 pt-4 sm:pt-6 border-t border-white/10 grid grid-cols-3 gap-3 sm:gap-8 max-w-2xl"
+            className="mt-6 sm:mt-16 pt-3.5 sm:pt-6 border-t border-white/10 grid grid-cols-3 gap-3 sm:gap-8 max-w-2xl"
           >
             <div>
-              <p className="text-base sm:text-2xl font-bold tracking-tight text-white">0.4s</p>
-              <p className="mt-0.5 text-[10px] sm:text-xs font-mono text-zinc-400">
-                First Contentful Paint
+              <p className="text-sm sm:text-2xl font-bold tracking-tight text-white">Under 1s</p>
+              <p className="mt-0.5 text-[10px] sm:text-xs text-zinc-400">
+                Instant Page Loads
               </p>
             </div>
             <div className="border-l border-white/10 pl-3 sm:pl-8">
-              <p className="text-base sm:text-2xl font-bold tracking-tight text-white">$1,200 TTD</p>
-              <p className="mt-0.5 text-[10px] sm:text-xs font-mono text-zinc-400">
-                Transparent Starting Rate
+              <p className="text-sm sm:text-2xl font-bold tracking-tight text-white">$1,200 TTD</p>
+              <p className="mt-0.5 text-[10px] sm:text-xs text-zinc-400">
+                Starting Website Rate
               </p>
             </div>
             <div className="border-l border-white/10 pl-3 sm:pl-8">
-              <p className="text-base sm:text-2xl font-bold tracking-tight text-white">5–14 Days</p>
-              <p className="mt-0.5 text-[10px] sm:text-xs font-mono text-zinc-400">
-                Design to Live Launch
+              <p className="text-sm sm:text-2xl font-bold tracking-tight text-white">5–14 Days</p>
+              <p className="mt-0.5 text-[10px] sm:text-xs text-zinc-400">
+                Idea to Live Site
               </p>
             </div>
           </motion.div>
