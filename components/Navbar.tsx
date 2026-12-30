@@ -167,7 +167,7 @@ const EnhancedNavbar = () => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 w-full z-50 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+        className={`fixed top-0 left-0 w-full z-50 transition-[transform,opacity,padding] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
           hideMobileNav ? '-translate-y-[120%] opacity-0 md:translate-y-0 md:opacity-100 pointer-events-none md:pointer-events-auto' : 'translate-y-0 opacity-100'
         } ${
           useFloatingGlass
@@ -182,10 +182,10 @@ const EnhancedNavbar = () => {
         }`}
       >
         <div
-          className={`mx-auto flex items-center justify-between transition-[background-color,border-color,box-shadow,border-radius,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+          className={`mx-auto flex items-center justify-between transition-[max-width,height,padding,border-radius,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             useFloatingGlass
-              ? 'max-w-5xl h-12 sm:h-14 px-4 sm:px-6 rounded-full border border-border/70 bg-background/95 md:bg-background/90 md:backdrop-blur-sm shadow-lg shadow-black/5'
-              : 'container h-16 md:h-20 border border-transparent'
+              ? 'max-w-[1024px] h-12 sm:h-14 px-4 sm:px-6 rounded-full border border-border/70 bg-background/95 md:bg-background/90 md:backdrop-blur-sm shadow-lg shadow-black/5'
+              : 'max-w-[1280px] h-16 md:h-20 px-4 sm:px-8 rounded-none border border-transparent'
           }`}
         >
           <Link

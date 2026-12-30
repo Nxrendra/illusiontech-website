@@ -49,10 +49,10 @@ export default function EditorialChapters() {
     <section className="py-14 md:py-20 min-h-[100lvh] flex flex-col justify-center bg-background">
       <div className="container">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.08 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4 mb-6 md:mb-10 will-change-transform"
         >
           <div className="max-w-xl">
@@ -140,10 +140,10 @@ export default function EditorialChapters() {
 
         {/* Desktop Expanding Visual Accordion Strips */}
         <motion.div
-          initial={{ opacity: 0, y: 18, scale: 0.99 }}
+          initial={{ opacity: 0, y: 24, scale: 0.985 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.08 }}
-          transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.75, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
           className="hidden md:flex flex-row gap-3.5 h-[450px] lg:h-[480px] [contain:layout_paint] will-change-transform"
         >
           {CHAPTERS.map((chapter) => {

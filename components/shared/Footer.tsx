@@ -140,10 +140,10 @@ export default function Footer() {
       />
 
       <motion.div
-        initial={{ opacity: 0, y: 14 }}
+        initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.08 }}
-        transition={{ duration: 0.45, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.7, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
         className={cn('container relative z-10 px-5 sm:px-6 mx-auto will-change-transform', isHome ? 'pt-14 pb-6 md:pt-24 md:pb-8 my-auto' : 'py-12 pb-16 md:pb-12')}
       >
         <div className="grid grid-cols-2 gap-y-5 gap-x-5 md:gap-y-10 md:gap-x-8 lg:grid-cols-12">
@@ -338,10 +338,10 @@ export default function Footer() {
       {/* Architectural Bottom Wordmark on Homepage Full-Screen Snap */}
       {isHome && (
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.08 }}
-          transition={{ duration: 0.5, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.8, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
           className="pointer-events-none select-none w-full overflow-hidden text-center px-2 pt-2 pb-1 will-change-transform"
           aria-hidden="true"
         >

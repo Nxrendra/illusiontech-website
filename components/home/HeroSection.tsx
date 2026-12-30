@@ -80,7 +80,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.7, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
             className="mb-3 sm:mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] md:backdrop-blur-sm px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-medium text-zinc-200 whitespace-nowrap"
           >
             <span className="relative h-3.5 w-3.5 sm:h-4 sm:w-4 rounded-sm overflow-hidden flex-shrink-0 bg-[#0d0f13]">
@@ -94,7 +94,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
           <motion.h1
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.8, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
             className="text-[1.85rem] sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-extrabold tracking-tight text-white leading-[1.06] sm:leading-[1.03]"
           >
             {leadHeading ? `${leadHeading} ` : ''}
@@ -106,7 +106,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
           <motion.p
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.75, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
             className="mt-3 sm:mt-5 max-w-xl text-sm sm:text-lg text-zinc-300 leading-relaxed"
           >
             {content.homeHeroSubheading ??
@@ -116,7 +116,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.75, delay: 0.34, ease: [0.16, 1, 0.3, 1] }}
             className="mt-5 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3.5"
           >
             <Button
@@ -143,7 +143,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.75, delay: 0.44, ease: [0.16, 1, 0.3, 1] }}
             className="mt-6 sm:mt-16 pt-3.5 sm:pt-6 border-t border-white/10 grid grid-cols-3 gap-3 sm:gap-8 max-w-2xl"
           >
             <div>

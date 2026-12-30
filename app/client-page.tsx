@@ -98,10 +98,10 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
         <div className="container relative z-10 py-12 sm:py-20 md:py-24">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-8">
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.08 }}
-              transition={{ duration: 0.45, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.75, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
               className="max-w-2xl will-change-transform"
             >
               <p className="text-xs font-semibold uppercase tracking-widest text-rose-300/90 mb-2 sm:mb-3">
@@ -120,10 +120,10 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.08 }}
-              transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.75, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-wrap items-center gap-3.5 lg:pb-1 will-change-transform"
             >
               <Button
