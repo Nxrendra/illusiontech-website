@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Plus, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
@@ -31,33 +31,39 @@ const FAQS = [
 ];
 
 export default function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (window.innerWidth >= 768) {
+      setOpenIndex(0);
+    }
+  }, []);
 
   return (
     <section
       id="faq"
-      className="relative pt-20 pb-16 md:pt-32 md:pb-24 min-h-[100svh] bg-background border-t border-border/60"
+      className="relative pt-16 pb-10 md:pt-28 md:pb-20 min-h-[100dvh] flex flex-col justify-center bg-background border-t border-border/60"
     >
       <div className="container">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-16 items-start">
           {/* Left Top-Anchored Editorial Column (never shifts when FAQ items expand) */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 lg:sticky lg:top-32"
+            className="lg:col-span-5 lg:sticky lg:top-28"
           >
-            <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-2">
+            <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-1.5">
               Questions &amp; Clarity
             </p>
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground leading-[1.08] mb-3 sm:mb-4">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground leading-[1.08] mb-2.5 sm:mb-4">
               Everything you need to know{' '}
               <span className="bg-gradient-to-r from-rose-500 via-violet-500 to-sky-500 bg-clip-text text-transparent">
                 before starting.
               </span>
             </h2>
-            <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-5 sm:mb-7 max-w-md">
+            <p className="text-muted-foreground text-xs sm:text-base leading-relaxed mb-4 sm:mb-7 max-w-md">
               Still unsure which package fits? Message us directly on WhatsApp or request a free 15-minute consultation.
             </p>
             <div className="flex flex-wrap gap-2.5 sm:gap-3">
@@ -90,7 +96,7 @@ export default function FaqSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.4, delay: 0.08 + idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                  className="py-4 sm:py-6"
+                  className="py-3 sm:py-5"
                 >
                   <button
                     type="button"

@@ -77,7 +77,7 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
       </div>
 
       {/* Full-Bleed Edge-to-Edge Architectural Finale CTA */}
-      <section className="snap-section relative min-h-[100svh] flex items-end bg-[#07080c] text-white overflow-hidden">
+      <section className="snap-section relative min-h-[100dvh] flex items-end bg-[#07080c] text-white overflow-hidden pb-4 md:pb-0">
         <Image
           src="/images/launch-finale.jpg"
           alt="Obsidian and glass monoliths at twilight"

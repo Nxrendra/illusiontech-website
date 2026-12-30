@@ -34,7 +34,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
       ref={sectionRef}
       onPointerMove={handlePointerMove}
       style={{ ['--rx' as string]: '65%', ['--ry' as string]: '42%' }}
-      className="group/hero relative pt-20 sm:pt-28 min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#09090d] text-white"
+      className="group/hero relative pt-20 sm:pt-28 min-h-[100dvh] flex flex-col justify-between overflow-hidden bg-[#09090d] text-white"
     >
       {/* Bespoke Fluted Architectural Glass Backdrop */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">

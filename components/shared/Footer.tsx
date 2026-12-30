@@ -126,7 +126,7 @@ export default function Footer() {
     <footer
       className={cn(
         'relative overflow-hidden bg-[#09090d] text-zinc-400 border-t border-white/10',
-        isHome && 'snap-section min-h-[100svh] flex flex-col justify-between'
+        isHome && 'snap-section min-h-[100dvh] flex flex-col justify-between'
       )}
     >
       {/* Subtle Ambient Bottom Glow (Pure CSS gradient, zero blur filter) */}
@@ -144,28 +144,28 @@ export default function Footer() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.5, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-        className={cn('container relative z-10 px-5 sm:px-6 mx-auto', isHome ? 'pt-12 pb-16 md:pt-28 md:pb-8 my-auto' : 'py-12 pb-16 md:pb-12')}
+        className={cn('container relative z-10 px-5 sm:px-6 mx-auto', isHome ? 'pt-14 pb-6 md:pt-24 md:pb-8 my-auto' : 'py-12 pb-16 md:pb-12')}
       >
-        <div className="grid grid-cols-1 gap-y-7 gap-x-6 md:gap-y-10 md:gap-x-8 md:grid-cols-2 lg:grid-cols-12">
+        <div className="grid grid-cols-2 gap-y-5 gap-x-5 md:gap-y-10 md:gap-x-8 lg:grid-cols-12">
           {/* Branding & Socials */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="col-span-2 lg:col-span-4 space-y-3 sm:space-y-4">
             <Link
               href="/"
-              className="inline-flex items-center gap-3 mb-2 group"
+              className="inline-flex items-center gap-2.5 sm:gap-3 mb-1 group"
               onMouseEnter={(e) => setInteraction('Back to the top!', e.currentTarget)}
               onMouseLeave={() => setInteraction(null, null)}
             >
-              <span className="relative h-8 w-8 rounded-lg overflow-hidden border border-white/15 bg-[#0d0f13]">
+              <span className="relative h-7 w-7 sm:h-8 sm:w-8 rounded-lg overflow-hidden border border-white/15 bg-[#0d0f13]">
                 <Image src="/images/itd-logo.jpg" alt="IllusionTech" fill sizes="32px" className="object-cover" />
               </span>
-              <span className="text-xl font-bold tracking-tight text-white">IllusionTech</span>
+              <span className="text-lg sm:text-xl font-bold tracking-tight text-white">IllusionTech</span>
             </Link>
 
-            <p className="text-sm text-zinc-400 max-w-xs leading-relaxed">
+            <p className="text-xs sm:text-sm text-zinc-400 max-w-xs leading-relaxed">
               Modern web engineering and bespoke digital craft from Trinidad &amp; Tobago—built to convert.
             </p>
 
-            <div className="flex pt-1 space-x-4">
+            <div className="flex pt-0.5 space-x-4">
               {SocialLinks.map((social) => (
                 <a
                   key={social.name}
@@ -180,7 +180,7 @@ export default function Footer() {
               ))}
             </div>
 
-            <div className="pt-3 flex items-center gap-x-5 gap-y-2 text-zinc-400 flex-wrap">
+            <div className="pt-1 flex items-center gap-x-4 gap-y-1 text-zinc-400 flex-wrap">
               <div
                 className="flex items-center gap-1.5 cursor-pointer"
                 title="SSL Secured Connection"
@@ -213,12 +213,12 @@ export default function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div className="lg:col-span-2">
-            <h3 className="text-xs font-mono uppercase tracking-widest text-zinc-300 font-semibold">
+          <div className="col-span-1 lg:col-span-2">
+            <h3 className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-zinc-300 font-semibold">
               Navigation
             </h3>
-            <nav className="mt-4">
-              <ul className="space-y-2.5 text-sm">
+            <nav className="mt-2.5 sm:mt-4">
+              <ul className="space-y-1.5 sm:space-y-2.5 text-xs sm:text-sm">
                 {QuickLinks.map((link) => (
                   <li key={link.name}>
                     <Link
@@ -236,12 +236,12 @@ export default function Footer() {
           </div>
 
           {/* Our Services */}
-          <div className="lg:col-span-2">
-            <h3 className="text-xs font-mono uppercase tracking-widest text-zinc-300 font-semibold">
+          <div className="col-span-1 lg:col-span-2">
+            <h3 className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-zinc-300 font-semibold">
               Packages
             </h3>
-            <nav className="mt-4">
-              <ul className="space-y-2.5 text-sm">
+            <nav className="mt-2.5 sm:mt-4">
+              <ul className="space-y-1.5 sm:space-y-2.5 text-xs sm:text-sm">
                 {serviceLinks.map((link) => (
                   <li key={link.name}>
                     <Link
@@ -259,14 +259,14 @@ export default function Footer() {
           </div>
 
           {/* Newsletter */}
-          <div className="lg:col-span-4">
-            <h3 className="text-xs font-mono uppercase tracking-widest text-zinc-300 font-semibold">
+          <div className="col-span-2 lg:col-span-4">
+            <h3 className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-zinc-300 font-semibold">
               Stay Ahead of the Curve
             </h3>
-            <p className="mt-4 text-sm text-zinc-400 leading-relaxed">
+            <p className="mt-2 sm:mt-4 text-xs sm:text-sm text-zinc-400 leading-relaxed">
               Join our newsletter for web engineering insights and founding client slots.
             </p>
-            <form className="mt-4 flex items-center gap-2" onSubmit={handleSubscribe}>
+            <form className="mt-3 sm:mt-4 flex items-center gap-2" onSubmit={handleSubscribe}>
               <label htmlFor="newsletter-email" className="sr-only">
                 Email address
               </label>
@@ -306,7 +306,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <hr className="my-6 md:my-10 border-white/10" />
+        <hr className="my-5 md:my-10 border-white/10" />
 
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
           <p className="text-xs sm:text-sm text-zinc-500">

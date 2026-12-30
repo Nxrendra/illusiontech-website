@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -29,6 +29,23 @@ const EnhancedNavbar = () => {
   const scrollPosition = useScrollPosition();
   const { theme, systemTheme } = useTheme();
   const [showThemePrompt, setShowThemePrompt] = useState(false);
+  const [hideMobileNav, setHideMobileNav] = useState(false);
+  const lastScrollY = useRef(0);
+
+  // Auto-hide navbar on mobile when scrolling down so top content never bleeds behind it
+  useEffect(() => {
+    if (isOpen) {
+      setHideMobileNav(false);
+      return;
+    }
+    const prev = lastScrollY.current;
+    if (scrollPosition > 64 && scrollPosition > prev + 4) {
+      setHideMobileNav(true);
+    } else if (scrollPosition < prev - 4 || scrollPosition <= 64) {
+      setHideMobileNav(false);
+    }
+    lastScrollY.current = scrollPosition;
+  }, [scrollPosition, isOpen]);
 
   const isScrolled = scrollPosition > 10;
   const darkHeroPages = ['/', '/contact', '/about'];
@@ -149,7 +166,9 @@ const EnhancedNavbar = () => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-out ${
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ease-out ${
+          hideMobileNav ? '-translate-y-[120%] opacity-0 md:translate-y-0 md:opacity-100 pointer-events-none md:pointer-events-auto' : 'translate-y-0 opacity-100'
+        } ${
           useFloatingGlass
             ? 'px-3 pt-2 sm:px-4 sm:pt-3'
             : isOpen
