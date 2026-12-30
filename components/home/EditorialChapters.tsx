@@ -46,7 +46,7 @@ export default function EditorialChapters() {
   const [activeId, setActiveId] = useState<(typeof CHAPTERS)[number]['id']>('brand');
 
   return (
-    <section className="py-14 md:py-20 min-h-[100svh] flex flex-col justify-center bg-background">
+    <section className="py-14 md:py-20 min-h-[100lvh] flex flex-col justify-center bg-background">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 16 }}

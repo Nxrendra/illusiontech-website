@@ -42,7 +42,7 @@ export default function FaqSection() {
   return (
     <section
       id="faq"
-      className="relative pt-16 pb-10 md:pt-28 md:pb-20 min-h-[100svh] flex flex-col justify-center bg-background border-t border-border/60"
+      className="relative pt-16 pb-10 md:pt-28 md:pb-20 min-h-[100lvh] flex flex-col justify-center bg-background border-t border-border/60"
     >
       <div className="container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-16 items-start">
