@@ -75,86 +75,62 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
         <FaqSection />
       </div>
 
-      {/* Dark Obsidian Cinema Finale CTA */}
-      <section className="snap-section py-16 md:py-20 md:min-h-screen md:flex md:flex-col md:justify-center bg-background">
-        <div className="container max-w-6xl">
-          <div className="relative rounded-[32px] p-[1.5px] overflow-hidden shadow-2xl">
-            {/* Subtle Orbiting Rim Light */}
-            <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[32px]" aria-hidden="true">
-              <div
-                className="absolute -inset-[100%] animate-border-spin-slow opacity-70"
-                style={{
-                  background:
-                    'conic-gradient(from 0deg, transparent 60%, rgba(139,92,246,0.7) 80%, rgba(244,63,94,0.6) 92%, transparent 100%)',
-                }}
-              />
+      {/* Full-Bleed Edge-to-Edge Architectural Finale CTA */}
+      <section className="snap-section relative min-h-[540px] md:min-h-screen flex items-end bg-[#07080c] text-white overflow-hidden">
+        <Image
+          src="/images/launch-finale.jpg"
+          alt="Obsidian and glass monoliths at twilight"
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        {/* Clean directional scrim keeping the lower-left typography razor-sharp */}
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07080c] via-[#07080c]/55 to-transparent"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#07080c]/85 via-[#07080c]/30 to-transparent"
+          aria-hidden="true"
+        />
+
+        <div className="container relative z-10 py-16 sm:py-20 md:py-24">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-widest text-rose-300/90 mb-3">
+                Ready to Launch?
+              </p>
+              <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.06]">
+                Let’s Build Something{' '}
+                <span className="bg-gradient-to-r from-rose-300 via-violet-300 to-blue-300 bg-clip-text text-transparent">
+                  Unforgettable.
+                </span>
+              </h2>
+              <p className="mt-4 text-base sm:text-lg text-zinc-300 max-w-xl leading-relaxed">
+                {content.homeParallax2Subheading ??
+                  'Tell us what you need and get a clear, honest TTD quote within 24 hours.'}
+              </p>
             </div>
 
-            <div className="relative rounded-[30.5px] bg-[#09090d] text-white overflow-hidden px-6 py-14 sm:px-12 sm:py-20 md:py-24 text-center">
-              {/* Feathered Studio Visual Backdrop */}
-              <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-                <Image
-                  src="/images/tech-image2.jpeg"
-                  alt=""
-                  fill
-                  sizes="(max-width: 1200px) 100vw, 1152px"
-                  className="object-cover object-center opacity-35"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#09090d] via-[#09090d]/75 to-[#09090d]/60" />
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      'radial-gradient(55% 55% at 50% 35%, rgba(139,92,246,0.22), rgba(244,63,94,0.12) 50%, transparent 78%)',
-                  }}
-                />
-              </div>
-
-              <div className="relative z-10 max-w-2xl mx-auto">
-                <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-medium text-zinc-300 backdrop-blur-md">
-                  <span className="relative h-4 w-4 rounded-sm overflow-hidden flex-shrink-0 bg-[#0d0f13]">
-                    <Image src="/images/itd-logo.jpg" alt="" fill sizes="16px" className="object-cover" />
-                  </span>
-                  <span>Ready to Launch?</span>
-                </div>
-
-                <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
-                  Let’s Build Something{' '}
-                  <span className="bg-gradient-to-r from-rose-400 via-violet-400 to-blue-400 bg-clip-text text-transparent">
-                    Clean &amp; Fast.
-                  </span>
-                </h2>
-
-                <p className="mt-5 text-base sm:text-lg text-zinc-300 max-w-xl mx-auto leading-relaxed">
-                  {content.homeParallax2Subheading ??
-                    'Tell us what you need and get a clear, honest TTD quote within 24 hours.'}
-                </p>
-
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
-                  <Button
-                    asChild
-                    size="large"
-                    className="rounded-full px-8 bg-white text-zinc-950 hover:bg-zinc-100 font-semibold shadow-lg shadow-violet-500/20"
-                  >
-                    <Link href="/contact">
-                      {content.homeParallax2CtaButtonText ?? 'Request a Free Quote'}
-                      <ArrowRight className="ml-2 h-4 w-4 animate-arrow-nudge" />
-                    </Link>
-                  </Button>
-                  <Button
-                    asChild
-                    size="large"
-                    variant="outline-light"
-                    className="rounded-full px-7 bg-white/5 backdrop-blur-sm"
-                  >
-                    <Link href="/services">Explore Packages</Link>
-                  </Button>
-                </div>
-
-                <p className="mt-7 text-xs text-zinc-400">
-                  50% deposit to start · Transparent TTD pricing · Direct WhatsApp support
-                </p>
-              </div>
+            <div className="flex flex-wrap items-center gap-3.5 lg:pb-1">
+              <Button
+                asChild
+                size="large"
+                className="rounded-full px-8 bg-white text-zinc-950 hover:bg-zinc-100 font-semibold shadow-xl"
+              >
+                <Link href="/contact">
+                  {content.homeParallax2CtaButtonText ?? 'Request a Free Quote'}
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                size="large"
+                variant="outline-light"
+                className="rounded-full px-7 bg-black/30 backdrop-blur-md"
+              >
+                <Link href="/services">Explore Packages</Link>
+              </Button>
             </div>
           </div>
         </div>
