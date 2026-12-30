@@ -30,16 +30,18 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
 
   return (
     <section className="relative pt-24 sm:pt-28 md:min-h-screen md:flex md:flex-col md:justify-between overflow-hidden bg-[#09090d] text-white">
-      {/* Subtle Architectural Grid */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px)',
-          backgroundSize: '56px 56px',
-        }}
-        aria-hidden="true"
-      />
+      {/* Bespoke Atmospheric Backdrop */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <Image
+          src="/images/hero-backdrop.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center opacity-60"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#09090d]/40 via-[#09090d]/50 to-[#09090d]" />
+      </div>
 
       {/* Centered Radial Brand Glow */}
       <div
@@ -104,7 +106,7 @@ export const HeroSection = ({ content }: HeroSectionProps) => {
         >
           {/* Layer 1: Surface Art */}
           <Image
-            src="/images/craft-architecture.jpg"
+            src="/images/hero-stage.jpg"
             alt="IllusionTech surface craft"
             fill
             priority
