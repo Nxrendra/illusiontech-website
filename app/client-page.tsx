@@ -75,46 +75,87 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
         <FaqSection />
       </div>
 
-      {/* Inline-Image Typographic Final CTA */}
-      <section className="snap-section py-20 md:py-24 md:min-h-screen md:flex md:flex-col md:justify-center bg-background relative overflow-hidden">
-        <div className="absolute inset-0 hero-ambient-glow pointer-events-none opacity-45" aria-hidden="true" />
-        <div className="container relative z-10 text-center max-w-4xl mx-auto">
-          <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-5">
-            Ready to Launch?
-          </p>
-
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-[1.12]">
-            Let’s Build{' '}
-            <span className="relative inline-block align-middle mx-1 sm:mx-2 w-20 sm:w-28 h-10 sm:h-14 rounded-full overflow-hidden border border-border shadow-md">
-              <Image
-                src="/images/tech-image2.jpeg"
-                alt="IllusionTech digital craft"
-                fill
-                sizes="112px"
-                className="object-cover"
+      {/* Dark Obsidian Cinema Finale CTA */}
+      <section className="snap-section py-16 md:py-20 md:min-h-screen md:flex md:flex-col md:justify-center bg-background">
+        <div className="container max-w-6xl">
+          <div className="relative rounded-[32px] p-[1.5px] overflow-hidden shadow-2xl">
+            {/* Subtle Orbiting Rim Light */}
+            <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[32px]" aria-hidden="true">
+              <div
+                className="absolute -inset-[100%] animate-border-spin-slow opacity-70"
+                style={{
+                  background:
+                    'conic-gradient(from 0deg, transparent 60%, rgba(139,92,246,0.7) 80%, rgba(244,63,94,0.6) 92%, transparent 100%)',
+                }}
               />
-            </span>{' '}
-            Something{' '}
-            <span className="bg-gradient-to-r from-rose-500 via-violet-500 to-blue-500 bg-clip-text text-transparent">
-              Clean &amp; Fast.
-            </span>
-          </h2>
+            </div>
 
-          <p className="mt-6 text-base sm:text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
-            {content.homeParallax2Subheading ??
-              'Tell us what you need and get a transparent TTD Price Breakdown within 24 hours.'}
-          </p>
+            <div className="relative rounded-[30.5px] bg-[#09090d] text-white overflow-hidden px-6 py-14 sm:px-12 sm:py-20 md:py-24 text-center">
+              {/* Feathered Studio Visual Backdrop */}
+              <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+                <Image
+                  src="/images/tech-image2.jpeg"
+                  alt=""
+                  fill
+                  sizes="(max-width: 1200px) 100vw, 1152px"
+                  className="object-cover object-center opacity-35"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#09090d] via-[#09090d]/75 to-[#09090d]/60" />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      'radial-gradient(55% 55% at 50% 35%, rgba(139,92,246,0.22), rgba(244,63,94,0.12) 50%, transparent 78%)',
+                  }}
+                />
+              </div>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
-            <Button asChild size="large" className="rounded-full px-8 shadow-md">
-              <Link href="/contact">
-                {content.homeParallax2CtaButtonText ?? 'Request a Free Quote'}
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-            <Button asChild size="large" variant="outline" className="rounded-full px-7">
-              <Link href="/services">Explore Packages</Link>
-            </Button>
+              <div className="relative z-10 max-w-2xl mx-auto">
+                <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-medium text-zinc-300 backdrop-blur-md">
+                  <span className="relative h-4 w-4 rounded-sm overflow-hidden flex-shrink-0 bg-[#0d0f13]">
+                    <Image src="/images/itd-logo.jpg" alt="" fill sizes="16px" className="object-cover" />
+                  </span>
+                  <span>Ready to Launch?</span>
+                </div>
+
+                <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
+                  Let’s Build Something{' '}
+                  <span className="bg-gradient-to-r from-rose-400 via-violet-400 to-blue-400 bg-clip-text text-transparent">
+                    Clean &amp; Fast.
+                  </span>
+                </h2>
+
+                <p className="mt-5 text-base sm:text-lg text-zinc-300 max-w-xl mx-auto leading-relaxed">
+                  {content.homeParallax2Subheading ??
+                    'Tell us what you need and get a clear, honest TTD quote within 24 hours.'}
+                </p>
+
+                <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+                  <Button
+                    asChild
+                    size="large"
+                    className="rounded-full px-8 bg-white text-zinc-950 hover:bg-zinc-100 font-semibold shadow-lg shadow-violet-500/20"
+                  >
+                    <Link href="/contact">
+                      {content.homeParallax2CtaButtonText ?? 'Request a Free Quote'}
+                      <ArrowRight className="ml-2 h-4 w-4 animate-arrow-nudge" />
+                    </Link>
+                  </Button>
+                  <Button
+                    asChild
+                    size="large"
+                    variant="outline-light"
+                    className="rounded-full px-7 bg-white/5 backdrop-blur-sm"
+                  >
+                    <Link href="/services">Explore Packages</Link>
+                  </Button>
+                </div>
+
+                <p className="mt-7 text-xs text-zinc-400">
+                  50% deposit to start · Transparent TTD pricing · Direct WhatsApp support
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
