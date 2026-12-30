@@ -109,7 +109,7 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
   return (
     <div className="bg-background text-foreground">
       {/* 1. Calm Editorial Masthead + Grounded Studio Frame (Full Screen Snap 1) */}
-      <section className="snap-section relative overflow-hidden min-h-[100svh] md:min-h-screen flex flex-col justify-center pt-20 pb-8 sm:pt-28 sm:pb-14 border-b border-border/60">
+      <section className="snap-section relative overflow-hidden min-h-[100svh] md:min-h-screen flex flex-col justify-center pt-16 pb-5 sm:pt-28 sm:pb-14 border-b border-border/60">
         {/* Soft Warm Ambient Wash */}
         <div
           className="pointer-events-none absolute inset-0"
@@ -120,7 +120,7 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
           aria-hidden="true"
         />
         <div className="container relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-16 items-center">
             <div className="lg:col-span-7">
               <motion.p
                 initial={{ opacity: 0, y: 12 }}
@@ -145,7 +145,7 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.75, delay: 0.16, ease: smoothEase }}
-                className="mt-3 sm:mt-5 max-w-xl text-sm sm:text-lg text-muted-foreground leading-relaxed"
+                className="mt-2.5 sm:mt-5 max-w-xl text-xs sm:text-lg text-muted-foreground leading-relaxed"
               >
                 {content.aboutHeroSubheading ??
                   'IllusionTech is an independent Caribbean web studio focused on clean design, reliable engineering, and transparent TTD pricing—without big-agency overhead.'}
@@ -155,14 +155,14 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.24, ease: smoothEase }}
-                className="mt-5 sm:mt-7 flex flex-wrap items-center gap-3"
+                className="mt-4 sm:mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3"
               >
-                <Button asChild size="default" className="rounded-full px-6 h-10 sm:h-11 text-xs sm:text-sm font-semibold">
+                <Button asChild size="default" className="rounded-full px-5 sm:px-6 h-9 sm:h-11 text-xs sm:text-sm font-semibold">
                   <Link href="/contact">
                     Get in Touch <ArrowRight className="ml-2 h-4 w-4 animate-arrow-nudge" />
                   </Link>
                 </Button>
-                <Button asChild size="default" variant="outline" className="rounded-full px-6 h-10 sm:h-11 text-xs sm:text-sm">
+                <Button asChild size="default" variant="outline" className="rounded-full px-5 sm:px-6 h-9 sm:h-11 text-xs sm:text-sm">
                   <a href="#our-story">Read Our Story</a>
                 </Button>
               </motion.div>
@@ -172,7 +172,7 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.32, ease: smoothEase }}
-                className="mt-6 sm:mt-8 pt-4 border-t border-border/60 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] sm:text-xs text-muted-foreground"
+                className="mt-4 sm:mt-8 pt-3 sm:pt-4 border-t border-border/60 flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 text-[11px] sm:text-xs text-muted-foreground"
               >
                 <span className="inline-flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -195,7 +195,7 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
               transition={{ duration: 0.75, delay: 0.18, ease: smoothEase }}
               className="lg:col-span-5"
             >
-              <div className="relative aspect-[16/10] sm:aspect-[4/3] w-full rounded-2xl overflow-hidden border border-border bg-muted shadow-sm">
+              <div className="relative aspect-[16/8] sm:aspect-[4/3] w-full rounded-2xl overflow-hidden border border-border bg-muted shadow-sm">
                 <Image
                   src="/images/craft-architecture.jpg"
                   alt="IllusionTech Development workspace"
@@ -216,10 +216,10 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
       {/* 2. Why We Started, Principles & Interactive 4-Step Process (Full Screen Snap 2) */}
       <section
         id="our-story"
-        className="snap-section min-h-[100lvh] md:min-h-screen flex flex-col justify-center py-12 sm:py-16"
+        className="snap-section min-h-[100lvh] md:min-h-screen flex flex-col justify-center py-8 sm:py-16"
       >
         <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-16 items-start">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -227,10 +227,10 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
               transition={{ duration: 0.7, ease: smoothEase }}
               className="lg:col-span-5"
             >
-              <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-1.5">
+              <p className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-1">
                 Our Story
               </p>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground mb-2.5">
+              <h2 className="text-xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground mb-1.5 sm:mb-2.5">
                 {content.aboutStoryHeading ?? 'Why we started'}
               </h2>
               <p className="text-xs sm:text-base text-muted-foreground leading-relaxed">
@@ -239,8 +239,8 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
               </p>
 
               {/* Personal Studio Sign-Off */}
-              <div className="mt-4 sm:mt-5 flex items-center gap-2.5 text-xs sm:text-sm text-muted-foreground">
-                <span className="relative h-6 w-6 rounded-md overflow-hidden border border-border flex-shrink-0 bg-[#0d0f13]">
+              <div className="mt-3 sm:mt-5 flex items-center gap-2 text-[11px] sm:text-sm text-muted-foreground">
+                <span className="relative h-5 w-5 sm:h-6 sm:w-6 rounded-md overflow-hidden border border-border flex-shrink-0 bg-[#0d0f13]">
                   <Image src="/images/itd-logo.jpg" alt="ITD" fill sizes="24px" className="object-cover" />
                 </span>
                 <span className="italic">
@@ -257,20 +257,20 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
               className="lg:col-span-7 divide-y divide-border border-y border-border"
             >
               {coreBeliefs.map((belief, idx) => (
-                <div key={belief.title} className="py-3 sm:py-4 flex items-start gap-3.5">
+                <div key={belief.title} className="py-2.5 sm:py-4 flex items-start gap-3">
                   <span
                     className={cn(
-                      'mt-0.5 inline-flex items-center justify-center rounded-full border px-2 py-0.5 text-[11px] font-mono font-semibold flex-shrink-0',
+                      'mt-0.5 inline-flex items-center justify-center rounded-full border px-2 py-0.5 text-[10px] sm:text-[11px] font-mono font-semibold flex-shrink-0',
                       BELIEF_STYLES[idx % BELIEF_STYLES.length]
                     )}
                   >
                     0{idx + 1}
                   </span>
                   <div>
-                    <h3 className="text-sm sm:text-lg font-semibold text-foreground">
+                    <h3 className="text-xs sm:text-lg font-semibold text-foreground">
                       {belief.title}
                     </h3>
-                    <p className="mt-0.5 text-xs sm:text-base text-muted-foreground leading-relaxed">
+                    <p className="mt-0.5 text-[11px] sm:text-base text-muted-foreground leading-snug sm:leading-relaxed">
                       {belief.description}
                     </p>
                   </div>
@@ -285,18 +285,18 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.7, delay: 0.14, ease: smoothEase }}
-            className="mt-7 sm:mt-10 pt-5 sm:pt-7 border-t border-border/70"
+            className="mt-5 sm:mt-10 pt-4 sm:pt-7 border-t border-border/70"
           >
-            <div className="flex items-center justify-between gap-4 mb-3">
-              <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground font-semibold">
+            <div className="flex items-center justify-between gap-4 mb-2 sm:mb-3">
+              <p className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-muted-foreground font-semibold">
                 How a Project Runs
               </p>
-              <p className="text-[11px] font-mono text-muted-foreground">
+              <p className="text-[10px] sm:text-[11px] font-mono text-muted-foreground">
                 Tap a step to inspect
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+            <div className="grid grid-cols-4 gap-1.5 sm:gap-3">
               {PROCESS_STEPS.map((step, idx) => {
                 const active = activeStep === idx;
                 return (
@@ -305,17 +305,17 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
                     type="button"
                     onClick={() => setActiveStep(idx)}
                     className={cn(
-                      'text-left rounded-xl border px-3 py-2.5 sm:px-4 sm:py-3 transition-colors duration-200',
+                      'text-left rounded-xl border px-2 py-2 sm:px-4 sm:py-3 transition-colors duration-200',
                       active
                         ? 'border-violet-500/45 bg-gradient-to-br from-rose-500/[0.07] via-violet-500/[0.07] to-sky-500/[0.07] text-foreground'
                         : 'border-border bg-card/50 text-muted-foreground hover:border-foreground/25 hover:text-foreground'
                     )}
                   >
-                    <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-mono mb-1">
+                    <div className="flex items-center justify-between text-[9px] sm:text-[11px] font-mono mb-0.5 sm:mb-1">
                       <span className={active ? 'text-rose-500 font-semibold' : ''}>{step.num}</span>
-                      <span>{step.day}</span>
+                      <span className="hidden sm:inline">{step.day}</span>
                     </div>
-                    <p className="text-xs sm:text-sm font-semibold truncate">{step.title}</p>
+                    <p className="text-[11px] sm:text-sm font-semibold truncate">{step.title}</p>
                   </button>
                 );
               })}
@@ -328,7 +328,7 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.2 }}
-                className="mt-3 text-xs sm:text-base text-muted-foreground leading-relaxed min-h-[36px]"
+                className="mt-2 sm:mt-3 text-[11px] sm:text-base text-muted-foreground leading-relaxed min-h-[32px]"
               >
                 <span className="font-semibold text-foreground">
                   {PROCESS_STEPS[activeStep].num} · {PROCESS_STEPS[activeStep].title}:
@@ -341,7 +341,7 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
       </section>
 
       {/* 3. How We Build, Interactive Studio vs Agency Toggle & Closing CTA (Full Screen Snap 3) */}
-      <section className="snap-section relative overflow-hidden min-h-[100lvh] md:min-h-screen flex flex-col justify-center py-12 sm:py-16 border-t border-border/60 bg-muted/30">
+      <section className="snap-section relative overflow-hidden min-h-[100lvh] md:min-h-screen flex flex-col justify-center py-8 sm:py-16 border-t border-border/60 bg-muted/30">
         {/* Subtle Washed Architectural Texture */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <Image
@@ -354,40 +354,52 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
           <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background/90" />
         </div>
         <div className="container relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-16">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.7, ease: smoothEase }}
             >
-              <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-1.5">
+              <p className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-1">
                 Technology
               </p>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-foreground mb-2">
+              <h2 className="text-lg sm:text-2xl lg:text-3xl font-bold tracking-tight text-foreground mb-1.5 sm:mb-2">
                 {content.aboutWebAppHeading ?? 'Websites built to work harder'}
               </h2>
-              <p className="text-xs sm:text-base text-muted-foreground leading-relaxed mb-2.5">
+              <p className="text-xs sm:text-base text-muted-foreground leading-relaxed mb-2 sm:mb-2.5">
                 {content.aboutWebAppParagraph1 ??
                   'Your site shouldn’t just sit online like a static flyer. From WhatsApp inquiry flows to online stores and booking dashboards, we build tools that actively support your day-to-day business.'}
               </p>
-              <p className="text-xs sm:text-base text-muted-foreground leading-relaxed mb-4">
+              <p className="hidden sm:block text-xs sm:text-base text-muted-foreground leading-relaxed mb-4">
                 {content.aboutTechActionParagraph ??
                   'This website runs on the same clean architecture we ship for clients—giving you fast load times, solid SEO foundations, and full ownership of your code.'}
               </p>
 
-              <div className="pt-3 border-t border-border/70 space-y-2.5">
-                <p className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+              <div className="pt-2.5 sm:pt-3 border-t border-border/70">
+                <p className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-muted-foreground mb-1.5 sm:mb-2">
                   What we’re expanding next
                 </p>
-                {futureGoals.map((goal) => (
-                  <div key={goal.title}>
-                    <h3 className="text-xs sm:text-base font-semibold text-foreground">{goal.title}</h3>
-                    <p className="text-[11px] sm:text-sm text-muted-foreground leading-relaxed">
-                      {goal.description}
-                    </p>
-                  </div>
-                ))}
+                <div className="flex flex-wrap gap-1.5 md:hidden">
+                  {futureGoals.map((goal) => (
+                    <span
+                      key={goal.title}
+                      className="rounded-full border border-border bg-card/80 px-2.5 py-0.5 text-[11px] font-medium text-foreground"
+                    >
+                      {goal.title}
+                    </span>
+                  ))}
+                </div>
+                <div className="hidden md:block space-y-2.5">
+                  {futureGoals.map((goal) => (
+                    <div key={goal.title}>
+                      <h3 className="text-sm font-semibold text-foreground">{goal.title}</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {goal.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </motion.div>
 
@@ -397,13 +409,13 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.7, delay: 0.08, ease: smoothEase }}
             >
-              <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-1.5">
+              <p className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-1">
                 Pricing Philosophy
               </p>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-foreground mb-2">
+              <h2 className="text-lg sm:text-2xl lg:text-3xl font-bold tracking-tight text-foreground mb-1.5 sm:mb-2">
                 {content.aboutPremiumHeading ?? 'Lean studio, fair TTD rates'}
               </h2>
-              <p className="text-xs sm:text-base text-muted-foreground leading-relaxed mb-4">
+              <p className="text-xs sm:text-base text-muted-foreground leading-relaxed mb-3 sm:mb-4">
                 {content.aboutPricingSubheading ??
                   'We keep overhead low—no bloated office or middlemen—and pass those savings directly to you from $1,200 TTD.'}
               </p>
@@ -411,13 +423,13 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
               {/* Interactive Agency vs IllusionTech Micro-Toggle */}
               <div
                 className={cn(
-                  'rounded-2xl border p-3.5 sm:p-5 transition-colors duration-300',
+                  'rounded-2xl border p-3 sm:p-5 transition-colors duration-300',
                   compareMode === 'studio'
                     ? 'border-violet-500/35 bg-gradient-to-br from-violet-500/[0.06] via-card to-emerald-500/[0.05]'
                     : 'border-border bg-card'
                 )}
               >
-                <div className="inline-flex rounded-full bg-muted p-1 mb-3 w-full sm:w-auto">
+                <div className="inline-flex rounded-full bg-muted p-1 mb-2.5 sm:mb-3 w-full sm:w-auto">
                   {[
                     { id: 'studio' as const, label: 'IllusionTech Studio' },
                     { id: 'agency' as const, label: 'Typical Agency' },
@@ -472,13 +484,13 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.7, delay: 0.14, ease: smoothEase }}
-            className="mt-7 sm:mt-12 pt-5 sm:pt-7 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            className="mt-5 sm:mt-12 pt-4 sm:pt-7 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4"
           >
             <div>
-              <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-foreground">
+              <h2 className="text-base sm:text-2xl font-bold tracking-tight text-foreground">
                 {content.aboutCtaHeading ?? 'Have a project in mind?'}
               </h2>
-              <p className="mt-0.5 text-xs sm:text-sm text-muted-foreground">
+              <p className="mt-0.5 text-[11px] sm:text-sm text-muted-foreground">
                 {content.aboutCtaSubheading ??
                   'Tell us what you need and get a clear TTD quote within 24 hours.'}
               </p>
@@ -487,13 +499,13 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
               <Button
                 asChild
                 size="default"
-                className="rounded-full px-5 sm:px-6 h-10 sm:h-11 text-xs sm:text-sm font-semibold bg-gradient-to-r from-rose-500 to-violet-600 text-white hover:opacity-95 shadow-md shadow-violet-500/20 border-0"
+                className="rounded-full px-5 sm:px-6 h-9 sm:h-11 text-xs sm:text-sm font-semibold bg-gradient-to-r from-rose-500 to-violet-600 text-white hover:opacity-95 shadow-md shadow-violet-500/20 border-0"
               >
                 <Link href="/contact">
                   Get in Touch <ArrowRight className="ml-2 h-4 w-4 animate-arrow-nudge" />
                 </Link>
               </Button>
-              <Button asChild size="default" variant="outline" className="rounded-full px-5 sm:px-6 h-10 sm:h-11 text-xs sm:text-sm">
+              <Button asChild size="default" variant="outline" className="rounded-full px-5 sm:px-6 h-9 sm:h-11 text-xs sm:text-sm">
                 <Link href="/services">View Packages</Link>
               </Button>
             </div>
