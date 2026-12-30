@@ -1,171 +1,152 @@
 'use client';
- 
-import { ContactInformation } from '@/components/ContactInformation';
+
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Mail, Phone, MapPin, Clock, ArrowUpRight, MessageCircle } from 'lucide-react';
 import ContactForm from '@/components/ContactForm';
-import { GridBackground } from '@/components/GridBackground';
-import { AnimatedSection } from '@/components/ui/AnimatedSection';
-import { createItemVariants, createItemVariantsLeft, createItemVariantsRight } from '@/components/ui/animations';
-import { useIsMobile } from '@/hooks/useIsMobile';
-import { motion, useInView, useScroll } from 'framer-motion';
 import { IPageContentData } from '@/lib/models/PageContent';
 import { ServiceForForm } from './page';
-import React, { useRef, useEffect, useState } from 'react';
-import dynamic from 'next/dynamic';
-import { ChevronDown } from 'lucide-react';
-import type { ISourceOptions } from '@tsparticles/engine';
-
-const ParticleBackground = dynamic(() => import('@/components/ParticleBackground'), { ssr: false });
-
-// Reusable animation variants
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.15 } },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
-};
 
 interface ContactClientPageProps {
   content: IPageContentData;
   services: ServiceForForm[];
 }
 
-export default function ContactClientPage({ content, services }: ContactClientPageProps) { 
-  const isMobile = useIsMobile();
+const smoothEase = [0.16, 1, 0.3, 1] as const;
 
-  // On mobile, use a standard vertical animation for both columns to prevent horizontal overflow.
-  // On desktop, use the horizontal slide-in animations.
-  const leftVariant = isMobile ? createItemVariants(isMobile) : createItemVariantsLeft(isMobile);
-  const rightVariant = isMobile ? createItemVariants(isMobile) : createItemVariantsRight(isMobile);
+export default function ContactClientPage({ content, services }: ContactClientPageProps) {
+  const email = content.contactEmail ?? 'illusiontechdev@gmail.com';
+  const phone = content.contactPhone ?? '+1 (868) 467-1453';
+  const address = content.contactAddress ?? 'Trinidad and Tobago';
+  const workingHours = content.contactWorkingHours ?? 'Mon–Fri: 9am–5pm · Sat: 8am–12pm';
 
-
-  // --- Hero Section Logic ---
-  const { scrollY } = useScroll();
-  const [isAtTop, setIsAtTop] = useState(true);
-  const heroRef = useRef(null);
-  const isHeroInView = useInView(heroRef, { once: false, amount: 0.2 });
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsAtTop(window.scrollY < 10);
-    };
-
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, [scrollY]);
-
-  const arrowVariants = {
-    visible: {
-      opacity: 1,
-      y: [0, 10, 0],
-      transition: {
-        y: {
-          duration: 1.5,
-          repeat: Infinity,
-          repeatType: 'loop',
-          ease: 'easeInOut',
-        },
-        opacity: { duration: 0.3 },
-      },
-    },
-    hidden: {
-      opacity: 0,
-      y: 20,
-      transition: {
-        duration: 0.3,
-      },
-    },
-  };
-
-  const handleScrollDown = () => {
-    const nextSection = document.getElementById('contact-content');
-    if (nextSection) {
-      nextSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const particleOptions: ISourceOptions = {
-    fullScreen: { enable: false },
-    background: { color: { value: 'transparent' } },
-    fpsLimit: 60,
-    interactivity: {
-      events: { onHover: { enable: true, mode: 'repulse' } },
-      modes: { repulse: { distance: 100, duration: 0.4 } },
-    },
-    particles: {
-      color: { value: '#ffffff' },
-      links: { enable: false },
-      move: {
-        direction: 'none',
-        enable: true,
-        outModes: { default: 'out' },
-        random: true,
-        speed: 0.1,
-        straight: false,
-      },
-      number: {
-        density: { enable: true },
-        value: isMobile ? 80 : 350,
-      },
-      opacity: {
-        value: { min: 0.3, max: 0.8 },
-        animation: { enable: true, speed: 1, sync: false },
-      },
-      shape: { type: 'star' },
-      size: { value: { min: 1, max: 3 } },
-    },
-    detectRetina: true,
-  };
+  const rawHeading = content.contactHeroHeading ?? "Let's build something great together.";
+  const words = rawHeading.trim().split(/\s+/);
+  const splitAt = words.length > 2 ? words.length - 2 : Math.max(0, words.length - 1);
+  const leadHeading = words.slice(0, splitAt).join(' ');
+  const accentHeading = words.slice(splitAt).join(' ');
 
   return (
-    <main className="overflow-hidden">
-      <motion.section
-        ref={heroRef}
-        className="relative bg-gray-900 dark:bg-black min-h-screen flex items-center justify-center"
-        variants={containerVariants}
-        initial="hidden"
-        animate={isHeroInView ? 'visible' : 'hidden'}
-      >
-        <ParticleBackground options={particleOptions} className="absolute inset-0" />
-        <div className="container text-center relative z-10">
-          <motion.h1 variants={itemVariants} className="text-4xl md:text-5xl font-bold text-white">
-            {content.contactHeroHeading ?? "Let's Build Something Great Together"}
-          </motion.h1>
-          <motion.p variants={itemVariants} className="mt-4 text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
-            {content.contactHeroSubheading ?? "Have a project in mind or just want to say hello? We'd love to hear from you. Fill out the form below or use our contact details to reach out."}
-          </motion.p>
-        </div>
-        <motion.button
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 p-2 rounded-full text-white/70 hover:text-white hover:bg-white/10 transition-colors hidden md:block"
-          onClick={handleScrollDown}
-          aria-label="Scroll to next section"
-          variants={arrowVariants}
-          initial={false}
-          animate={isAtTop ? 'visible' : 'hidden'}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-        >
-          <ChevronDown className="w-8 h-8" />
-        </motion.button>
-      </motion.section>
+    <main className="relative bg-background text-foreground overflow-hidden">
+      {/* Subtle Ambient Corner Wash */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(45% 45% at 85% 15%, rgba(139,92,246,0.08), rgba(244,63,94,0.05) 50%, transparent 80%)',
+        }}
+        aria-hidden="true"
+      />
 
-      <GridBackground>
-        <AnimatedSection id="contact-content" className="min-h-screen flex items-center py-20 md:py-28" viewport={{ once: false, amount: 0.2 }}>
-          <div className="container space-y-16 md:space-y-0 md:grid md:grid-cols-2 md:gap-16 items-start">
-            <motion.div variants={leftVariant}>
-              <ContactInformation content={content} />
+      <section className="relative z-10 pt-24 pb-16 sm:pt-32 sm:pb-24">
+        <div className="container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            {/* Left Column: Direct Intro & Quick Channels */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: smoothEase }}
+              className="lg:col-span-5 lg:sticky lg:top-28"
+            >
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-muted/60 px-3 py-1 text-xs font-mono text-muted-foreground">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span>Start a Project · Avg. reply under 1 hr</span>
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground leading-[1.08]">
+                {leadHeading ? `${leadHeading} ` : ''}
+                <span className="bg-gradient-to-r from-rose-500 via-violet-500 to-sky-500 bg-clip-text text-transparent">
+                  {accentHeading}
+                </span>
+              </h1>
+
+              <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-md">
+                {content.contactHeroSubheading ??
+                  'Tell us what you want to build and receive a clear, honest TTD estimate—or message us directly on WhatsApp for a quick chat.'}
+              </p>
+
+              {/* Direct Contact Channels */}
+              <div className="mt-7 space-y-3">
+                <a
+                  href={`https://wa.me/18684671453?text=${encodeURIComponent(
+                    "Hi IllusionTech! I'd like to discuss a project."
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between gap-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] p-4 transition-colors hover:border-emerald-500/60 hover:bg-emerald-500/10"
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                      <MessageCircle className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-foreground">Chat on WhatsApp</p>
+                      <p className="text-xs text-muted-foreground truncate">
+                        Fastest response · {phone}
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+
+                <a
+                  href={`mailto:${email}`}
+                  className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-accent/40"
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-muted text-foreground">
+                      <Mail className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-foreground">Email Us</p>
+                      <p className="text-xs text-muted-foreground truncate">{email}</p>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 text-muted-foreground flex-shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
+                </a>
+
+                <a
+                  href={`tel:${phone.replace(/\s/g, '')}`}
+                  className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-accent/40"
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-muted text-foreground">
+                      <Phone className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-foreground">Call Direct</p>
+                      <p className="text-xs text-muted-foreground truncate">{phone}</p>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 text-muted-foreground flex-shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
+                </a>
+              </div>
+
+              {/* Studio Hours & Location */}
+              <div className="mt-6 pt-5 border-t border-border/70 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 text-xs text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 text-accent flex-shrink-0" />
+                  <span>{address}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="h-3.5 w-3.5 text-accent flex-shrink-0" />
+                  <span className="whitespace-pre-line">{workingHours.replace(/\n/g, ' · ')}</span>
+                </span>
+              </div>
             </motion.div>
-            <motion.div variants={rightVariant}>
+
+            {/* Right Column: Interactive Multi-Step Project Form */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.1, ease: smoothEase }}
+              className="lg:col-span-7"
+            >
               <ContactForm content={content} services={services} />
             </motion.div>
           </div>
-        </AnimatedSection>
-      </GridBackground>
+        </div>
+      </section>
     </main>
   );
 }
