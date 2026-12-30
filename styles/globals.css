@@ -130,17 +130,17 @@
   animation-play-state: paused;
 }
 
-@keyframes cta-sheen {
-  0% {
-    transform: translateX(-120%);
+@keyframes popular-halo {
+  0%, 100% {
+    opacity: 0.35;
   }
-  45%, 100% {
-    transform: translateX(220%);
+  50% {
+    opacity: 0.75;
   }
 }
 
-.animate-cta-sheen {
-  animation: cta-sheen 4.5s ease-in-out infinite;
+.animate-popular-halo {
+  animation: popular-halo 3.6s ease-in-out infinite;
 }
 
 @media (min-width: 768px) and (min-height: 600px) {

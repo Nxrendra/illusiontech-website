@@ -116,7 +116,7 @@ export default function PricingStudio() {
   return (
     <section
       id="pricing"
-      className="relative py-16 md:py-24 md:min-h-screen md:flex md:flex-col md:justify-center bg-zinc-50 dark:bg-zinc-950/60 border-y border-border/60 overflow-hidden"
+      className="relative py-10 md:py-12 md:min-h-screen md:flex md:flex-col md:justify-center bg-zinc-50 dark:bg-zinc-950/60 border-y border-border/60 overflow-hidden"
     >
       {/* Continuous Gentle Ambient Background Drift (pure transform, zero blur filter) */}
       <motion.div
@@ -137,18 +137,18 @@ export default function PricingStudio() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.45, ease: 'easeOut' }}
-          className="text-center max-w-2xl mx-auto mb-10"
+          className="text-center max-w-2xl mx-auto mb-6"
         >
-          <p className="text-sm font-semibold text-accent mb-2">Simple Pricing</p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
+          <p className="text-xs font-semibold text-accent mb-1.5">Simple Pricing</p>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
             Clear packages. Honest prices.
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-muted-foreground">
+          <p className="mt-2 text-sm sm:text-base text-muted-foreground">
             Pay 50% to start, and the remaining 50% when your site is ready to launch.
           </p>
 
           {/* Animated Mode Switcher + Deposit Preview Toggle */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
             <div className="inline-flex rounded-full bg-card border border-border p-1 shadow-sm">
               {[
                 { id: 'websites' as const, label: 'New Websites' },
@@ -219,9 +219,9 @@ export default function PricingStudio() {
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.4, delay: index * 0.08, ease: 'easeOut' }}
                   whileHover={{ y: -6 }}
-                  className={`group relative rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-shadow duration-300 ${
+                  className={`group relative rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition-shadow duration-300 ${
                     plan.popular
-                      ? 'bg-card border-2 border-accent shadow-xl hover:shadow-2xl hover:shadow-accent/15 md:-translate-y-2'
+                      ? 'bg-card border-2 border-accent shadow-xl hover:shadow-2xl hover:shadow-accent/15 md:-translate-y-1.5'
                       : 'bg-card border border-border shadow-sm hover:shadow-lg hover:border-accent/40'
                   }`}
                 >
@@ -230,36 +230,35 @@ export default function PricingStudio() {
                       <motion.span
                         animate={{ y: [0, -3, 0] }}
                         transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                        className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-accent px-4 py-1 text-xs font-semibold text-accent-foreground shadow-sm whitespace-nowrap z-20"
+                        className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-3.5 py-0.5 text-[11px] font-semibold text-accent-foreground shadow-sm whitespace-nowrap z-20 inline-flex items-center gap-1.5"
                       >
+                        <span className="h-1.5 w-1.5 rounded-full bg-white animate-ping" aria-hidden="true" />
                         Most Popular
                       </motion.span>
                       <div
-                        className="pointer-events-none absolute inset-0 rounded-3xl overflow-hidden"
+                        className="pointer-events-none absolute -inset-[3px] rounded-[26px] border border-accent/50 animate-popular-halo"
                         aria-hidden="true"
-                      >
-                        <div className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-accent/10 to-transparent skew-x-[-20deg] animate-cta-sheen" />
-                      </div>
+                      />
                     </>
                   )}
 
                   <div>
-                    <h3 className="text-xl font-bold text-card-foreground">{plan.name}</h3>
-                    <p className="mt-1.5 text-sm text-muted-foreground min-h-[40px]">
+                    <h3 className="text-lg font-bold text-card-foreground">{plan.name}</h3>
+                    <p className="mt-1 text-xs sm:text-sm text-muted-foreground min-h-[36px]">
                       {plan.subtitle}
                     </p>
 
-                    <div className="mt-6 mb-6">
+                    <div className="mt-4 mb-4">
                       <div className="flex items-baseline gap-1.5">
-                        <span className="text-4xl font-extrabold tracking-tight text-card-foreground">
+                        <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-card-foreground">
                           <AnimatedPrice value={displayedPrice} />
                         </span>
-                        <span className="text-sm font-medium text-muted-foreground">
+                        <span className="text-xs sm:text-sm font-medium text-muted-foreground">
                           TTD{mode === 'care' ? ' / mo' : ''}
                         </span>
                       </div>
                       {mode === 'websites' && (
-                        <p className="mt-1 text-xs text-muted-foreground">
+                        <p className="mt-1 text-[11px] text-muted-foreground">
                           {showDeposit
                             ? `50% deposit today (Full price: $${plan.price.toLocaleString()} TTD)`
                             : `Or $${Math.round(plan.price * 0.5).toLocaleString()} TTD to start`}
@@ -267,14 +266,14 @@ export default function PricingStudio() {
                       )}
                     </div>
 
-                    <ul className="space-y-3 border-t border-border pt-6 mb-8">
+                    <ul className="space-y-2 border-t border-border pt-4 mb-5">
                       {plan.features.map((feature) => (
                         <li
                           key={feature}
-                          className="flex items-start gap-3 text-sm text-card-foreground/90"
+                          className="flex items-start gap-2.5 text-xs sm:text-sm text-card-foreground/90"
                         >
-                          <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 transition-transform duration-200 group-hover:scale-110">
-                            <Check className="h-3.5 w-3.5" />
+                          <span className="mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 transition-transform duration-200 group-hover:scale-110">
+                            <Check className="h-3 w-3" />
                           </span>
                           <span>{feature}</span>
                         </li>
@@ -284,18 +283,12 @@ export default function PricingStudio() {
 
                   <Button
                     asChild
-                    size="large"
+                    size="default"
                     variant={plan.popular ? 'primary' : 'outline'}
-                    className="relative overflow-hidden w-full rounded-full group-hover:shadow-md transition-shadow"
+                    className="w-full rounded-full group-hover:shadow-md transition-shadow"
                   >
                     <Link href={`/contact?package=${plan.slug}&estimate=${plan.price}`}>
-                      {plan.popular && (
-                        <span
-                          className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-[-20deg] animate-cta-sheen"
-                          aria-hidden="true"
-                        />
-                      )}
-                      <span className="relative z-10 inline-flex items-center">
+                      <span className="inline-flex items-center">
                         Get Started
                         <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                       </span>
@@ -308,7 +301,7 @@ export default function PricingStudio() {
         </AnimatePresence>
 
         {/* Friendly One-Line Note */}
-        <p className="mt-10 text-center text-sm text-muted-foreground">
+        <p className="mt-6 text-center text-xs sm:text-sm text-muted-foreground">
           Need a custom web app (from $7,500 TTD)?{' '}
           <Link href="/services" className="font-semibold text-foreground underline underline-offset-4 hover:text-accent">
             See all services
