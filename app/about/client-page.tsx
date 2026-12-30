@@ -1,13 +1,14 @@
 // /Users/macbookair/Documents/IllusionTech-Development/app/about/client-page.tsx
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { IPageContentData } from '@/lib/models/PageContent';
+import { cn } from '@/lib/utils';
 
 const defaultCoreBeliefs = [
   {
@@ -40,6 +41,46 @@ const defaultFutureGoals = [
   },
 ];
 
+const PROCESS_STEPS = [
+  {
+    num: '01',
+    day: 'Day 1',
+    title: 'Quick Chat',
+    detail: 'A focused WhatsApp chat or 15-minute call to align on your goals, pages, and exact TTD quote.',
+  },
+  {
+    num: '02',
+    day: 'Day 3',
+    title: 'Design Preview',
+    detail: 'You review the live layout and visual direction on your own phone before we build out the rest.',
+  },
+  {
+    num: '03',
+    day: 'Day 7',
+    title: 'Custom Build',
+    detail: 'We craft every page, connect WhatsApp or payments, and refine the details with your feedback.',
+  },
+  {
+    num: '04',
+    day: 'Day 10',
+    title: 'Launch & Handover',
+    detail: 'Your site goes live on your domain with full ownership—plus optional ongoing care if you want it.',
+  },
+];
+
+const COMPARISON = {
+  studio: [
+    { label: 'Turnaround', value: '5–14 days from kickoff to live site' },
+    { label: 'Communication', value: 'Direct WhatsApp with the person building it' },
+    { label: 'Payment & Ownership', value: 'From $1,200 TTD · 50/50 split · 100% yours' },
+  ],
+  agency: [
+    { label: 'Turnaround', value: '6–12 weeks of meetings and delays' },
+    { label: 'Communication', value: 'Account managers and slow email chains' },
+    { label: 'Payment & Ownership', value: 'High retainers and locked-in templates' },
+  ],
+};
+
 interface AboutClientPageProps {
   content: IPageContentData;
 }
@@ -47,21 +88,24 @@ interface AboutClientPageProps {
 const smoothEase = [0.16, 1, 0.3, 1] as const;
 
 export default function AboutClientPage({ content }: AboutClientPageProps) {
+  const [activeStep, setActiveStep] = useState(0);
+  const [compareMode, setCompareMode] = useState<'studio' | 'agency'>('studio');
+
   const coreBeliefs = content.coreBeliefs?.length ? content.coreBeliefs : defaultCoreBeliefs;
   const futureGoals = content.futureGoals?.length ? content.futureGoals : defaultFutureGoals;
 
   return (
     <div className="bg-background text-foreground">
       {/* 1. Calm Editorial Masthead + Grounded Studio Frame (Full Screen Snap 1) */}
-      <section className="snap-section min-h-[100svh] md:min-h-screen flex flex-col justify-center pt-20 pb-10 sm:pt-28 sm:pb-14 border-b border-border/60">
+      <section className="snap-section min-h-[100svh] md:min-h-screen flex flex-col justify-center pt-20 pb-8 sm:pt-28 sm:pb-14 border-b border-border/60">
         <div className="container max-w-5xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
             <div className="lg:col-span-7">
               <motion.p
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, ease: smoothEase }}
-                className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-2.5 sm:mb-3"
+                className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-2 sm:mb-3"
               >
                 About IllusionTech · Trinidad &amp; Tobago
               </motion.p>
@@ -82,6 +126,7 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
                 {content.aboutHeroSubheading ??
                   'IllusionTech is an independent Caribbean web studio focused on clean design, reliable engineering, and transparent TTD pricing—without big-agency overhead.'}
               </motion.p>
+
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -96,6 +141,27 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
                 <Button asChild size="default" variant="outline" className="rounded-full px-6 h-10 sm:h-11 text-xs sm:text-sm">
                   <a href="#our-story">Read Our Story</a>
                 </Button>
+              </motion.div>
+
+              {/* Quiet Local Trust Strip */}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.32, ease: smoothEase }}
+                className="mt-6 sm:mt-8 pt-4 border-t border-border/60 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] sm:text-xs text-muted-foreground"
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  Direct WhatsApp Access
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-violet-500" />
+                  TTD &amp; WiPay Friendly
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
+                  50/50 Milestone Split
+                </span>
               </motion.div>
             </div>
 
@@ -123,13 +189,13 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
         </div>
       </section>
 
-      {/* 2. Why We Started & 01–03 Core Principles (Full Screen Snap 2) */}
+      {/* 2. Why We Started, Principles & Interactive 4-Step Process (Full Screen Snap 2) */}
       <section
         id="our-story"
-        className="snap-section min-h-[100lvh] md:min-h-screen flex flex-col justify-center py-14 sm:py-20"
+        className="snap-section min-h-[100lvh] md:min-h-screen flex flex-col justify-center py-12 sm:py-16"
       >
         <div className="container max-w-5xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-start">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -137,27 +203,37 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
               transition={{ duration: 0.7, ease: smoothEase }}
               className="lg:col-span-5"
             >
-              <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-2">
+              <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-1.5">
                 Our Story
               </p>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground mb-3">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-2.5">
                 {content.aboutStoryHeading ?? 'Why we started'}
               </h2>
-              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+              <p className="text-xs sm:text-base text-muted-foreground leading-relaxed">
                 {content.aboutStorySubheading ??
                   'Too many local businesses are stuck choosing between generic templates that feel sluggish or overpriced agency retainers. We started IllusionTech to offer a clear middle ground: custom-coded websites that look sharp, load fast, and stay affordable.'}
               </p>
+
+              {/* Personal Studio Sign-Off */}
+              <div className="mt-4 sm:mt-5 flex items-center gap-2.5 text-xs text-muted-foreground">
+                <span className="relative h-6 w-6 rounded-md overflow-hidden border border-border flex-shrink-0 bg-[#0d0f13]">
+                  <Image src="/images/itd-logo.jpg" alt="ITD" fill sizes="24px" className="object-cover" />
+                </span>
+                <span className="italic">
+                  Built independently in Trinidad &amp; Tobago, one clean site at a time.
+                </span>
+              </div>
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.7, delay: 0.1, ease: smoothEase }}
+              transition={{ duration: 0.7, delay: 0.08, ease: smoothEase }}
               className="lg:col-span-7 divide-y divide-border border-y border-border"
             >
               {coreBeliefs.map((belief, idx) => (
-                <div key={belief.title} className="py-4 sm:py-6 flex items-baseline gap-4">
+                <div key={belief.title} className="py-3 sm:py-4 flex items-baseline gap-3.5">
                   <span className="text-xs font-mono text-accent font-semibold flex-shrink-0">
                     0{idx + 1}
                   </span>
@@ -165,7 +241,7 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
                     <h3 className="text-sm sm:text-base font-semibold text-foreground">
                       {belief.title}
                     </h3>
-                    <p className="mt-1 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    <p className="mt-0.5 text-xs sm:text-sm text-muted-foreground leading-relaxed">
                       {belief.description}
                     </p>
                   </div>
@@ -173,13 +249,72 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
               ))}
             </motion.div>
           </div>
+
+          {/* Interactive 4-Step "How a Project Runs" Timeline */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.7, delay: 0.14, ease: smoothEase }}
+            className="mt-7 sm:mt-10 pt-5 sm:pt-7 border-t border-border/70"
+          >
+            <div className="flex items-center justify-between gap-4 mb-3">
+              <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground font-semibold">
+                How a Project Runs
+              </p>
+              <p className="text-[11px] font-mono text-muted-foreground">
+                Tap a step to inspect
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+              {PROCESS_STEPS.map((step, idx) => {
+                const active = activeStep === idx;
+                return (
+                  <button
+                    key={step.num}
+                    type="button"
+                    onClick={() => setActiveStep(idx)}
+                    className={cn(
+                      'text-left rounded-xl border px-3 py-2.5 sm:px-4 sm:py-3 transition-colors duration-200',
+                      active
+                        ? 'border-accent/50 bg-accent/5 text-foreground'
+                        : 'border-border bg-card/50 text-muted-foreground hover:border-foreground/25 hover:text-foreground'
+                    )}
+                  >
+                    <div className="flex items-center justify-between text-[10px] font-mono mb-1">
+                      <span className={active ? 'text-accent font-semibold' : ''}>{step.num}</span>
+                      <span>{step.day}</span>
+                    </div>
+                    <p className="text-xs sm:text-sm font-semibold truncate">{step.title}</p>
+                  </button>
+                );
+              })}
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.p
+                key={activeStep}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.2 }}
+                className="mt-3 text-xs sm:text-sm text-muted-foreground leading-relaxed min-h-[36px]"
+              >
+                <span className="font-semibold text-foreground">
+                  {PROCESS_STEPS[activeStep].num} · {PROCESS_STEPS[activeStep].title}:
+                </span>{' '}
+                {PROCESS_STEPS[activeStep].detail}
+              </motion.p>
+            </AnimatePresence>
+          </motion.div>
         </div>
       </section>
 
-      {/* 3. How We Build, Price & Closing CTA (Full Screen Snap 3) */}
-      <section className="snap-section min-h-[100lvh] md:min-h-screen flex flex-col justify-center py-14 sm:py-20 border-t border-border/60 bg-muted/30">
+      {/* 3. How We Build, Interactive Studio vs Agency Toggle & Closing CTA (Full Screen Snap 3) */}
+      <section className="snap-section min-h-[100lvh] md:min-h-screen flex flex-col justify-center py-12 sm:py-16 border-t border-border/60 bg-muted/30">
         <div className="container max-w-5xl">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -189,17 +324,31 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
               <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-1.5">
                 Technology
               </p>
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground mb-2.5">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground mb-2">
                 {content.aboutWebAppHeading ?? 'Websites built to work harder'}
               </h2>
-              <p className="text-xs sm:text-base text-muted-foreground leading-relaxed mb-2.5">
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-2.5">
                 {content.aboutWebAppParagraph1 ??
                   'Your site shouldn’t just sit online like a static flyer. From WhatsApp inquiry flows to online stores and booking dashboards, we build tools that actively support your day-to-day business.'}
               </p>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4">
                 {content.aboutTechActionParagraph ??
                   'This website runs on the same clean architecture we ship for clients—giving you fast load times, solid SEO foundations, and full ownership of your code.'}
               </p>
+
+              <div className="pt-3 border-t border-border/70 space-y-2">
+                <p className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                  What we’re expanding next
+                </p>
+                {futureGoals.map((goal) => (
+                  <div key={goal.title}>
+                    <h3 className="text-xs sm:text-sm font-semibold text-foreground">{goal.title}</h3>
+                    <p className="text-[11px] sm:text-xs text-muted-foreground leading-relaxed">
+                      {goal.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </motion.div>
 
             <motion.div
@@ -211,26 +360,61 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
               <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-1.5">
                 Pricing Philosophy
               </p>
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground mb-2.5">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground mb-2">
                 {content.aboutPremiumHeading ?? 'Lean studio, fair TTD rates'}
               </h2>
-              <p className="text-xs sm:text-base text-muted-foreground leading-relaxed mb-4">
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4">
                 {content.aboutPricingSubheading ??
-                  'We keep overhead low—no bloated office or middlemen—and pass those savings directly to you. Projects start at $1,200 TTD with a simple 50/50 split.'}
+                  'We keep overhead low—no bloated office or middlemen—and pass those savings directly to you from $1,200 TTD.'}
               </p>
 
-              <div className="pt-3 border-t border-border/70 space-y-2.5">
-                <p className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
-                  What we’re expanding next
-                </p>
-                {futureGoals.map((goal) => (
-                  <div key={goal.title}>
-                    <h3 className="text-xs sm:text-sm font-semibold text-foreground">{goal.title}</h3>
-                    <p className="text-[11px] sm:text-xs text-muted-foreground leading-relaxed mt-0.5">
-                      {goal.description}
-                    </p>
-                  </div>
-                ))}
+              {/* Interactive Agency vs IllusionTech Micro-Toggle */}
+              <div className="rounded-2xl border border-border bg-card p-3.5 sm:p-4">
+                <div className="inline-flex rounded-full bg-muted p-1 mb-3 w-full sm:w-auto">
+                  {[
+                    { id: 'studio' as const, label: 'IllusionTech Studio' },
+                    { id: 'agency' as const, label: 'Typical Agency' },
+                  ].map((tab) => {
+                    const active = compareMode === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setCompareMode(tab.id)}
+                        className={cn(
+                          'relative flex-1 sm:flex-initial rounded-full px-3.5 py-1 text-[11px] sm:text-xs font-medium transition-colors',
+                          active ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
+                        )}
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId="aboutComparePill"
+                            transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                            className="absolute inset-0 rounded-full bg-primary shadow-sm"
+                          />
+                        )}
+                        <span className="relative z-10">{tab.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="space-y-2 divide-y divide-border/60">
+                  {COMPARISON[compareMode].map((row) => (
+                    <div key={row.label} className="pt-2 first:pt-0 flex items-start gap-2 text-xs">
+                      <Check
+                        className={cn(
+                          'w-3.5 h-3.5 mt-0.5 flex-shrink-0',
+                          compareMode === 'studio' ? 'text-emerald-500' : 'text-muted-foreground/50'
+                        )}
+                      />
+                      <div>
+                        <span className="font-semibold text-foreground">{row.label}: </span>
+                        <span className="text-muted-foreground">{row.value}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </motion.div>
           </div>
@@ -241,7 +425,7 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.7, delay: 0.14, ease: smoothEase }}
-            className="mt-8 sm:mt-14 pt-6 sm:pt-8 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            className="mt-7 sm:mt-12 pt-5 sm:pt-7 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4"
           >
             <div>
               <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-foreground">
