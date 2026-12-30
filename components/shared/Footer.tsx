@@ -126,7 +126,7 @@ export default function Footer() {
     <footer
       className={cn(
         'relative overflow-hidden bg-[#09090d] text-zinc-400 border-t border-white/10',
-        isHome && 'snap-section md:min-h-screen md:flex md:flex-col md:justify-between'
+        isHome && 'snap-section min-h-[100svh] flex flex-col justify-between'
       )}
     >
       {/* Subtle Ambient Bottom Glow (Pure CSS gradient, zero blur filter) */}
