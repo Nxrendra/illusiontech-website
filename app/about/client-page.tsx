@@ -313,7 +313,7 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
               })}
             </div>
 
-            <div className="min-h-[250px] flex flex-col justify-between">
+            <div className="min-h-[305px] flex flex-col justify-between">
               {mobileSnap2Tab === 'principles' ? (
                 <div className="divide-y divide-border border-y border-border">
                   {coreBeliefs.map((belief, idx) => (
@@ -572,7 +572,7 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
                         );
                       })}
                     </div>
-                    <div className="space-y-2 divide-y divide-border/60">
+                    <div className="space-y-2 divide-y divide-border/60 min-h-[148px]">
                       {COMPARISON[compareMode].map((row) => (
                         <div key={row.label} className="pt-2 first:pt-0 flex items-start gap-2 text-xs">
                           <Check
@@ -699,7 +699,7 @@ export default function AboutClientPage({ content }: AboutClientPageProps) {
                   })}
                 </div>
 
-                <div className="space-y-2.5 divide-y divide-border/60">
+                <div className="space-y-2.5 divide-y divide-border/60 min-h-[128px]">
                   {COMPARISON[compareMode].map((row) => (
                     <div key={row.label} className="pt-2.5 first:pt-0 flex items-start gap-2 text-xs sm:text-sm">
                       <Check
