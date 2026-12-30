@@ -12,37 +12,82 @@ import { Label } from '@/components/ui/Label';
 import { Textarea } from '@/components/ui/Textarea';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/Alert';
 import {
-  Terminal,
   CheckCircle,
   AlertCircle,
   ArrowLeft,
   ArrowRight,
   ChevronDown,
+  Globe,
+  Wrench,
+  Palette,
+  Layout,
+  Workflow,
+  MessageSquare,
+  Check,
 } from 'lucide-react';
 import { motion, Variants, AnimatePresence } from 'framer-motion';
 import { useAssistantStore } from '@/lib/assistant-store';
 import { IPageContentData } from '@/lib/models/PageContent';
 import { ServiceForForm } from '@/app/contact/page';
-
-const formVariants: Variants = {
-  offscreen: {
-    opacity: 0,
-    y: 50,
-  },
-  onscreen: {
-    opacity: 1,
-    y: 0,
-    transition: { type: 'spring', bounce: 0.4, duration: 0.8 },
-  },
-};
+import { cn } from '@/lib/utils';
 
 const stepVariants: Variants = {
-  hidden: { opacity: 0, x: 50 },
+  hidden: { opacity: 0, x: 24 },
   visible: { opacity: 1, x: 0 },
-  exit: { opacity: 0, x: -50 },
+  exit: { opacity: 0, x: -24 },
 };
 
-// Reusable Select component for a consistent look
+const SERVICE_OPTIONS = [
+  {
+    label: 'New Website or App',
+    value: 'new-project',
+    hint: 'Custom build from scratch',
+    description: 'Choose this if you have a new idea you want to bring to life.',
+    icon: Globe,
+  },
+  {
+    label: 'Care & Maintenance',
+    value: 'maintenance',
+    hint: 'Updates, backups & speed',
+    description: 'Select this for ongoing support for an existing website.',
+    icon: Wrench,
+  },
+  {
+    label: 'UI/UX Design',
+    value: 'ui-ux-design',
+    hint: 'Interfaces & user flows',
+    description: 'For projects focused on user experience and interface design.',
+    icon: Palette,
+  },
+  {
+    label: 'Website Redesign',
+    value: 'website-design',
+    hint: 'Modernize an existing site',
+    description: 'Need a visually stunning refresh for your website? Start here.',
+    icon: Layout,
+  },
+  {
+    label: 'Automation & AI',
+    value: 'automation',
+    hint: 'Workflows & integrations',
+    description: 'For connecting systems or automating business processes.',
+    icon: Workflow,
+  },
+  {
+    label: 'General Inquiry',
+    value: 'general',
+    hint: 'Questions or quick chat',
+    description: 'Have a different question? Let us know here.',
+    icon: MessageSquare,
+  },
+] as const;
+
+const STEPS = [
+  { num: 1, label: 'Scope' },
+  { num: 2, label: 'Details' },
+  { num: 3, label: 'Contact' },
+];
+
 const Select = ({
   id,
   name,
@@ -68,7 +113,7 @@ const Select = ({
   onMouseEnter?: (e: MouseEvent<HTMLDivElement>) => void;
   onMouseLeave?: (e: MouseEvent<HTMLDivElement>) => void;
 }) => (
-  <div className="space-y-2" onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}>
+  <div className="space-y-1.5" onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}>
     <Label htmlFor={id} className={labelClasses}>
       {label}
     </Label>
@@ -79,18 +124,17 @@ const Select = ({
         value={value}
         onChange={onChange}
         disabled={disabled}
-        className={`${className} appearance-none w-full pr-8`}
+        className={`${className} appearance-none w-full h-11 rounded-xl px-3.5 pr-9 text-sm`}
       >
         {children}
       </select>
-      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-300">
+      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-zinc-400">
         <ChevronDown className="h-4 w-4" />
       </div>
     </div>
   </div>
 );
 
-// Helper component to reduce repetition for assistant interactions
 const InteractiveField = ({
   children,
   message,
@@ -102,30 +146,23 @@ const InteractiveField = ({
 }) => {
   const setInteraction = useAssistantStore((state) => state.setInteraction);
 
-  const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
-    setInteraction(message, e.currentTarget);
-  };
-
-  const handleMouseLeave = () => {
-    setInteraction(null, null);
-  };
-
   return (
-    <div onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} className={className}>
+    <div
+      onMouseEnter={(e) => setInteraction(message, e.currentTarget)}
+      onMouseLeave={() => setInteraction(null, null)}
+      className={className}
+    >
       {children}
     </div>
   );
 };
-// The actual form component that handles state and submission
-function Form({ content, services }: { content: IPageContentData, services: ServiceForForm[] }) {
+
+function Form({ content, services }: { content: IPageContentData; services: ServiceForForm[] }) {
   const { executeRecaptcha } = useGoogleReCaptcha();
   const setInteraction = useAssistantStore((state) => state.setInteraction);
   const [currentStep, setCurrentStep] = useState(1);
 
-  // --- Dynamic Data Generation ---
   const {
-    webDevServices,
-    supportServices,
     newProjectPackages,
     maintenancePlans,
     projectBudgetRanges,
@@ -153,34 +190,55 @@ function Form({ content, services }: { content: IPageContentData, services: Serv
     const priceToValue = (price: string) => price.replace(/[^0-9-]/g, '');
 
     const projectBudgetRanges = [
-      ...webDevServices.map((s) => ({ value: priceToValue(s.price || ''), label: s.price || '' })).filter(b => b.label),
+      ...webDevServices
+        .map((s) => ({ value: priceToValue(s.price || ''), label: s.price || '' }))
+        .filter((b) => b.label),
       { value: 'flexible', label: 'Flexible' },
     ];
 
     const maintenanceBudgetRanges = [
-      ...supportServices.map((s) => ({ value: priceToValue(s.price || ''), label: s.price || '' })).filter(b => b.label),
+      ...supportServices
+        .map((s) => ({ value: priceToValue(s.price || ''), label: s.price || '' }))
+        .filter((b) => b.label),
       { value: 'flexible', label: 'Flexible' },
     ];
 
-    const projectTimelines = content.projectTimelines?.length ? content.projectTimelines : [
-      { value: '1w', label: '1 Week' }, { value: '2-3w', label: '2-3 Weeks' }, { value: '1m', label: '1 Month' },
-      { value: '2m', label: '2 Months' }, { value: '3m', label: '3 Months' }, { value: 'flexible', label: 'Flexible' }
-    ];
+    const projectTimelines = content.projectTimelines?.length
+      ? content.projectTimelines
+      : [
+          { value: '1w', label: '1 Week' },
+          { value: '2-3w', label: '2-3 Weeks' },
+          { value: '1m', label: '1 Month' },
+          { value: '2m', label: '2 Months' },
+          { value: '3m', label: '3 Months' },
+          { value: 'flexible', label: 'Flexible' },
+        ];
 
-    const maintenanceContractLengths = content.maintenanceContractLengths?.length ? content.maintenanceContractLengths : [
-      { value: 'monthly', label: 'Monthly' }, { value: 'quarterly', label: 'Quarterly (3 months)' },
-      { value: 'annually', label: 'Annually (1 year)' }, { value: 'flexible', label: 'Flexible' }
-    ];
+    const maintenanceContractLengths = content.maintenanceContractLengths?.length
+      ? content.maintenanceContractLengths
+      : [
+          { value: 'monthly', label: 'Monthly' },
+          { value: 'quarterly', label: 'Quarterly (3 months)' },
+          { value: 'annually', label: 'Annually (1 year)' },
+          { value: 'flexible', label: 'Flexible' },
+        ];
 
-    const packageToBudgetMap = new Map(webDevServices.map(s => [s.slug || s._id, priceToValue(s.price || '')]));
+    const packageToBudgetMap = new Map(webDevServices.map((s) => [s.slug || s._id, priceToValue(s.price || '')]));
     const budgetToPackageMap = new Map(Array.from(packageToBudgetMap.entries()).map(([k, v]) => [v, k]));
-    const maintenanceToBudgetMap = new Map(supportServices.map(s => [s.slug || s._id, priceToValue(s.price || '')]));
+    const maintenanceToBudgetMap = new Map(supportServices.map((s) => [s.slug || s._id, priceToValue(s.price || '')]));
     const budgetToMaintenanceMap = new Map(Array.from(maintenanceToBudgetMap.entries()).map(([k, v]) => [v, k]));
 
     return {
-      webDevServices, supportServices, newProjectPackages, maintenancePlans,
-      projectBudgetRanges, maintenanceBudgetRanges, projectTimelines, maintenanceContractLengths,
-      packageToBudgetMap, budgetToPackageMap, maintenanceToBudgetMap, budgetToMaintenanceMap
+      newProjectPackages,
+      maintenancePlans,
+      projectBudgetRanges,
+      maintenanceBudgetRanges,
+      projectTimelines,
+      maintenanceContractLengths,
+      packageToBudgetMap,
+      budgetToPackageMap,
+      maintenanceToBudgetMap,
+      budgetToMaintenanceMap,
     };
   }, [services, content]);
 
@@ -208,10 +266,6 @@ function Form({ content, services }: { content: IPageContentData, services: Serv
 
   const recaptchaContainerRef = useRef<HTMLDivElement>(null);
 
-  // This effect hook ensures that whenever the user navigates to a new step,
-  // any previous validation errors are cleared. This prevents old error
-  // messages from a failed submission attempt on one step from reappearing
-  // when the user navigates away and then back to that step.
   useEffect(() => {
     setStatus({ type: 'idle', message: '' });
   }, [currentStep]);
@@ -235,30 +289,22 @@ function Form({ content, services }: { content: IPageContentData, services: Serv
   }, []);
 
   useEffect(() => {
-    // This is a workaround to move the Google reCAPTCHA badge into the form.
-    // This should only run once on mount.
-    // The badge is rendered in a separate container by the Google script,
-    // so we poll for its existence and then move it into our desired container.
     const interval = setInterval(() => {
       const badge = document.querySelector<HTMLElement>('.grecaptcha-badge');
       if (badge) {
         clearInterval(interval);
-        // The badge is positioned fixed by default. We want it to be part of the form's layout flow.
         badge.style.position = 'static';
         if (recaptchaContainerRef.current) {
           recaptchaContainerRef.current.appendChild(badge);
         }
       }
     }, 100);
-
-    // Cleanup interval on component unmount
     return () => clearInterval(interval);
   }, []);
 
   const handleChange = (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
-    // Clear any existing validation error as soon as the user starts typing
     if (status.type === 'error') {
       setStatus({ type: 'idle', message: '' });
     }
@@ -266,101 +312,39 @@ function Form({ content, services }: { content: IPageContentData, services: Serv
     const { name, value } = e.target;
 
     if (name === 'newProjectPackage') {
-      // User changed the package, so we update the budget
       const newBudget = packageToBudgetMap.get(value) || (value === 'unsure' ? '' : formData.budget);
-      setFormData(prev => ({ ...prev, newProjectPackage: value, budget: newBudget }));
+      setFormData((prev) => ({ ...prev, newProjectPackage: value, budget: newBudget }));
     } else if (name === 'maintenancePlan') {
-      // User changed the maintenance plan, so we update the budget
       const newBudget = maintenanceToBudgetMap.get(value) || (value === 'unsure' ? '' : formData.budget);
-      setFormData(prev => ({ ...prev, maintenancePlan: value, budget: newBudget }));
+      setFormData((prev) => ({ ...prev, maintenancePlan: value, budget: newBudget }));
     } else if (name === 'budget') {
-      // User changed the budget, so we update the appropriate package/plan
       if (formData.serviceType === 'new-project') {
         const newPackage = budgetToPackageMap.get(value) || 'unsure';
-        setFormData(prev => ({ ...prev, budget: value, newProjectPackage: newPackage }));
+        setFormData((prev) => ({ ...prev, budget: value, newProjectPackage: newPackage }));
       } else if (formData.serviceType === 'maintenance') {
         const newPlan = budgetToMaintenanceMap.get(value) || 'unsure';
-        setFormData(prev => ({ ...prev, budget: value, maintenancePlan: newPlan }));
+        setFormData((prev) => ({ ...prev, budget: value, maintenancePlan: newPlan }));
       } else {
-        setFormData(prev => ({ ...prev, budget: value }));
+        setFormData((prev) => ({ ...prev, budget: value }));
       }
     } else {
-      // Handle all other form fields normally
       setFormData((prev) => ({ ...prev, [name]: value }));
     }
   };
 
   const handlePhoneChange = (value: string | undefined) => {
-    // Clear any existing validation error as soon as the user starts typing
     if (status.type === 'error') {
       setStatus({ type: 'idle', message: '' });
     }
-
-    // The PhoneInput component returns the value directly.
     setFormData((prev) => ({ ...prev, phoneNumber: value || '' }));
   };
 
   const handleEmailBlur = () => {
-    // Clear previous suggestion
     setEmailSuggestion(null);
     mailcheck.run({ email: formData.email, suggested: setEmailSuggestion });
   };
+
   const totalSteps = 3;
-
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    
-    // Final validation before submission
-    const errorMessage = validateStep(3);
-    if (errorMessage) {
-      setStatus({ type: 'error', message: errorMessage });
-      return;
-    }
-    
-    if (!executeRecaptcha) {
-      console.error('reCAPTCHA not available');
-      setStatus({ type: 'error', message: 'reCAPTCHA not available. Please try again later.' });
-      return;
-    }
-
-    setStatus({ type: 'submitting', message: 'Sending...' });
-
-    const token = await executeRecaptcha('contact_form');
-
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ ...formData, token }),
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.error || 'An unknown error occurred.');
-      }
-
-      setStatus({ type: 'success', message: result.message });
-      // Reset form and go back to step 1 after a delay
-      setFormData({ serviceType: '', newProjectPackage: '', maintenancePlan: '', websiteURL: '', budget: '', timeline: '', firstName: '', lastName: '', email: '', message: '', phoneNumber: '' });
-      setTimeout(() => {
-        // Only reset to step 1 if we are still on the last step.
-        // This prevents resetting if the user navigates back during the success message display.
-        if (currentStep === totalSteps) {
-            setCurrentStep(1);
-        }
-        setStatus({ type: 'idle', message: '' });
-      }, 4000);
-    } catch (error: any) {
-      setStatus({ type: 'error', message: error.message || 'Failed to send message. Please try again.' });
-    }
-  };
-
-  // Reusable classes for consistent styling
-  const inputClasses = "transition duration-300 ease-in-out focus:shadow-lg bg-slate-900 text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 border-slate-700 focus:border-accent";
-  const labelClasses = "text-slate-300";
 
   const validateStep = (step: number): string | null => {
     switch (step) {
@@ -376,10 +360,65 @@ function Form({ content, services }: { content: IPageContentData, services: Serv
         if (!formData.email.trim()) return 'Please enter your email address.';
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailRegex.test(formData.email)) return 'Please enter a valid email address.';
-        if (formData.phoneNumber && !isValidPhoneNumber(formData.phoneNumber)) return 'Please enter a valid phone number.';
+        if (formData.phoneNumber && !isValidPhoneNumber(formData.phoneNumber)) {
+          return 'Please enter a valid phone number.';
+        }
         break;
     }
     return null;
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    const errorMessage = validateStep(3);
+    if (errorMessage) {
+      setStatus({ type: 'error', message: errorMessage });
+      return;
+    }
+
+    if (!executeRecaptcha) {
+      setStatus({ type: 'error', message: 'reCAPTCHA not available. Please try again later.' });
+      return;
+    }
+
+    setStatus({ type: 'submitting', message: 'Sending...' });
+    const token = await executeRecaptcha('contact_form');
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, token }),
+      });
+
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.error || 'An unknown error occurred.');
+      }
+
+      setStatus({ type: 'success', message: result.message });
+      setFormData({
+        serviceType: '',
+        newProjectPackage: '',
+        maintenancePlan: '',
+        websiteURL: '',
+        budget: '',
+        timeline: '',
+        firstName: '',
+        lastName: '',
+        email: '',
+        message: '',
+        phoneNumber: '',
+      });
+      setTimeout(() => {
+        if (currentStep === totalSteps) {
+          setCurrentStep(1);
+        }
+        setStatus({ type: 'idle', message: '' });
+      }, 4000);
+    } catch (error: any) {
+      setStatus({ type: 'error', message: error.message || 'Failed to send message. Please try again.' });
+    }
   };
 
   const handleNext = () => {
@@ -388,7 +427,6 @@ function Form({ content, services }: { content: IPageContentData, services: Serv
       setStatus({ type: 'error', message: errorMessage });
       return;
     }
-
     if (currentStep < totalSteps) {
       setStatus({ type: 'idle', message: '' });
       setCurrentStep((prev) => prev + 1);
@@ -400,298 +438,526 @@ function Form({ content, services }: { content: IPageContentData, services: Serv
     setCurrentStep((prev) => Math.max(prev - 1, 1));
   };
 
-  const ServiceOption = ({
-    label,
-    value,
-    description,
-  }: { label: string; value: string; description: string }) => (
-    <motion.div
-      onClick={() => {
-        setFormData(prev => ({ ...prev, serviceType: value }));
-        if (status.type === 'error') setStatus({ type: 'idle', message: '' });
-      }}
-      className={`p-4 border rounded-lg cursor-pointer transition-colors duration-200 ${
-        formData.serviceType === value
-          ? 'bg-accent/20 border-accent ring-2 ring-accent'
-          : 'bg-slate-800/50 border-slate-700 hover:border-slate-500'
-      }`}
-      whileTap={{ scale: 0.97 }}
-      onMouseEnter={(e) => setInteraction(description, e.currentTarget)}
-      onMouseLeave={() => setInteraction(null, null)}
-    ><p className="font-semibold text-white">{label}</p></motion.div>
-  );
-
-  // Helper to determine which services are for custom quotes
-  const customQuoteServices = ['ui-ux-design', 'website-design', 'automation'];
+  const inputClasses =
+    'rounded-xl h-11 bg-white/[0.04] text-white placeholder:text-zinc-500 border border-white/15 focus:border-violet-400 focus:ring-2 focus:ring-violet-500/20 focus:outline-none transition-colors';
+  const labelClasses = 'text-xs font-medium text-zinc-300';
 
   return (
-    <>
-      <motion.div
-        className="relative w-full max-w-lg mx-auto p-6 sm:p-8 rounded-2xl bg-black dark:bg-slate-800 backdrop-blur-xl border border-white/10 dark:border-slate-700 shadow-2xl shadow-black/20 dark:shadow-black/50 overflow-hidden"
-        initial="offscreen"
-        whileInView="onscreen"        
-        viewport={{ once: false, amount: 0.3 }}
-        variants={formVariants}
-      >
-        <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden">
-          {/* Shimmer effect for dark backgrounds */}
-          <div className="absolute top-0 left-[-100%] w-[200%] h-full bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-25 animate-light-shimmer"></div>
-        </div>
-        <form onSubmit={handleSubmit} className="relative z-10">
-          {/* Progress Bar and Step Counter */}
-          <div className="mb-8">
-            <p className="text-sm font-semibold text-center text-accent mb-2">
-              Step {currentStep} of {totalSteps}
-            </p>
-            <div className="relative h-1 w-full bg-slate-700 rounded-full">
-              <motion.div
-                className="absolute top-0 left-0 h-full bg-accent rounded-full"
-                animate={{ width: `${((currentStep - 1) / (totalSteps - 1)) * 100}%` }}
-                transition={{ ease: 'easeInOut', duration: 0.5 }}
-              />
-            </div>
-          </div>
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+      className="relative w-full rounded-3xl bg-[#09090d] text-white border border-white/15 shadow-2xl overflow-hidden"
+    >
+      {/* Top Hairline Brand Accent + Soft Ambient Glow */}
+      <div
+        className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-violet-400/70 to-transparent"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(65% 40% at 50% 0%, rgba(139,92,246,0.12), rgba(244,63,94,0.05) 55%, transparent 80%)',
+        }}
+        aria-hidden="true"
+      />
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentStep}
-              variants={stepVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              transition={{ type: 'tween', ease: 'easeInOut', duration: 0.4 }}
-              className="space-y-6 min-h-[320px]" // Set a min-height to prevent layout shifts
-            >
-              {currentStep === 1 && (
-                <div className="space-y-4">
-                  <h3 className="text-xl font-bold text-white text-center">{content.contactFormStep1Heading ?? 'What can we help you with?'}</h3>
-                  <ServiceOption label="A New Website or Application" value="new-project" description="Choose this if you have a new idea you want to bring to life." />
-                  <ServiceOption label="Website Support & Maintenance" value="maintenance" description="Select this for ongoing support for an existing website." />
-                  <ServiceOption label="UI/UX Design" value="ui-ux-design" description="For projects focused on user experience and interface design." />
-                  <ServiceOption label="Website Design" value="website-design" description="Need a visually stunning design for your website? Start here." />
-                  <ServiceOption label="Automation & Integration" value="automation" description="For connecting systems or automating business processes." />
-                  <ServiceOption label="General Inquiry" value="general" description="Have a different question? Let us know here." />
+      <form onSubmit={handleSubmit} className="relative z-10 p-5 sm:p-8">
+        {/* Modern 3-Step Pill Indicator */}
+        <div className="mb-6">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            {STEPS.map((s) => {
+              const isCurrent = currentStep === s.num;
+              const isDone = currentStep > s.num;
+              return (
+                <div key={s.num} className="flex items-center gap-2">
+                  <span
+                    className={cn(
+                      'flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-mono font-semibold border transition-colors',
+                      isCurrent
+                        ? 'border-violet-400 bg-violet-500/20 text-white'
+                        : isDone
+                        ? 'border-emerald-400/60 bg-emerald-500/15 text-emerald-300'
+                        : 'border-white/15 bg-white/[0.04] text-zinc-500'
+                    )}
+                  >
+                    {isDone ? <Check className="w-3.5 h-3.5" /> : `0${s.num}`}
+                  </span>
+                  <span
+                    className={cn(
+                      'text-xs font-medium transition-colors',
+                      isCurrent ? 'text-white' : isDone ? 'text-zinc-300' : 'text-zinc-500'
+                    )}
+                  >
+                    {s.label}
+                  </span>
                 </div>
-              )}
+              );
+            })}
+          </div>
+          <div className="relative h-1 w-full bg-white/10 rounded-full overflow-hidden">
+            <motion.div
+              className="h-full rounded-full bg-gradient-to-r from-rose-400 via-violet-400 to-sky-400"
+              animate={{ width: `${(currentStep / totalSteps) * 100}%` }}
+              transition={{ ease: [0.16, 1, 0.3, 1], duration: 0.45 }}
+            />
+          </div>
+        </div>
 
-              {currentStep === 2 && (
-                <div className="space-y-4">
-                  <h3 className="text-xl font-bold text-white text-center mb-4">{content.contactFormStep2Heading ?? 'Tell us more'}</h3>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentStep}
+            variants={stepVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            transition={{ type: 'tween', ease: [0.16, 1, 0.3, 1], duration: 0.3 }}
+            className="min-h-[300px]"
+          >
+            {currentStep === 1 && (
+              <div>
+                <h3 className="text-lg sm:text-xl font-bold text-white mb-1">
+                  {content.contactFormStep1Heading ?? 'What are we building?'}
+                </h3>
+                <p className="text-xs sm:text-sm text-zinc-400 mb-4">
+                  Pick the option that best fits your project.
+                </p>
 
-                  {formData.serviceType === 'maintenance' && (
-                    <div className="space-y-4 animate-fade-in-up">
-                      <InteractiveField message="Select the maintenance plan that best fits your needs.">
-                        <Select id="maintenancePlan" name="maintenancePlan" value={formData.maintenancePlan} onChange={handleChange} disabled={status.type === 'submitting'} className={inputClasses} label="Which plan are you considering?" labelClasses={labelClasses}>
-                          <option value="" disabled>Select a plan...</option>
-                          {maintenancePlans.map(plan => <option key={plan.value} value={plan.value}>{plan.label}</option>)}
-                        </Select>
-                      </InteractiveField>
-                      <InteractiveField message="Enter the URL of the website that needs maintenance." className="space-y-2">
-                        <Label htmlFor="websiteURL" className={labelClasses}>Current Website URL (if any)</Label>
-                        <Input id="websiteURL" name="websiteURL" type="url" placeholder="https://example.com" value={formData.websiteURL} onChange={handleChange} disabled={status.type === 'submitting'} className={inputClasses} />
-                      </InteractiveField>
-                    </div>
-                  )}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+                  {SERVICE_OPTIONS.map((opt) => {
+                    const Icon = opt.icon;
+                    const selected = formData.serviceType === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => {
+                          setFormData((prev) => ({ ...prev, serviceType: opt.value }));
+                          if (status.type === 'error') setStatus({ type: 'idle', message: '' });
+                        }}
+                        onMouseEnter={(e) => setInteraction(opt.description, e.currentTarget)}
+                        onMouseLeave={() => setInteraction(null, null)}
+                        className={cn(
+                          'group text-left rounded-2xl border p-3.5 transition-colors duration-200 flex items-start gap-3',
+                          selected
+                            ? 'border-violet-400/60 bg-gradient-to-br from-rose-500/15 via-violet-500/15 to-sky-500/10 text-white'
+                            : 'border-white/10 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.06] text-zinc-200'
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            'mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-xl border transition-colors',
+                            selected
+                              ? 'border-violet-400/50 bg-violet-500/20 text-white'
+                              : 'border-white/10 bg-white/[0.04] text-zinc-400 group-hover:text-white'
+                          )}
+                        >
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold leading-tight">{opt.label}</p>
+                          <p className="mt-0.5 text-[11px] text-zinc-400 truncate">{opt.hint}</p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
-                  {formData.serviceType === 'new-project' && (
-                    <div className="space-y-4 animate-fade-in-up">
-                      <InteractiveField message="Choose the package that most closely matches your project scope.">
-                        <Select id="newProjectPackage" name="newProjectPackage" value={formData.newProjectPackage} onChange={handleChange} disabled={status.type === 'submitting'} className={inputClasses} label="Which package are you considering?" labelClasses={labelClasses}>
-                          <option value="" disabled>Select a package...</option>
-                          {newProjectPackages.map(pkg => <option key={pkg.value} value={pkg.value}>{pkg.label}</option>)}
-                        </Select>
-                      </InteractiveField>
-                    </div>
-                  )}
+            {currentStep === 2 && (
+              <div className="space-y-4">
+                <div>
+                  <h3 className="text-lg sm:text-xl font-bold text-white mb-1">
+                    {content.contactFormStep2Heading ?? 'Tell us about your project'}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-zinc-400">
+                    Share your goals, timeline, or any features you have in mind.
+                  </p>
+                </div>
 
-                  {/* Conditional Budget & Timeline/Contract Length fields */}
-                  {(formData.serviceType === 'new-project' || formData.serviceType === 'maintenance') && (
-                    <div className="grid sm:grid-cols-2 gap-4 animate-fade-in-up">
-                      {formData.serviceType === 'new-project' ? (
-                        <>
-                          <InteractiveField message="Give us an idea of your budget. This helps us tailor our proposal.">
-                            <Select id="budget" name="budget" value={formData.budget} onChange={handleChange} disabled={status.type === 'submitting'} className={inputClasses} label="Project Budget" labelClasses={labelClasses}>
-                              <option value="" disabled>Select a range...</option>
-                              {projectBudgetRanges.map(range => <option key={range.value} value={range.value}>{range.label}</option>)}
-                            </Select>
-                          </InteractiveField>
-                          <InteractiveField message="Let us know your ideal timeframe for project completion.">
-                            <Select id="timeline" name="timeline" value={formData.timeline} onChange={handleChange} disabled={status.type === 'submitting'} className={inputClasses} label="Project Timeline" labelClasses={labelClasses}>
-                              <option value="" disabled>Select a timeline...</option>
-                              {projectTimelines.map(time => <option key={time.value} value={time.value}>{time.label}</option>)}
-                            </Select>
-                          </InteractiveField>
-                        </>
-                      ) : (
-                        <>
-                          <InteractiveField message="Select your preferred monthly budget for ongoing support.">
-                            <Select id="budget" name="budget" value={formData.budget} onChange={handleChange} disabled={status.type === 'submitting'} className={inputClasses} label="Monthly Budget" labelClasses={labelClasses}>
-                              <option value="" disabled>Select a range...</option>
-                              {maintenanceBudgetRanges.map(range => <option key={range.value} value={range.value}>{range.label}</option>)}
-                            </Select>
-                          </InteractiveField>
-                          <InteractiveField message="Choose how long you'd like to engage our maintenance services.">
-                            <Select id="timeline" name="timeline" value={formData.timeline} onChange={handleChange} disabled={status.type === 'submitting'} className={inputClasses} label="Contract Length" labelClasses={labelClasses}>
-                              <option value="" disabled>Select a length...</option>
-                              {maintenanceContractLengths.map(time => <option key={time.value} value={time.value}>{time.label}</option>)}
-                            </Select>
-                          </InteractiveField>
-                        </>
-                      )}
-                    </div>
-                  )}
+                {formData.serviceType === 'maintenance' && (
+                  <div className="space-y-3.5">
+                    <InteractiveField message="Select the maintenance plan that best fits your needs.">
+                      <Select
+                        id="maintenancePlan"
+                        name="maintenancePlan"
+                        value={formData.maintenancePlan}
+                        onChange={handleChange}
+                        disabled={status.type === 'submitting'}
+                        className={inputClasses}
+                        label="Care Plan"
+                        labelClasses={labelClasses}
+                      >
+                        <option value="" disabled className="bg-zinc-900">
+                          Select a plan...
+                        </option>
+                        {maintenancePlans.map((plan) => (
+                          <option key={plan.value} value={plan.value} className="bg-zinc-900">
+                            {plan.label}
+                          </option>
+                        ))}
+                      </Select>
+                    </InteractiveField>
+                    <InteractiveField
+                      message="Enter the URL of the website that needs maintenance."
+                      className="space-y-1.5"
+                    >
+                      <Label htmlFor="websiteURL" className={labelClasses}>
+                        Current Website URL (optional)
+                      </Label>
+                      <Input
+                        id="websiteURL"
+                        name="websiteURL"
+                        type="url"
+                        placeholder="https://example.com"
+                        value={formData.websiteURL}
+                        onChange={handleChange}
+                        disabled={status.type === 'submitting'}
+                        className={inputClasses}
+                      />
+                    </InteractiveField>
+                  </div>
+                )}
 
-                  {/* Message field is common for all service types in step 2 */}
-                  <InteractiveField message="Please provide as much detail as possible about your project or question." className="space-y-2">
-                    <Label htmlFor="message" className={labelClasses}>
-                      {formData.serviceType === 'general' ? 'Your Message' : 'Any additional details?'}
-                    </Label>
-                    <Textarea
-                      id="message"
-                      name="message"
-                      placeholder="Tell us about your project, ideas, or any questions you have..."
-                      required
-                      rows={formData.serviceType === 'general' ? 8 : 4}
-                      value={formData.message}
+                {formData.serviceType === 'new-project' && (
+                  <InteractiveField message="Choose the package that most closely matches your project scope.">
+                    <Select
+                      id="newProjectPackage"
+                      name="newProjectPackage"
+                      value={formData.newProjectPackage}
                       onChange={handleChange}
                       disabled={status.type === 'submitting'}
-                      className={`${inputClasses} resize-none`}
+                      className={inputClasses}
+                      label="Package"
+                      labelClasses={labelClasses}
+                    >
+                      <option value="" disabled className="bg-zinc-900">
+                        Select a package...
+                      </option>
+                      {newProjectPackages.map((pkg) => (
+                        <option key={pkg.value} value={pkg.value} className="bg-zinc-900">
+                          {pkg.label}
+                        </option>
+                      ))}
+                    </Select>
+                  </InteractiveField>
+                )}
+
+                {(formData.serviceType === 'new-project' || formData.serviceType === 'maintenance') && (
+                  <div className="grid sm:grid-cols-2 gap-3.5">
+                    {formData.serviceType === 'new-project' ? (
+                      <>
+                        <InteractiveField message="Give us an idea of your budget. This helps us tailor our proposal.">
+                          <Select
+                            id="budget"
+                            name="budget"
+                            value={formData.budget}
+                            onChange={handleChange}
+                            disabled={status.type === 'submitting'}
+                            className={inputClasses}
+                            label="Estimated Budget"
+                            labelClasses={labelClasses}
+                          >
+                            <option value="" disabled className="bg-zinc-900">
+                              Select a range...
+                            </option>
+                            {projectBudgetRanges.map((range) => (
+                              <option key={range.value} value={range.value} className="bg-zinc-900">
+                                {range.label}
+                              </option>
+                            ))}
+                          </Select>
+                        </InteractiveField>
+                        <InteractiveField message="Let us know your ideal timeframe for project completion.">
+                          <Select
+                            id="timeline"
+                            name="timeline"
+                            value={formData.timeline}
+                            onChange={handleChange}
+                            disabled={status.type === 'submitting'}
+                            className={inputClasses}
+                            label="Target Timeline"
+                            labelClasses={labelClasses}
+                          >
+                            <option value="" disabled className="bg-zinc-900">
+                              Select a timeline...
+                            </option>
+                            {projectTimelines.map((time) => (
+                              <option key={time.value} value={time.value} className="bg-zinc-900">
+                                {time.label}
+                              </option>
+                            ))}
+                          </Select>
+                        </InteractiveField>
+                      </>
+                    ) : (
+                      <>
+                        <InteractiveField message="Select your preferred monthly budget for ongoing support.">
+                          <Select
+                            id="budget"
+                            name="budget"
+                            value={formData.budget}
+                            onChange={handleChange}
+                            disabled={status.type === 'submitting'}
+                            className={inputClasses}
+                            label="Monthly Budget"
+                            labelClasses={labelClasses}
+                          >
+                            <option value="" disabled className="bg-zinc-900">
+                              Select a range...
+                            </option>
+                            {maintenanceBudgetRanges.map((range) => (
+                              <option key={range.value} value={range.value} className="bg-zinc-900">
+                                {range.label}
+                              </option>
+                            ))}
+                          </Select>
+                        </InteractiveField>
+                        <InteractiveField message="Choose how long you'd like to engage our maintenance services.">
+                          <Select
+                            id="timeline"
+                            name="timeline"
+                            value={formData.timeline}
+                            onChange={handleChange}
+                            disabled={status.type === 'submitting'}
+                            className={inputClasses}
+                            label="Plan Length"
+                            labelClasses={labelClasses}
+                          >
+                            <option value="" disabled className="bg-zinc-900">
+                              Select a length...
+                            </option>
+                            {maintenanceContractLengths.map((time) => (
+                              <option key={time.value} value={time.value} className="bg-zinc-900">
+                                {time.label}
+                              </option>
+                            ))}
+                          </Select>
+                        </InteractiveField>
+                      </>
+                    )}
+                  </div>
+                )}
+
+                <InteractiveField
+                  message="Please provide as much detail as possible about your project or question."
+                  className="space-y-1.5"
+                >
+                  <Label htmlFor="message" className={labelClasses}>
+                    {formData.serviceType === 'general' ? 'Your Message' : 'Project Details'}
+                  </Label>
+                  <Textarea
+                    id="message"
+                    name="message"
+                    placeholder="Tell us about your business, goals, or any questions..."
+                    required
+                    rows={formData.serviceType === 'general' ? 6 : 3}
+                    value={formData.message}
+                    onChange={handleChange}
+                    disabled={status.type === 'submitting'}
+                    className="rounded-xl bg-white/[0.04] text-white placeholder:text-zinc-500 border border-white/15 focus:border-violet-400 focus:ring-2 focus:ring-violet-500/20 focus:outline-none resize-none transition-colors"
+                  />
+                </InteractiveField>
+              </div>
+            )}
+
+            {currentStep === 3 && (
+              <div className="space-y-4">
+                <div>
+                  <h3 className="text-lg sm:text-xl font-bold text-white mb-1">
+                    {content.contactFormStep3Heading ?? 'Where should we reply?'}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-zinc-400">
+                    We’ll send your clear TTD quote and next steps within 24 hours.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <InteractiveField message="Please enter your first name." className="space-y-1.5">
+                    <Label htmlFor="firstName" className={labelClasses}>
+                      First Name
+                    </Label>
+                    <Input
+                      id="firstName"
+                      name="firstName"
+                      type="text"
+                      placeholder="Jordan"
+                      required
+                      value={formData.firstName}
+                      onChange={handleChange}
+                      disabled={status.type === 'submitting'}
+                      className={inputClasses}
+                    />
+                  </InteractiveField>
+                  <InteractiveField message="Please enter your last name." className="space-y-1.5">
+                    <Label htmlFor="lastName" className={labelClasses}>
+                      Last Name
+                    </Label>
+                    <Input
+                      id="lastName"
+                      name="lastName"
+                      type="text"
+                      placeholder="Smith"
+                      required
+                      value={formData.lastName}
+                      onChange={handleChange}
+                      disabled={status.type === 'submitting'}
+                      className={inputClasses}
                     />
                   </InteractiveField>
                 </div>
-              )}
 
-              {currentStep === 3 && (
-                <div className="space-y-4">
-                  <h3 className="text-xl font-bold text-white text-center mb-4">{content.contactFormStep3Heading ?? 'Your Contact Information'}</h3>
-                  <InteractiveField message="Please enter your first name." className="space-y-2">
-                      <Label htmlFor="firstName" className={labelClasses}>First Name</Label>
-                      <Input id="firstName" name="firstName" type="text" placeholder="John" required value={formData.firstName} onChange={handleChange} disabled={status.type === 'submitting'} className={inputClasses} />
-                  </InteractiveField>
-                  <InteractiveField message="Please enter your last name." className="space-y-2">
-                      <Label htmlFor="lastName" className={labelClasses}>Last Name</Label>
-                      <Input id="lastName" name="lastName" type="text" placeholder="Doe" required value={formData.lastName} onChange={handleChange} disabled={status.type === 'submitting'} className={inputClasses} />
-                  </InteractiveField>
-                  <InteractiveField message="We'll use this email to get back to you." className="space-y-2">
-                    <Label htmlFor="email" className={labelClasses}>Email Address</Label>
-                    <Input id="email" name="email" type="email" placeholder="you@example.com" required value={formData.email} onChange={handleChange} onBlur={handleEmailBlur} disabled={status.type === 'submitting'} className={inputClasses} />
-                  </InteractiveField>
-                  <InteractiveField message="Optional: Provide a phone number for easier contact." className="space-y-2 ContactFormPhoneInput">
-                    <Label htmlFor="phoneNumber" className={labelClasses}>Phone Number (Optional)</Label>
-                    <PhoneInput
-                      id="phoneNumber"
-                      name="phoneNumber"
-                      placeholder="Enter phone number"
-                      value={formData.phoneNumber}
-                      onChange={handlePhoneChange}
-                      disabled={status.type === 'submitting'}
-                      // The custom CSS in globals.css will style the input.
-                      // The className prop is removed to let the library handle its own layout.
-                    />
-                  </InteractiveField>                </div>
-              )}
-            </motion.div>
-          </AnimatePresence>
+                <InteractiveField message="We'll use this email to get back to you." className="space-y-1.5">
+                  <Label htmlFor="email" className={labelClasses}>
+                    Email Address
+                  </Label>
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                    placeholder="you@company.com"
+                    required
+                    value={formData.email}
+                    onChange={handleChange}
+                    onBlur={handleEmailBlur}
+                    disabled={status.type === 'submitting'}
+                    className={inputClasses}
+                  />
+                </InteractiveField>
 
-          {/* Status Messages */}
-          {emailSuggestion && (
-            <div className="my-2 text-center text-sm">
-              <span className="text-slate-400">Did you mean </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setFormData(prev => ({ ...prev, email: emailSuggestion.full }));
-                  setEmailSuggestion(null);
-                }}
-                className="font-semibold text-accent hover:underline"
-              >
-                {emailSuggestion.full}
-              </button>?
-            </div>
-          )}
-          <div className="mt-6 min-h-[80px]">
-            {status.type === 'success' && (
-              <Alert className="bg-green-900/40 border-green-500/30 text-green-300">
-                <CheckCircle className="h-4 w-4 text-green-500" />
-                <AlertTitle>Success!</AlertTitle>
-                <AlertDescription>{status.message}</AlertDescription>
-              </Alert>
+                <InteractiveField
+                  message="Optional: Provide a WhatsApp or phone number for faster contact."
+                  className="space-y-1.5 ContactFormPhoneInput"
+                >
+                  <Label htmlFor="phoneNumber" className={labelClasses}>
+                    WhatsApp / Phone (Optional)
+                  </Label>
+                  <PhoneInput
+                    id="phoneNumber"
+                    name="phoneNumber"
+                    placeholder="Enter phone number"
+                    value={formData.phoneNumber}
+                    onChange={handlePhoneChange}
+                    disabled={status.type === 'submitting'}
+                  />
+                </InteractiveField>
+              </div>
             )}
+          </motion.div>
+        </AnimatePresence>
 
-            {status.type === 'error' && (
-              <Alert variant="destructive" className="bg-red-900/40 border-red-500/30 text-red-300">
-                <AlertCircle className="h-4 w-4 text-red-500" />
-                <AlertTitle>Error</AlertTitle>
-                <AlertDescription>{status.message}</AlertDescription>
-              </Alert>
-            )}
-          </div>
-          {/* reCAPTCHA Notice */}
-          <p className="text-xs text-slate-500 text-center mt-4">
-            This site is protected by reCAPTCHA and the Google{' '}
-            <a
-              href="https://policies.google.com/privacy"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline hover:text-slate-300"
+        {/* Email Typo Suggestion */}
+        {emailSuggestion && (
+          <div className="mt-3 text-center text-xs">
+            <span className="text-zinc-400">Did you mean </span>
+            <button
+              type="button"
+              onClick={() => {
+                setFormData((prev) => ({ ...prev, email: emailSuggestion.full }));
+                setEmailSuggestion(null);
+              }}
+              className="font-semibold text-violet-400 hover:underline"
             >
-              Privacy Policy
-            </a>{' '}
-            and <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-300">Terms of Service</a> apply.
-          </p>
-
-          {/* Navigation Buttons */}
-          <div className="mt-6 flex items-center justify-between">
-            {/* Wrapper to constrain the size of the reCAPTCHA badge. This prevents
-                the original un-transformed size from pushing other elements off-screen. */}
-            <div className="w-[128px] h-[30px] sm:w-[172px] sm:h-[40px] overflow-hidden">
-              <div
-                ref={recaptchaContainerRef}
-                className="transform scale-50 sm:scale-[0.67] origin-top-left"
-              />
-            </div>
-            <div className="flex items-center gap-x-2">
-              <InteractiveField message="Go back to the previous step.">
-                <Button
-                  type="button"
-                  variant="ghost"
-                  onClick={handleBack}
-                  className={`transition-opacity duration-300 ${
-                    currentStep === 1 ? 'opacity-0 pointer-events-none' : 'opacity-100'
-                  }`}
-                  disabled={status.type === 'submitting'}
-                >
-                  <ArrowLeft className="mr-2 h-4 w-4 hidden sm:inline-block" />
-                  Back
-                </Button>
-              </InteractiveField>
-              <InteractiveField message={currentStep === totalSteps ? 'Submit your inquiry to our team.' : 'Proceed to the next step.'}>
-                <Button
-                  type={currentStep === totalSteps ? 'submit' : 'button'}
-                  onClick={currentStep < totalSteps ? handleNext : undefined}
-                  className="transition-transform duration-300 ease-in-out hover:scale-105 active:scale-95"
-                  disabled={status.type === 'submitting'}
-                >
-                  {status.type === 'submitting'
-                    ? 'Sending...'
-                    : currentStep === totalSteps
-                    ? 'Submit'
-                    : <>
-                        Next
-                        <ArrowRight className="ml-2 h-4 w-4 hidden sm:inline-block" />
-                      </>}
-                </Button>
-              </InteractiveField>
-            </div>
+              {emailSuggestion.full}
+            </button>
+            ?
           </div>
-        </form>
-      </motion.div>
-    </>
+        )}
+
+        {/* Status Feedback */}
+        {status.type !== 'idle' && status.type !== 'submitting' && (
+          <div className="mt-4">
+            {status.type === 'success' && (
+              <Alert className="bg-emerald-500/10 border-emerald-500/30 text-emerald-300 rounded-xl">
+                <CheckCircle className="h-4 w-4 text-emerald-400" />
+                <AlertTitle>Sent!</AlertTitle>
+                <AlertDescription>{status.message}</AlertDescription>
+              </Alert>
+            )}
+            {status.type === 'error' && (
+              <Alert variant="destructive" className="bg-rose-500/10 border-rose-500/30 text-rose-300 rounded-xl">
+                <AlertCircle className="h-4 w-4 text-rose-400" />
+                <AlertTitle>Check details</AlertTitle>
+                <AlertDescription>{status.message}</AlertDescription>
+              </Alert>
+            )}
+          </div>
+        )}
+
+        {/* Navigation Footer */}
+        <div className="mt-6 pt-5 border-t border-white/10 flex items-center justify-between gap-3">
+          <div className="w-[120px] h-[28px] sm:w-[160px] sm:h-[36px] overflow-hidden opacity-75">
+            <div ref={recaptchaContainerRef} className="transform scale-50 sm:scale-[0.65] origin-top-left" />
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            {currentStep > 1 && (
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={handleBack}
+                disabled={status.type === 'submitting'}
+                className="rounded-full px-4 h-10 text-xs sm:text-sm text-zinc-300 hover:text-white hover:bg-white/10"
+              >
+                <ArrowLeft className="mr-1.5 h-3.5 w-3.5" />
+                Back
+              </Button>
+            )}
+
+            <Button
+              type={currentStep === totalSteps ? 'submit' : 'button'}
+              onClick={currentStep < totalSteps ? handleNext : undefined}
+              disabled={status.type === 'submitting'}
+              className="rounded-full px-6 h-10 text-xs sm:text-sm font-semibold bg-gradient-to-r from-rose-500 to-violet-600 text-white hover:opacity-95 shadow-md shadow-violet-500/20 border-0"
+            >
+              {status.type === 'submitting' ? (
+                'Sending...'
+              ) : currentStep === totalSteps ? (
+                'Send Inquiry'
+              ) : (
+                <>
+                  Continue
+                  <ArrowRight className="ml-1.5 h-3.5 w-3.5 animate-arrow-nudge" />
+                </>
+              )}
+            </Button>
+          </div>
+        </div>
+
+        <p className="text-[11px] text-zinc-500 text-center mt-4">
+          Protected by reCAPTCHA ·{' '}
+          <a
+            href="https://policies.google.com/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-zinc-300"
+          >
+            Privacy
+          </a>{' '}
+          &amp;{' '}
+          <a
+            href="https://policies.google.com/terms"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-zinc-300"
+          >
+            Terms
+          </a>
+        </p>
+      </form>
+    </motion.div>
   );
 }
 
-// The main component that wraps the form with the reCAPTCHA provider
-export default function ContactForm({ content, services }: { content: IPageContentData, services: ServiceForForm[] }) {
+export default function ContactForm({
+  content,
+  services,
+}: {
+  content: IPageContentData;
+  services: ServiceForForm[];
+}) {
   return (
     <GoogleReCaptchaProvider reCaptchaKey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!}>
       <Form content={content} services={services} />
