@@ -463,10 +463,10 @@ function Form({ content, services }: { content: IPageContentData; services: Serv
         aria-hidden="true"
       />
 
-      <form onSubmit={handleSubmit} className="relative z-10 p-5 sm:p-8">
+      <form onSubmit={handleSubmit} className="relative z-10 p-4 sm:p-8">
         {/* Modern 3-Step Pill Indicator */}
-        <div className="mb-6">
-          <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="mb-4 sm:mb-6">
+          <div className="flex items-center justify-between gap-2 mb-2.5 sm:mb-3">
             {STEPS.map((s) => {
               const isCurrent = currentStep === s.num;
               const isDone = currentStep > s.num;
@@ -513,18 +513,18 @@ function Form({ content, services }: { content: IPageContentData; services: Serv
             animate="visible"
             exit="exit"
             transition={{ type: 'tween', ease: [0.16, 1, 0.3, 1], duration: 0.3 }}
-            className="min-h-[300px]"
+            className="min-h-[240px] sm:min-h-[300px]"
           >
             {currentStep === 1 && (
               <div>
-                <h3 className="text-lg sm:text-xl font-bold text-white mb-1">
+                <h3 className="text-base sm:text-xl font-bold text-white mb-0.5 sm:mb-1">
                   {content.contactFormStep1Heading ?? 'What are we building?'}
                 </h3>
-                <p className="text-xs sm:text-sm text-zinc-400 mb-4">
+                <p className="text-xs sm:text-sm text-zinc-400 mb-3 sm:mb-4">
                   Pick the option that best fits your project.
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+                <div className="grid grid-cols-2 gap-2 sm:gap-3">
                   {SERVICE_OPTIONS.map((opt) => {
                     const Icon = opt.icon;
                     const selected = formData.serviceType === opt.value;
@@ -539,7 +539,7 @@ function Form({ content, services }: { content: IPageContentData; services: Serv
                         onMouseEnter={(e) => setInteraction(opt.description, e.currentTarget)}
                         onMouseLeave={() => setInteraction(null, null)}
                         className={cn(
-                          'group text-left rounded-2xl border p-3.5 transition-colors duration-200 flex items-start gap-3',
+                          'group text-left rounded-xl sm:rounded-2xl border p-2.5 sm:p-3.5 transition-colors duration-200 flex items-start gap-2 sm:gap-3',
                           selected
                             ? 'border-violet-400/60 bg-gradient-to-br from-rose-500/15 via-violet-500/15 to-sky-500/10 text-white'
                             : 'border-white/10 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.06] text-zinc-200'
@@ -547,17 +547,17 @@ function Form({ content, services }: { content: IPageContentData; services: Serv
                       >
                         <span
                           className={cn(
-                            'mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-xl border transition-colors',
+                            'mt-0.5 flex h-7 w-7 sm:h-8 sm:w-8 flex-shrink-0 items-center justify-center rounded-lg sm:rounded-xl border transition-colors',
                             selected
                               ? 'border-violet-400/50 bg-violet-500/20 text-white'
                               : 'border-white/10 bg-white/[0.04] text-zinc-400 group-hover:text-white'
                           )}
                         >
-                          <Icon className="h-4 w-4" />
+                          <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                         </span>
                         <div className="min-w-0">
-                          <p className="text-sm font-semibold leading-tight">{opt.label}</p>
-                          <p className="mt-0.5 text-[11px] text-zinc-400 truncate">{opt.hint}</p>
+                          <p className="text-xs sm:text-sm font-semibold leading-tight">{opt.label}</p>
+                          <p className="hidden sm:block mt-0.5 text-[11px] text-zinc-400 truncate">{opt.hint}</p>
                         </div>
                       </button>
                     );
@@ -646,7 +646,7 @@ function Form({ content, services }: { content: IPageContentData; services: Serv
                 )}
 
                 {(formData.serviceType === 'new-project' || formData.serviceType === 'maintenance') && (
-                  <div className="grid sm:grid-cols-2 gap-3.5">
+                  <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
                     {formData.serviceType === 'new-project' ? (
                       <>
                         <InteractiveField message="Give us an idea of your budget. This helps us tailor our proposal.">
@@ -774,7 +774,7 @@ function Form({ content, services }: { content: IPageContentData; services: Serv
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
                   <InteractiveField message="Please enter your first name." className="space-y-1.5">
                     <Label htmlFor="firstName" className={labelClasses}>
                       First Name
@@ -887,7 +887,7 @@ function Form({ content, services }: { content: IPageContentData; services: Serv
         )}
 
         {/* Navigation Footer */}
-        <div className="mt-6 pt-5 border-t border-white/10 flex items-center justify-between gap-3">
+        <div className="mt-4 pt-3.5 sm:mt-6 sm:pt-5 border-t border-white/10 flex items-center justify-between gap-2 sm:gap-3">
           <div className="w-[120px] h-[28px] sm:w-[160px] sm:h-[36px] overflow-hidden opacity-75">
             <div ref={recaptchaContainerRef} className="transform scale-50 sm:scale-[0.65] origin-top-left" />
           </div>
