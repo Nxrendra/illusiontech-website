@@ -38,7 +38,7 @@ export default function ContactClientPage({ content, services }: ContactClientPa
         aria-hidden="true"
       />
 
-      <section className="relative z-10 pt-24 pb-16 sm:pt-32 sm:pb-24">
+      <section className="snap-section relative z-10 min-h-[100svh] md:min-h-screen flex flex-col justify-center pt-20 pb-10 sm:pt-28 sm:pb-14">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             {/* Left Column: Direct Intro & Quick Channels */}

@@ -94,7 +94,7 @@ const legalLinks = [
 
 export default function Footer() {
   const pathname = usePathname();
-  const isHome = pathname === '/' || pathname === '/about';
+  const isHome = pathname === '/' || pathname === '/about' || pathname === '/contact';
   const setInteraction = useAssistantStore((state) => state.setInteraction);
   const [email, setEmail] = useState('');
   const [formState, setFormState] = useState({
