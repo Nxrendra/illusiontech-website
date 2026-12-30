@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence, animate } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
-import { ArrowRight, Check, Plus, Clock, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Check, Plus, Clock, Sparkles, ShieldCheck } from 'lucide-react';
 
-const PACKAGES = [
+const PROJECT_PACKAGES = [
   {
     id: 'launchpad',
     tab: 'Launchpad',
@@ -14,7 +14,8 @@ const PACKAGES = [
     slug: 'solo-showcase',
     basePrice: 1200,
     timeline: '5–7 days',
-    idealFor: 'Freelancers, creators & local services',
+    idealFor: 'Freelancers & micro-businesses',
+    popular: false,
     includes: [
       'Custom mobile-first single-page layout',
       'Direct WhatsApp & contact lead form',
@@ -23,12 +24,13 @@ const PACKAGES = [
   },
   {
     id: 'starter',
-    tab: 'Business',
+    tab: 'Business Starter',
     name: 'Business Starter',
     slug: 'starter',
     basePrice: 2500,
     timeline: '2–3 weeks',
-    idealFor: 'Growing companies needing 3–5 pages',
+    idealFor: 'Growing teams needing 3–5 pages',
+    popular: true,
     includes: [
       'Up to 5 custom-designed pages',
       'Easy CMS editing + WhatsApp/lead capture',
@@ -37,12 +39,13 @@ const PACKAGES = [
   },
   {
     id: 'ecommerce',
-    tab: 'Store',
+    tab: 'E-Commerce',
     name: 'E-Commerce Store',
     slug: 'business',
     basePrice: 4500,
     timeline: '3–5 weeks',
-    idealFor: 'Brands ready to sell products 24/7',
+    idealFor: 'Brands ready to sell online 24/7',
+    popular: false,
     includes: [
       'Full storefront, cart & order dashboard',
       'WiPay, Stripe & bank transfer checkout',
@@ -51,16 +54,65 @@ const PACKAGES = [
   },
   {
     id: 'custom',
-    tab: 'Custom',
+    tab: 'Omega Suite',
     name: 'Omega Suite',
     slug: 'pro',
     basePrice: 7500,
     timeline: '4–8+ weeks',
-    idealFor: 'Portals, booking engines & custom apps',
+    idealFor: 'Custom portals, booking & SaaS apps',
+    popular: false,
     includes: [
       'Bespoke platform & user role permissions',
       'Custom admin operations dashboard',
-      'Third-party API & automation integrations',
+      'Third-party API & AI integrations',
+    ],
+  },
+] as const;
+
+const CARE_PLANS = [
+  {
+    id: 'support-basic',
+    tab: 'Essential Care',
+    name: 'Essential Maintenance',
+    slug: 'support-basic',
+    basePrice: 250,
+    timeline: 'Monthly',
+    idealFor: 'Small sites & landing pages',
+    popular: false,
+    includes: [
+      'Daily cloud backups & uptime monitoring',
+      'Security patches & SSL checks',
+      '1 hour of content updates / month',
+    ],
+  },
+  {
+    id: 'support-growth',
+    tab: 'Standard Support',
+    name: 'Standard Support',
+    slug: 'support-growth',
+    basePrice: 500,
+    timeline: 'Monthly',
+    idealFor: 'Growing & active businesses',
+    popular: true,
+    includes: [
+      'Everything in Essential Care',
+      '3 hours of content/design updates / month',
+      'Speed & SEO checkups + priority WhatsApp',
+    ],
+  },
+  {
+    id: 'support-premium',
+    tab: 'Premium Partner',
+    name: 'Premium Partner',
+    slug: 'support-premium',
+    basePrice: 900,
+    timeline: 'Monthly',
+    idealFor: 'Mission-critical stores & platforms',
+    popular: false,
+    includes: [
+      'Everything in Standard Support',
+      '5+ hours updates, new sections & staging',
+      'Monthly strategy call & fastest SLA',
     ],
   },
 ] as const;
@@ -89,28 +141,22 @@ function RollingPrice({ value }: { value: number }) {
 }
 
 export default function PricingStudio() {
-  const [selectedPkg, setSelectedPkg] = useState<(typeof PACKAGES)[number]['id']>('starter');
+  const [mode, setMode] = useState<'builds' | 'care'>('builds');
+  const [selectedPkgId, setSelectedPkgId] = useState<string>('starter');
   const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
 
-  const activePkg = PACKAGES.find((p) => p.id === selectedPkg) ?? PACKAGES[1];
-  const activeAddonLabels = ADDONS.filter((a) => selectedAddons.includes(a.id)).map((a) => a.label);
-  const addonsTotal = ADDONS.reduce(
-    (sum, addon) => (selectedAddons.includes(addon.id) ? sum + addon.price : sum),
-    0
-  );
+  const activeList = mode === 'builds' ? PROJECT_PACKAGES : CARE_PLANS;
+  const activePkg = activeList.find((p) => p.id === selectedPkgId) ?? activeList[mode === 'builds' ? 1 : 1];
+
+  const activeAddons = mode === 'builds' ? ADDONS.filter((a) => selectedAddons.includes(a.id)) : [];
+  const addonsTotal = activeAddons.reduce((sum, a) => sum + a.price, 0);
   const estimatedTotal = activePkg.basePrice + addonsTotal;
+  const depositToday = Math.round(estimatedTotal * 0.5);
 
-  const quoteQuery = new URLSearchParams({
-    package: activePkg.slug,
-    estimate: `${estimatedTotal}`,
-    ...(activeAddonLabels.length > 0 ? { addons: activeAddonLabels.join(', ') } : {}),
-  }).toString();
-
-  const whatsappEstimateText = encodeURIComponent(
-    `Hi IllusionTech! I used your Pricing Studio:\n• Package: ${activePkg.name} ($${activePkg.basePrice.toLocaleString()} TTD)\n${
-      activeAddonLabels.length > 0 ? `• Add-ons: ${activeAddonLabels.join(', ')}\n` : ''
-    }• Estimated Total: $${estimatedTotal.toLocaleString()} TTD`
-  );
+  const handleModeSwitch = (nextMode: 'builds' | 'care') => {
+    setMode(nextMode);
+    setSelectedPkgId(nextMode === 'builds' ? 'starter' : 'support-growth');
+  };
 
   const toggleAddon = (id: string) => {
     setSelectedAddons((prev) =>
@@ -118,145 +164,270 @@ export default function PricingStudio() {
     );
   };
 
+  const quoteQuery = new URLSearchParams({
+    package: activePkg.slug,
+    estimate: `${estimatedTotal}`,
+    ...(activeAddons.length > 0 ? { addons: activeAddons.map((a) => a.label).join(', ') } : {}),
+  }).toString();
+
+  const whatsappEstimateText = encodeURIComponent(
+    `Hi IllusionTech! I configured a quote on your Pricing Studio:\n• ${activePkg.name}: $${activePkg.basePrice.toLocaleString()} TTD${
+      mode === 'care' ? '/mo' : ''
+    }\n${
+      activeAddons.length > 0
+        ? `• Add-ons: ${activeAddons.map((a) => `${a.label} (+$${a.price})`).join(', ')}\n`
+        : ''
+    }• Total: $${estimatedTotal.toLocaleString()} TTD${mode === 'care' ? '/mo' : ''}`
+  );
+
   return (
     <section
       id="pricing"
-      className="py-20 md:py-28 md:min-h-screen md:flex md:flex-col md:justify-center bg-muted/40 border-y border-border/60"
+      className="relative py-16 md:py-20 md:min-h-screen md:flex md:flex-col md:justify-center bg-[#09090d] text-white overflow-hidden"
     >
-      <div className="container">
-        <div className="max-w-2xl mb-12">
-          <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-2">
-            Transparent Pricing Studio
-          </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
-            Pick a base. Add only what you need.
-          </h2>
-          <p className="mt-3 text-muted-foreground text-base sm:text-lg">
-            Lower than typical T&amp;T agency rates, with itemized Price Breakdowns and a 50/50 payment split.
-          </p>
-        </div>
+      {/* Subtle Grid + Brand Glow */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
+          backgroundSize: '56px 56px',
+        }}
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(50% 45% at 50% 15%, rgba(139,92,246,0.18), rgba(244,63,94,0.08) 50%, transparent 75%)',
+        }}
+        aria-hidden="true"
+      />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Interactive Package & Add-on Controls */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              {PACKAGES.map((pkg) => {
-                const active = pkg.id === selectedPkg;
-                return (
-                  <button
-                    key={pkg.id}
-                    type="button"
-                    onClick={() => setSelectedPkg(pkg.id)}
-                    className={`rounded-2xl border p-4 text-left transition-all ${
-                      active
-                        ? 'border-accent bg-card shadow-md ring-1 ring-accent/40'
-                        : 'border-border bg-card/60 hover:border-foreground/30'
-                    }`}
-                  >
-                    <p className="text-xs font-mono text-muted-foreground">{pkg.timeline}</p>
-                    <p className="text-sm sm:text-base font-bold text-foreground mt-1">{pkg.tab}</p>
-                    <p className="text-xs font-mono text-accent font-semibold mt-1">
-                      ${pkg.basePrice.toLocaleString()} TTD
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="rounded-2xl border border-border bg-card p-6">
-              <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-3">
-                Optional Add-Ons
-              </p>
-              <div className="flex flex-wrap gap-2.5">
-                {ADDONS.map((addon) => {
-                  const active = selectedAddons.includes(addon.id);
-                  return (
-                    <button
-                      key={addon.id}
-                      type="button"
-                      onClick={() => toggleAddon(addon.id)}
-                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs sm:text-sm transition-colors ${
-                        active
-                          ? 'border-accent bg-accent/15 text-foreground font-semibold'
-                          : 'border-border bg-background text-muted-foreground hover:text-foreground'
-                      }`}
-                    >
-                      {active ? (
-                        <Check className="w-3.5 h-3.5 text-accent" />
-                      ) : (
-                        <Plus className="w-3.5 h-3.5 opacity-60" />
-                      )}
-                      <span>{addon.label}</span>
-                      <span className="font-mono text-xs opacity-80">+${addon.price}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+      <div className="container relative z-10">
+        {/* Header + Mode Switcher */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div className="max-w-xl">
+            <p className="text-xs font-mono uppercase tracking-widest text-violet-400 font-semibold mb-2">
+              Transparent Pricing Studio
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+              Clear TTD pricing. Zero surprises.
+            </h2>
           </div>
 
-          {/* Right: Live Itemized Scope Summary */}
-          <div className="lg:col-span-5 rounded-3xl border border-border bg-card p-6 sm:p-8 shadow-xl">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activePkg.id}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.15 }}
+          <div className="flex flex-wrap items-center gap-3">
+            {/* Project Builds vs Monthly Care Switch */}
+            <div className="inline-flex rounded-full bg-white/5 border border-white/10 p-1">
+              <button
+                type="button"
+                onClick={() => handleModeSwitch('builds')}
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  mode === 'builds'
+                    ? 'bg-white text-zinc-950 shadow-sm'
+                    : 'text-zinc-400 hover:text-white'
+                }`}
               >
-                <div className="flex items-start justify-between gap-3 mb-4">
-                  <div>
-                    <h3 className="text-xl font-bold text-card-foreground">{activePkg.name}</h3>
-                    <p className="text-xs text-muted-foreground mt-0.5">{activePkg.idealFor}</p>
-                  </div>
-                  <span className="inline-flex items-center gap-1 text-xs font-mono px-2.5 py-1 rounded-full bg-muted text-muted-foreground">
-                    <Clock className="w-3.5 h-3.5 text-accent" />
-                    {activePkg.timeline}
+                Project Builds
+              </button>
+              <button
+                type="button"
+                onClick={() => handleModeSwitch('care')}
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  mode === 'care'
+                    ? 'bg-white text-zinc-950 shadow-sm'
+                    : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                Monthly Care
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Global Booster Pills (Builds Mode) */}
+        {mode === 'builds' && (
+          <div className="mb-6 flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 mr-1">
+              Add Boosters:
+            </span>
+            {ADDONS.map((addon) => {
+              const active = selectedAddons.includes(addon.id);
+              return (
+                <button
+                  key={addon.id}
+                  type="button"
+                  onClick={() => toggleAddon(addon.id)}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition-colors ${
+                    active
+                      ? 'border-violet-400/70 bg-violet-500/20 text-white font-semibold'
+                      : 'border-white/15 bg-white/5 text-zinc-300 hover:text-white hover:border-white/30'
+                  }`}
+                >
+                  {active ? <Check className="w-3 h-3 text-violet-300" /> : <Plus className="w-3 h-3 opacity-60" />}
+                  <span>{addon.label}</span>
+                  <span className="font-mono text-[11px] opacity-75">+${addon.price}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Side-by-Side Tier Comparison Row */}
+        <div
+          className={`grid grid-cols-1 sm:grid-cols-2 ${
+            mode === 'builds' ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
+          } gap-3.5 mb-6`}
+        >
+          {activeList.map((pkg) => {
+            const isSelected = pkg.id === activePkg.id;
+            const cardPrice = pkg.basePrice + addonsTotal;
+            return (
+              <button
+                key={pkg.id}
+                type="button"
+                onClick={() => setSelectedPkgId(pkg.id)}
+                className={`relative text-left rounded-2xl p-4 sm:p-5 border transition-all ${
+                  isSelected
+                    ? 'border-violet-400/80 bg-white/[0.08] shadow-lg shadow-violet-500/10'
+                    : 'border-white/10 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.05]'
+                }`}
+              >
+                {pkg.popular && (
+                  <span className="absolute -top-2.5 right-4 text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-gradient-to-r from-rose-500 via-violet-500 to-blue-500 text-white font-semibold shadow-sm">
+                    Most Popular
                   </span>
+                )}
+                <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400 mb-1.5">
+                  <span>{pkg.timeline}</span>
+                  {isSelected && <span className="text-emerald-400">● Selected</span>}
                 </div>
-
-                <ul className="space-y-2.5 border-y border-border py-5 my-5">
-                  {activePkg.includes.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-card-foreground">
-                      <Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            </AnimatePresence>
-
-            <div className="flex items-end justify-between gap-4 mb-6">
-              <div>
-                <p className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
-                  Estimated Starting Total
+                <p className="text-base font-bold text-white">{pkg.tab}</p>
+                <p className="text-xs text-zinc-400 mt-0.5 line-clamp-1">{pkg.idealFor}</p>
+                <p className="mt-3 text-xl font-extrabold font-mono text-white">
+                  ${cardPrice.toLocaleString()}
+                  <span className="text-xs font-normal text-zinc-400">
+                    {' '}
+                    TTD{mode === 'care' ? '/mo' : ''}
+                  </span>
                 </p>
-                <p className="text-3xl font-extrabold font-mono text-foreground mt-0.5">
-                  <RollingPrice value={estimatedTotal} />{' '}
-                  <span className="text-sm font-normal text-muted-foreground">TTD</span>
-                </p>
-              </div>
-              <span className="text-xs font-mono text-muted-foreground flex items-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" /> 50/50 split
-              </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Wide 3-Column Live Document Receipt Ledger */}
+        <div className="rounded-3xl border border-white/15 bg-zinc-950/90 backdrop-blur-md overflow-hidden shadow-2xl">
+          <div className="h-0.5 w-full bg-gradient-to-r from-rose-500 via-violet-500 to-blue-500" />
+          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
+            {/* Col 1: Deliverables */}
+            <div className="lg:col-span-5 p-5 sm:p-6">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activePkg.id}
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.14 }}
+                >
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <h3 className="text-lg font-bold text-white">{activePkg.name}</h3>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-mono text-zinc-300 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full">
+                      <Clock className="w-3 h-3 text-violet-400" />
+                      {activePkg.timeline}
+                    </span>
+                  </div>
+                  <ul className="space-y-2">
+                    {activePkg.includes.map((item) => (
+                      <li key={item} className="flex items-start gap-2 text-xs sm:text-sm text-zinc-300">
+                        <Check className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+              </AnimatePresence>
             </div>
 
-            <div className="flex flex-wrap gap-2.5">
-              <Button asChild className="flex-1 rounded-full">
-                <Link href={`/contact?${quoteQuery}`}>
-                  Lock Quote <ArrowRight className="ml-2 w-4 h-4" />
-                </Link>
-              </Button>
-              <Button asChild variant="outline" className="rounded-full px-5">
-                <a
-                  href={`https://wa.me/18684671453?text=${whatsappEstimateText}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+            {/* Col 2: Founding Client Perk & Ownership */}
+            <div className="lg:col-span-3 p-5 sm:p-6 flex flex-col justify-between bg-white/[0.02]">
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-wider text-violet-400 flex items-center gap-1.5 mb-2">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Founding Client Perk
+                </p>
+                <p className="text-sm font-semibold text-white">
+                  {mode === 'builds'
+                    ? '1st Month Essential Care Included ($250 Value)'
+                    : 'Cancel or Pause Anytime'}
+                </p>
+                <p className="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+                  {mode === 'builds'
+                    ? 'Available on select new builds in exchange for a short testimonial & showcase.'
+                    : 'No long-term lock-in. Keep your backups, updates, and priority WhatsApp access.'}
+                </p>
+              </div>
+              <p className="mt-4 text-[11px] font-mono text-zinc-400 flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                100% Domain &amp; Code Ownership
+              </p>
+            </div>
+
+            {/* Col 3: Live Itemized TTD Receipt + Actions */}
+            <div className="lg:col-span-4 p-5 sm:p-6 flex flex-col justify-between bg-white/[0.03]">
+              <div className="space-y-1.5 text-xs font-mono mb-4">
+                <div className="flex justify-between text-zinc-400">
+                  <span>{activePkg.tab}</span>
+                  <span>${activePkg.basePrice.toLocaleString()} TTD</span>
+                </div>
+                {activeAddons.map((a) => (
+                  <div key={a.id} className="flex justify-between text-violet-300">
+                    <span>+ {a.label}</span>
+                    <span>+${a.price.toLocaleString()} TTD</span>
+                  </div>
+                ))}
+                <div className="border-t border-white/10 pt-2 mt-2 flex items-baseline justify-between">
+                  <span className="text-zinc-300 uppercase">Estimated Total</span>
+                  <span className="text-2xl font-extrabold text-white">
+                    <RollingPrice value={estimatedTotal} />{' '}
+                    <span className="text-xs font-normal text-zinc-400">
+                      TTD{mode === 'care' ? '/mo' : ''}
+                    </span>
+                  </span>
+                </div>
+                {mode === 'builds' && (
+                  <div className="flex justify-between text-[11px] text-emerald-400">
+                    <span>50% Deposit to Start</span>
+                    <span>${depositToday.toLocaleString()} TTD</span>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  asChild
+                  size="sm"
+                  className="flex-1 rounded-full bg-white text-zinc-950 hover:bg-zinc-100 font-semibold"
                 >
-                  WhatsApp
-                </a>
-              </Button>
+                  <Link href={`/contact?${quoteQuery}`}>
+                    Lock Quote <ArrowRight className="ml-1.5 w-3.5 h-3.5" />
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  size="sm"
+                  variant="outline-light"
+                  className="rounded-full px-4 bg-white/5"
+                >
+                  <a
+                    href={`https://wa.me/18684671453?text=${whatsappEstimateText}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    WhatsApp
+                  </a>
+                </Button>
+              </div>
             </div>
           </div>
         </div>
@@ -264,4 +435,3 @@ export default function PricingStudio() {
     </section>
   );
 }
-
