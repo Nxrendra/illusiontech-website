@@ -75,46 +75,46 @@ export default function HomeClientPage({ services, content }: HomeClientPageProp
         <FaqSection />
       </div>
 
-      {/* Editorial Visual Final CTA */}
-      <section className="snap-section py-20 md:py-24 md:min-h-screen md:flex md:flex-col md:justify-center bg-background">
-        <div className="container">
-          <div className="rounded-3xl border border-border bg-card overflow-hidden shadow-lg grid grid-cols-1 lg:grid-cols-12 items-center">
-            <div className="lg:col-span-7 p-8 sm:p-12 md:p-14 relative">
-              <div className="absolute inset-0 hero-ambient-glow pointer-events-none opacity-50" aria-hidden="true" />
-              <div className="relative z-10 max-w-xl">
-                <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-3">
-                  Ready to Launch?
-                </p>
-                <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-card-foreground mb-4">
-                  {content.homeParallax2Heading ?? 'Let’s Build Something Clean & Fast.'}
-                </h2>
-                <p className="text-base md:text-lg text-muted-foreground mb-8">
-                  {content.homeParallax2Subheading ??
-                    'Tell us what you need and get a transparent TTD Price Breakdown within 24 hours.'}
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  <Button asChild size="large" className="rounded-full px-8">
-                    <Link href="/contact">
-                      {content.homeParallax2CtaButtonText ?? 'Request a Free Quote'}
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
-                  <Button asChild size="large" variant="outline" className="rounded-full px-7">
-                    <Link href="/services">Explore Packages</Link>
-                  </Button>
-                </div>
-              </div>
-            </div>
-            <div className="lg:col-span-5 relative min-h-[260px] lg:min-h-[380px] h-full">
+      {/* Inline-Image Typographic Final CTA */}
+      <section className="snap-section py-20 md:py-24 md:min-h-screen md:flex md:flex-col md:justify-center bg-background relative overflow-hidden">
+        <div className="absolute inset-0 hero-ambient-glow pointer-events-none opacity-45" aria-hidden="true" />
+        <div className="container relative z-10 text-center max-w-4xl mx-auto">
+          <p className="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-5">
+            Ready to Launch?
+          </p>
+
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-[1.12]">
+            Let’s Build{' '}
+            <span className="relative inline-block align-middle mx-1 sm:mx-2 w-20 sm:w-28 h-10 sm:h-14 rounded-full overflow-hidden border border-border shadow-md">
               <Image
                 src="/images/tech-image2.jpeg"
-                alt="IllusionTech modern digital craft"
+                alt="IllusionTech digital craft"
                 fill
-                sizes="(max-width: 1024px) 100vw, 42vw"
+                sizes="112px"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-card via-transparent to-transparent" />
-            </div>
+            </span>{' '}
+            Something{' '}
+            <span className="bg-gradient-to-r from-rose-500 via-violet-500 to-blue-500 bg-clip-text text-transparent">
+              Clean &amp; Fast.
+            </span>
+          </h2>
+
+          <p className="mt-6 text-base sm:text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
+            {content.homeParallax2Subheading ??
+              'Tell us what you need and get a transparent TTD Price Breakdown within 24 hours.'}
+          </p>
+
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+            <Button asChild size="large" className="rounded-full px-8 shadow-md">
+              <Link href="/contact">
+                {content.homeParallax2CtaButtonText ?? 'Request a Free Quote'}
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+            <Button asChild size="large" variant="outline" className="rounded-full px-7">
+              <Link href="/services">Explore Packages</Link>
+            </Button>
           </div>
         </div>
       </section>
