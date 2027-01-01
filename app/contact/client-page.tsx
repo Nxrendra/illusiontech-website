@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Clock, ArrowUpRight, MessageCircle } from 'lucide-react';
 import ContactForm from '@/components/ContactForm';
@@ -15,6 +15,10 @@ interface ContactClientPageProps {
 const smoothEase = [0.16, 1, 0.3, 1] as const;
 
 export default function ContactClientPage({ content, services }: ContactClientPageProps) {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
   const email = content.contactEmail ?? 'illusiontechdev@gmail.com';
   const phone = content.contactPhone ?? '+1 (868) 467-1453';
   const address = content.contactAddress ?? 'Trinidad and Tobago';
@@ -27,7 +31,7 @@ export default function ContactClientPage({ content, services }: ContactClientPa
   const accentHeading = words.slice(splitAt).join(' ');
 
   return (
-    <main className="relative bg-background text-foreground overflow-hidden">
+    <main className="relative flex-1 w-full bg-background text-foreground overflow-x-clip">
       {/* Subtle Ambient Corner Wash */}
       <div
         className="pointer-events-none absolute inset-0"

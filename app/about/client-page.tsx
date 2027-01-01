@@ -1,7 +1,7 @@
 // /Users/macbookair/Documents/IllusionTech-Development/app/about/client-page.tsx
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -94,6 +94,10 @@ const BELIEF_STYLES = [
 ];
 
 export default function AboutClientPage({ content }: AboutClientPageProps) {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
   const [activeStep, setActiveStep] = useState(0);
   const [compareMode, setCompareMode] = useState<'studio' | 'agency'>('studio');
   const [mobileSnap2Tab, setMobileSnap2Tab] = useState<'principles' | 'process'>('principles');
